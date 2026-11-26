@@ -1,0 +1,2707 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier PRODERMA — Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#1a2b4c;
+  --muted:#6b7a90;
+  --green:#5bc0de;
+  --line:#e5e9f0;
+  --paper:#f8f9fc;
+  --white:#fff;
+  --shadow:0 4px 24px #1a2b4c0a;
+  --red:#bb5650;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:14px Georgia,serif;
+  line-height:1.5;
+}
+
+h1,h2,h3,.brand{
+  font-family:'Playfair Display',Georgia,serif;
+  font-weight:700;
+}
+
+h1{font-size:31px}
+h2{font-size:19px}
+h3{font-size:15px}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:0;font:inherit}
+
+svg{
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:234px;
+  background:#fff;
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  padding:31px 20px;
+  z-index:20;
+}
+
+.brand{text-align:center;margin-bottom:20px}
+.brand img{max-width:100%;height:auto;display:block;margin:0 auto}
+
+.workspace{
+  border:1px solid var(--line);
+  border-radius:9px;
+  margin:0 0 26px;
+  padding:13px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.workspace b{font-size:12px;display:block}
+.workspace small{
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.workspace-icon{
+  background:#eff4ee;
+  color:var(--green);
+  border-radius:7px;
+  padding:7px;
+  display:flex;
+}
+
+.nav-label{
+  font-size:10px;
+  color:#9ba59e;
+  letter-spacing:1.5px;
+  font-weight:600;
+  margin:0 13px 12px;
+}
+
+.nav{display:flex;flex-direction:column;gap:5px}
+
+.nav a{
+  padding:12px 13px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  color:#7a867f;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:500;
+}
+
+.nav a:hover{background:#f6f8f4;color:var(--green)}
+.nav a.active{background:#eaf2eb;color:var(--green);font-weight:700}
+
+.nav .count{
+  font-size:10px;
+  margin-left:auto;
+  padding:2px 6px;
+  background:#d7e7d8;
+  border-radius:4px;
+}
+
+.sidebar-bottom{margin-top:auto}
+
+.storage{
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:13px;
+  margin:30px 0 21px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+
+.storage b{
+  color:var(--ink);
+  font-size:12px;
+  display:flex;
+  gap:6px;
+  align-items:center;
+  margin-bottom:5px;
+}
+
+.dot{
+  width:6px;
+  height:6px;
+  background:#67a783;
+  display:inline-block;
+  border-radius:50%;
+}
+
+.profile{
+  border-top:1px solid var(--line);
+  padding-top:20px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+}
+
+.avatar{
+  background:#f0e7db;
+  color:#8a6e49;
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:700;
+}
+
+.profile small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+/* CONTENU */
+
+.shell{margin-left:234px}
+
+.topbar{
+  height:78px;
+  background:#ffffffb8;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 39px;
+}
+
+.crumb{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.crumb span:last-child{color:var(--ink)}
+
+.top-actions{display:flex;align-items:center;gap:18px}
+.date{font-size:11px;color:var(--muted)}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border:1px solid var(--line);
+  padding:6px 10px;
+  border-radius:20px;
+  background:#fff;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.content{
+  max-width:1590px;
+  padding:34px 39px 32px;
+  margin:auto;
+}
+
+.heading{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:center;
+  margin-bottom:27px;
+}
+
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:1.6px;
+  font-size:10px;
+  font-weight:600;
+  color:var(--muted);
+  margin-bottom:9px;
+}
+
+.subtitle{
+  margin-top:9px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+/* BOUTONS */
+
+.btn{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  justify-content:center;
+  padding:10px 15px;
+  border-radius:7px;
+  background:#fff;
+  border:1px solid var(--line);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:600;
+  min-height:39px;
+  font-family:Georgia,serif;
+}
+
+.btn:hover{background:#f0f4ed}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.small{padding:7px 11px;min-height:32px;font-size:11px}
+.btn svg{width:16px;height:16px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* PANELS */
+
+.panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 22px;
+  gap:12px;
+}
+
+.panel-head small{font-size:11px;color:var(--muted)}
+
+.badge{
+  padding:5px 8px;
+  border-radius:5px;
+  background:#f0f1ee;
+  color:#869087;
+  font-size:10px;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+.badge.valid{background:#eaf3e9;color:#527c56}
+.badge.warn{background:#faf1df;color:#af873d}
+.badge.danger{background:#fbe9e7;color:#bb5650}
+
+.status-select{
+  min-width:165px;
+  max-width:100%;
+  padding:7px 9px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:#fff;
+  color:var(--ink);
+  font:11px Georgia,serif;
+  cursor:pointer;
+}
+.status-select:focus{
+  outline:2px solid #5bc0de55;
+  border-color:var(--green);
+}
+
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+table{border-collapse:collapse;width:100%;text-align:left}
+
+th{
+  background:#fafbf8;
+  color:#8e9990;
+  letter-spacing:.65px;
+  font-size:9px;
+  text-transform:uppercase;
+  font-weight:600;
+  padding:13px 20px;
+  border-block:1px solid var(--line);
+  white-space:nowrap;
+}
+
+td{
+  border-bottom:1px solid #f0f2ed;
+  padding:17px 20px;
+  font-size:12px;
+  vertical-align:middle;
+}
+
+tbody tr:last-child td{border-bottom:0}
+tr.clickable{cursor:pointer}
+tr.clickable:hover td{background:#fbfcf9}
+
+.formula-name{display:flex;gap:11px;align-items:center}
+
+.formula-tile{
+  width:36px;
+  height:39px;
+  border-radius:8px;
+  background:#e5eef0;
+  display:grid;
+  place-items:center;
+  color:#70919b;
+  flex-shrink:0;
+}
+
+.formula-name b{font-weight:600;display:block;font-size:12px}
+.formula-name small{
+  font-size:10px;
+  color:var(--muted);
+  display:block;
+  margin-top:5px;
+}
+
+.table-footer{
+  padding:15px 22px;
+  border-top:1px solid var(--line);
+  font-size:10px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+}
+
+.empty{
+  padding:50px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.empty svg{
+  width:30px;
+  height:30px;
+  color:#9eb69c;
+  margin-bottom:14px;
+}
+
+.unit{font-size:10px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+.bottom-note{
+  margin-top:22px;
+  color:#9ca69e;
+  font-size:10px;
+  display:flex;
+  justify-content:space-between;
+}
+
+/* STATISTIQUES */
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:20px;
+}
+
+.stat-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  padding:19px;
+}
+
+.stat-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.stat-icon{
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  background:#edf4f4;
+  color:#5a9bb0;
+  border-radius:8px;
+}
+
+.stat-value{
+  font-size:25px;
+  font-weight:700;
+  color:var(--ink);
+  font-family:'Playfair Display',Georgia,serif;
+}
+
+.stat-description{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.statistics-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.chart-panel{padding-bottom:18px}
+
+.chart-container{
+  min-height:260px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:35px;
+  padding:15px 25px 25px;
+  flex-wrap:wrap;
+}
+
+.donut-wrap{
+  width:220px;
+  height:220px;
+  position:relative;
+  flex-shrink:0;
+}
+
+#productionChart{
+  width:220px;
+  height:220px;
+  display:block;
+}
+
+.chart-center{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+}
+
+.chart-center strong{
+  font-size:29px;
+  font-family:'Playfair Display',Georgia,serif;
+}
+
+.chart-center span{
+  font-size:10px;
+  color:var(--muted);
+}
+
+.chart-legend{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:150px;
+}
+
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.legend-color{
+  width:10px;
+  height:10px;
+  border-radius:3px;
+  flex-shrink:0;
+}
+
+.legend-item strong{
+  margin-left:auto;
+  color:var(--ink);
+}
+
+/* HISTOGRAMME */
+
+.hist-panel{margin-bottom:20px}
+
+.histogram-wrap{
+  min-height:240px;
+  padding:24px 22px 10px;
+  overflow-x:auto;
+}
+
+.histogram{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  min-width:100%;
+  height:205px;
+  padding:0 4px;
+}
+
+.histogram-col{
+  flex:1 0 34px;
+  max-width:58px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+}
+
+.histogram-value{
+  font-size:10px;
+  font-weight:700;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+.histogram-track{
+  flex:1;
+  width:100%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  border-bottom:1px solid var(--line);
+}
+
+.histogram-bar{
+  width:64%;
+  min-height:4px;
+  background:var(--green);
+  border-radius:5px 5px 0 0;
+  transition:height .25s ease,background .2s;
+}
+
+.histogram-col:hover .histogram-bar{background:#469fb8}
+
+.histogram-label{
+  font-size:9px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+.histogram-empty{
+  min-height:205px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+}
+
+.histogram-empty svg{
+  width:32px;
+  height:32px;
+  color:#9eb69c;
+}
+
+.histogram-foot{
+  padding:8px 22px 18px;
+  font-size:10px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.histogram-foot strong{color:var(--ink)}
+
+.stats-summary{
+  padding:0 22px 20px;
+}
+
+.summary-line{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+}
+
+.summary-line:last-child{border-bottom:0}
+.summary-line span{color:var(--muted)}
+.summary-line strong{color:var(--ink)}
+
+.callout{
+  padding:13px 17px;
+  background:#f1f5ee;
+  border:1px solid #e2e9dc;
+  border-radius:7px;
+  color:#6b8164;
+  font-size:11px;
+  line-height:1.7;
+  margin-bottom:19px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* DIALOG */
+
+dialog{
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:13px;
+  width:840px;
+  max-width:calc(100vw - 30px);
+  max-height:90dvh;
+  box-shadow:0 20px 90px #16392c33;
+}
+
+dialog::backdrop{background:#15372e50}
+
+.dialog-head{
+  display:flex;
+  justify-content:space-between;
+  padding:23px 26px;
+  border-bottom:1px solid var(--line);
+  background:#fff;
+  position:sticky;
+  top:0;
+}
+
+.dialog-body{padding:24px 26px;overflow:auto}
+
+.dialog-footer{
+  padding:18px 26px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  background:#fafbf8;
+  position:sticky;
+  bottom:0;
+}
+
+.dialog-help{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:21px;
+}
+
+/* FORMULAIRES */
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  color:#6d7e71;
+  font-size:11px;
+}
+
+.field input,.field select,.field textarea{
+  background:#fafbf8;
+  border:1px solid #dfe5db;
+  border-radius:6px;
+  padding:10px 11px;
+  width:100%;
+  color:var(--ink);
+  font-size:12px;
+}
+
+.field textarea{min-height:75px;resize:vertical}
+.field.full{grid-column:1/-1}
+
+.icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:7px;
+  color:var(--muted);
+  background:transparent;
+  border-radius:5px;
+}
+
+.editor-line{
+  display:grid;
+  gap:8px;
+  margin-bottom:8px;
+  align-items:center;
+}
+
+.editor-line.line-labels{
+  color:var(--muted);
+  font-size:9px;
+  margin-bottom:9px;
+}
+
+/* TOAST */
+
+#toast{
+  position:fixed;
+  bottom:28px;
+  left:calc(50% + 100px);
+  transform:translate(-50%,20px);
+  opacity:0;
+  pointer-events:none;
+  background:#1e4b3c;
+  color:#fff;
+  padding:13px 20px;
+  border-radius:9px;
+  z-index:100;
+  font-size:12px;
+  transition:all .2s;
+}
+
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .statistics-layout{grid-template-columns:1fr}
+}
+
+@media(max-width:760px){
+  .sidebar{width:66px;padding:24px 9px}
+  .brand img{max-width:40px}
+  .workspace,.nav-label,.storage,.profile,.nav .nav-text,.nav .count{display:none}
+  .nav a{padding:12px;justify-content:center}
+  .shell{margin-left:66px}
+  .content{padding:25px 17px}
+  .topbar{height:61px;padding:0 18px}
+  .topbar .date,.topbar .pill{display:none}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .heading{align-items:flex-start;flex-direction:column}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:450px){
+  .stats-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="brand"><img src="img/logo.png" alt="PRODERMA"></div>
+
+  <div class="workspace">
+    <span class="workspace-icon">
+      <svg viewBox="0 0 24 24"><path d="M20 3C6 2 2 9 5 16s13 6 15-13zM5 20l11-12"/></svg>
+    </span>
+    <div><b>Laboratoire R&D</b><small>Espace de formulation</small></div>
+  </div>
+
+  <div class="nav-label">ESPACE DE TRAVAIL</div>
+
+  <nav class="nav">
+    <a href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+      <span class="nav-text">Vue d'ensemble</span>
+    </a>
+
+    <a href="formules.html">
+      <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3"/></svg>
+      <span class="nav-text">Formules</span>
+      <span class="count" id="recipe-count">0</span>
+    </a>
+
+    <a href="matieres.html">
+      <svg viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5z"/></svg>
+      <span class="nav-text">Matières</span>
+    </a>
+    <a href="production.html" class="active">
+      <svg viewBox="0 0 24 24"><path d="M3 21V9l6 3V6l6 4V3h6v18H3z"/></svg>
+      <span class="nav-text">Production</span>
+    </a>
+
+    
+ 
+    <a href="laboratoire.html">
+      <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3"/></svg>
+      <span class="nav-text">Laboratoire (Analyses)</span>
+    </a>
+
+    
+  </nav>
+
+  <div class="sidebar-bottom">
+    <nav class="nav">
+      <a href="guide.html">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9a3 3 0 0 1 6 0c0 2-3 2-3 5M12 17h.01"/></svg>
+        <span class="nav-text">Guide</span>
+      </a>
+
+      <a href="parametres.html">
+        <svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+        <span class="nav-text">Paramètres</span>
+      </a>
+    </nav>
+
+    <div class="storage">
+      <b><i class="dot"></i> Sauvegarde locale</b>
+      Vos données sont conservées dans ce navigateur.
+    </div>
+
+    <div class="profile">
+      <div class="avatar">RD</div>
+      <div><b>Équipe formulation</b><small>Recherche & développement</small></div>
+    </div>
+  </div>
+</aside>
+
+<div class="shell">
+
+  <header class="topbar">
+    <div class="crumb">
+      Laboratoire
+      <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      <span>Production</span>
+    </div>
+
+    <div class="top-actions">
+      <span class="date" id="today"></span>
+      <span class="pill"><i class="dot"></i> Espace privé</span>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <div class="heading">
+      <div>
+        <p class="eyebrow">TRANSFERT & FABRICATION</p>
+        <h1>Espace production.</h1>
+        <p class="subtitle">Enregistrez vos lots et comprenez les écarts.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btn-add-finished" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Ajouter produit fini
+        </button>
+
+        <button class="btn primary" id="btn-add-tracking" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Ajouter lot à suivre
+        </button>
+      </div>
+    </div>
+
+    <!-- STATISTIQUES -->
+    <section class="stats-grid">
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Nombre de lots</span>
+          <span class="stat-icon">▦</span>
+        </div>
+        <div class="stat-value" id="stat-lots">0</div>
+        <div class="stat-description">Lots de production enregistrés</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Production totale</span>
+          <span class="stat-icon">⚖</span>
+        </div>
+        <div class="stat-value" id="stat-production">0 kg</div>
+        <div class="stat-description">Quantité totale obtenue</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon">↗</span>
+        </div>
+        <div class="stat-value" id="stat-yield">0 %</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Produits finis</span>
+          <span class="stat-icon">□</span>
+        </div>
+        <div class="stat-value" id="stat-finished">0</div>
+        <div class="stat-description">Produits finis enregistrés</div>
+      </article>
+    </section>
+
+    <!-- GRAPHIQUES -->
+    <section class="statistics-layout">
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Répartition des lots par statut</h2>
+            <small>Pourcentage des lots selon leur avancement</small>
+          </div>
+          <span class="badge">Statistiques</span>
+        </div>
+
+        <div class="chart-container">
+          <div class="donut-wrap">
+            <canvas id="productionChart" width="220" height="220"></canvas>
+            <div class="chart-center">
+              <strong id="chart-total">0</strong>
+              <span>Lots au total</span>
+            </div>
+          </div>
+
+          <div class="chart-legend" id="chart-legend">
+            <span class="muted">Aucune donnée disponible.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Synthèse de production</h2>
+            <small>Indicateurs calculés automatiquement</small>
+          </div>
+        </div>
+
+        <div class="stats-summary">
+          <div class="summary-line">
+            <span>Lots enregistrés</span>
+            <strong id="summary-lots">0</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>Quantité obtenue</span>
+            <strong id="summary-quantity">0 kg</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>Rendement moyen</span>
+            <strong id="summary-yield">0 %</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>Produits finis</span>
+            <strong id="summary-products">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTOGRAMME DES PRODUCTIONS PAR JOUR -->
+    <section class="panel hist-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Productions de produits finis par jour</h2>
+          <small>Nombre de produits finis enregistrés par date de fabrication</small>
+        </div>
+        <span class="badge" id="histogram-days">0 jour</span>
+      </div>
+
+      <div class="histogram-wrap" id="finished-histogram"></div>
+
+      <div class="histogram-foot" id="histogram-summary"></div>
+    </section>
+
+    <div id="app"></div>
+
+    <footer class="bottom-note">
+      <span>ATELIER PRODERMA</span>
+      <span>Données locales</span>
+    </footer>
+  </main>
+</div>
+
+<dialog id="dialog"></dialog>
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   1. BASE DE DONNÉES
+============================================================ */
+
+const KEY = 'atelier-formulation-v1';
+
+function seed(){
+  return {
+    schema:1,
+    currency:'DZD',
+
+    materials:[
+      {id:'m1',code:'MP-001',name:'Eau purifiée',inci:'Aqua',price:12},
+      {id:'m2',code:'MP-002',name:'Glycérine végétale',inci:'Glycerin',price:480},
+      {id:'m3',code:'MP-003',name:"Gel d'aloe vera",inci:'Aloe Barbadensis Leaf Juice',price:690},
+      {id:'m4',code:'MP-004',name:"Huile d'amande douce",inci:'Prunus Amygdalus Dulcis Oil',price:1850}
+    ],
+
+    recipes:[
+      {
+        id:'r1',
+        code:'FRM-001',
+        name:'Crème hydratante douceur',
+        category:'Crème',
+        versions:[
+          {
+            id:'v1',
+            num:1,
+            status:'approved',
+            settings:{
+              batch:100,
+              yield:98,
+              fill:50,
+              pack:48,
+              labor:3600,
+              energy:950,
+              overhead:8
+            },
+            prices:{m1:12,m2:480,m3:690,m4:1850},
+            lines:[
+              {kind:'material',ref:'m1',pct:60,phase:'A'},
+              {kind:'material',ref:'m2',pct:10,phase:'A'},
+              {kind:'material',ref:'m3',pct:20,phase:'A'},
+              {kind:'material',ref:'m4',pct:10,phase:'B'}
+            ]
+          }
+        ]
+      }
+    ],
+
+    finishedProducts:[],
+
+    batches:[
+      {
+        id:'b1',
+        code:'LOT-2026-001',
+        recipe:'r1',
+        version:'v1',
+        date:'2026-10-28',
+        target:100,
+        output:97.5,
+        fill:50,
+        pack:48,
+        labor:3600,
+        energy:950,
+        overhead:8,
+        notes:'Lot pilote de démonstration.',
+        actual:[
+          {ref:'m1',qty:60.5,price:12},
+          {ref:'m2',qty:10,price:480},
+          {ref:'m3',qty:19.8,price:690},
+          {ref:'m4',qty:10.2,price:1850}
+        ],
+        status:'Enregistré'
+      }
+    ],
+
+    activities:[],
+
+    analyses:[
+      {
+        id:'an1',
+        materialId:'m3',
+        type:'Physico-chimique',
+        date:'2026-10-25',
+        analyst:'Dr. Amine',
+        params:[{name:'pH',val:'5.5',spec:'5.0-6.0'}],
+        fileName:null,
+        fileData:null
+      },
+      {
+        id:'an2',
+        materialId:'m4',
+        type:'Microbiologique',
+        date:'2026-10-26',
+        analyst:'Sarah L.',
+        params:[{name:'Germes',val:'<100',spec:'<1000'}],
+        fileName:null,
+        fileData:null
+      }
+    ]
+  };
+}
+
+function loadDB(){
+  let raw=null;
+
+  try{
+    raw=localStorage.getItem(KEY);
+  }catch(e){}
+
+  if(!raw){
+    const fresh=seed();
+    try{localStorage.setItem(KEY,JSON.stringify(fresh));}catch(e){}
+    return fresh;
+  }
+
+  try{
+    const parsed=JSON.parse(raw);
+
+    if(!parsed.batches)parsed.batches=[];
+    if(!parsed.finishedProducts)parsed.finishedProducts=[];
+    if(!parsed.recipes)parsed.recipes=[];
+    if(!parsed.materials)parsed.materials=[];
+    if(!parsed.analyses)parsed.analyses=[];
+    if(!parsed.currency)parsed.currency='DZD';
+
+    return parsed;
+
+  }catch(e){
+    return seed();
+  }
+}
+
+let db=loadDB();
+
+/* ============================================================
+   2. UTILITAIRES
+============================================================ */
+
+const fmt=(n,d=2)=>Number(n||0).toLocaleString('fr-FR',{
+  maximumFractionDigits:d,
+  minimumFractionDigits:d
+});
+
+const money=n=>`${fmt(n)} <span class="unit">${db.currency==='DZD'?'DA':db.currency}</span>`;
+
+const date=s=>new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{
+  day:'numeric',
+  month:'short',
+  year:'numeric'
+});
+
+const today=()=>new Date().toISOString().slice(0,10);
+
+const I=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n}"/></svg>`;
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[c]));
+
+const uid=()=>crypto.randomUUID?.()||'id-'+Date.now()+'-'+Math.random();
+
+function persist(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(db));
+  }catch(e){
+    toast('Erreur de sauvegarde locale.');
+  }
+}
+
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+
+  clearTimeout(toast._t);
+
+  toast._t=setTimeout(()=>{
+    el.classList.remove('show');
+  },3500);
+}
+
+/* ============================================================
+   3. FORMULES ET COÛTS
+============================================================ */
+
+function version(rid,vid){
+  const r=db.recipes.find(r=>r.id===rid);
+
+  if(!r)throw Error('Formule introuvable');
+
+  const v=vid?r.versions.find(v=>v.id===vid):r.versions.at(-1);
+
+  if(!v)throw Error('Version introuvable');
+
+  return v;
+}
+
+function flatten(rid,vid,batch=100,trail=[]){
+  const key=rid+':'+vid;
+
+  if(trail.includes(key))throw Error('Circulaire');
+
+  const v=version(rid,vid);
+  const acc=new Map();
+
+  for(const l of v.lines){
+    const qty=batch*l.pct/100;
+    let leaves;
+
+    if(l.kind==='formula'){
+      leaves=flatten(l.ref,l.version,qty,[...trail,key]);
+    }else{
+      const m=db.materials.find(m=>m.id===l.ref);
+
+      if(!m)throw Error('Matière introuvable');
+
+      leaves=[{
+        id:m.id,
+        name:m.name,
+        qty,
+        price:v.prices[m.id]??m.price
+      }];
+    }
+
+    for(const leaf of leaves){
+      const old=acc.get(leaf.id);
+
+      if(old){
+        old.cost+=leaf.qty*leaf.price;
+        old.qty+=leaf.qty;
+      }else{
+        acc.set(leaf.id,{...leaf,cost:leaf.qty*leaf.price});
+      }
+    }
+  }
+
+  return [...acc.values()];
+}
+
+function cost(rid,vid,overrides={}){
+  const v=version(rid,vid);
+  const s={...v.settings,...overrides};
+  const leaves=flatten(rid,vid,s.batch);
+
+  const materials=leaves.reduce((t,x)=>t+x.cost,0);
+  const output=s.batch*s.yield/100;
+  const units=Math.floor(output*1000/s.fill+1e-8);
+  const packaging=units*s.pack;
+  const direct=materials+packaging+s.labor+s.energy;
+  const overhead=direct*s.overhead/100;
+  const total=direct+overhead;
+
+  return{
+    leaves,
+    materials,
+    packaging,
+    labor:s.labor,
+    energy:s.energy,
+    overhead,
+    total,
+    output,
+    units,
+    perKg:total/output,
+    perUnit:total/units,
+    settings:s
+  };
+}
+
+function actualCost(b){
+  const materials=(b.actual||[]).reduce((t,x)=>t+x.qty*x.price,0);
+  const input=(b.actual||[]).reduce((t,x)=>t+x.qty,0);
+  const units=Math.floor(b.output*1000/b.fill+1e-8);
+  const packaging=units*b.pack;
+  const direct=materials+packaging+b.labor+b.energy;
+  const overhead=direct*b.overhead/100;
+  const total=direct+overhead;
+
+  return{
+    materials,
+    input,
+    units,
+    packaging,
+    overhead,
+    total,
+    perKg:b.output?total/b.output:0,
+    perUnit:units?total/units:0,
+    yield:input?b.output/input*100:0
+  };
+}
+
+/* ============================================================
+   STATUTS DE PRODUCTION
+============================================================ */
+
+const PRODUCTION_STATUSES=[
+  'En préparation',
+  'En conditionnement',
+  'Produit fini'
+];
+
+function normalizeProductionStatus(value,fallback='En préparation'){
+  return PRODUCTION_STATUSES.includes(value)?value:fallback;
+}
+
+function statusSelect(type,id,value,fallback='En préparation'){
+  const current=normalizeProductionStatus(value,fallback);
+  return `
+    <select class="status-select" aria-label="Statut"
+      onchange="updateProductionStatus('${type}','${esc(id)}',this.value)">
+      ${PRODUCTION_STATUSES.map(status=>`
+        <option value="${status}" ${current===status?'selected':''}>${status}</option>
+      `).join('')}
+    </select>
+  `;
+}
+
+window.updateProductionStatus=function(type,id,value){
+  if(!PRODUCTION_STATUSES.includes(value)){
+    toast('Statut non valide.');
+    render();
+    return;
+  }
+
+  const collection=type==='batch'?db.batches:
+    type==='product'?db.finishedProducts:null;
+  if(!collection){
+    toast('Élément introuvable.');
+    return;
+  }
+
+  const item=collection.find(x=>String(x.id)===String(id));
+  if(!item){
+    toast('Élément introuvable.');
+    return;
+  }
+
+  item.status=value;
+  persist();
+  render();
+  toast('Statut mis à jour : '+value+'.');
+};
+
+/* ============================================================
+   4. STATISTIQUES
+============================================================ */
+
+const chartColors=[
+  '#5bc0de',
+  '#6da77a',
+  '#e4b65d',
+  '#9a8bc2',
+  '#d88779',
+  '#6c91b5',
+  '#b6a17b',
+  '#80aaa4'
+];
+
+function updateStatistics(){
+
+  const batches=db.batches||[];
+  const products=db.finishedProducts||[];
+
+  const totalLots=batches.length;
+
+  const totalProduction=batches.reduce((sum,b)=>{
+    return sum+Number(b.output||0);
+  },0);
+
+  const yields=batches.map(b=>actualCost(b).yield).filter(Number.isFinite);
+
+  const averageYield=yields.length
+    ? yields.reduce((sum,value)=>sum+value,0)/yields.length
+    : 0;
+
+  document.getElementById('stat-lots').textContent=totalLots;
+  document.getElementById('stat-production').textContent=fmt(totalProduction,2)+' kg';
+  document.getElementById('stat-yield').textContent=fmt(averageYield,1)+' %';
+  document.getElementById('stat-finished').textContent=products.length;
+
+  document.getElementById('summary-lots').textContent=totalLots;
+  document.getElementById('summary-quantity').textContent=fmt(totalProduction,2)+' kg';
+  document.getElementById('summary-yield').textContent=fmt(averageYield,1)+' %';
+  document.getElementById('summary-products').textContent=products.length;
+
+  document.getElementById('chart-total').textContent=totalLots;
+
+  drawProductionChart();
+  updateFinishedProductsHistogram();
+}
+
+function drawProductionChart(){
+
+  const canvas=document.getElementById('productionChart');
+  const ctx=canvas.getContext('2d');
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  const batches=db.batches||[];
+  const statuses=[
+    {name:'En préparation',color:'#e4b65d'},
+    {name:'En conditionnement',color:'#5bc0de'},
+    {name:'Produit fini',color:'#6da77a'}
+  ];
+
+  const counts={
+    'En préparation':0,
+    'En conditionnement':0,
+    'Produit fini':0
+  };
+
+  batches.forEach(batch=>{
+    const status=normalizeProductionStatus(batch.status,'En préparation');
+    counts[status]=(counts[status]||0)+1;
+  });
+
+  const total=batches.length;
+  const legend=document.getElementById('chart-legend');
+
+  if(!total){
+    ctx.beginPath();
+    ctx.arc(110,110,78,0,Math.PI*2);
+    ctx.strokeStyle='#e9edf0';
+    ctx.lineWidth=25;
+    ctx.stroke();
+
+    legend.innerHTML=statuses.map(status=>`
+      <div class="legend-item">
+        <span class="legend-color" style="background:${status.color}"></span>
+        <span>${status.name}</span>
+        <strong>0 (0 %)</strong>
+      </div>
+    `).join('');
+    return;
+  }
+
+  let start=-Math.PI/2;
+
+  statuses.forEach(status=>{
+    const value=counts[status.name];
+    if(!value)return;
+
+    const angle=(value/total)*Math.PI*2;
+
+    ctx.beginPath();
+    ctx.arc(110,110,78,start,start+angle);
+    ctx.strokeStyle=status.color;
+    ctx.lineWidth=25;
+    ctx.lineCap='butt';
+    ctx.stroke();
+
+    start+=angle;
+  });
+
+  legend.innerHTML=statuses.map(status=>{
+    const value=counts[status.name];
+    const percentage=(value/total)*100;
+
+    return `
+      <div class="legend-item">
+        <span class="legend-color" style="background:${status.color}"></span>
+        <span>${status.name}</span>
+        <strong>${value} (${fmt(percentage,1)} %)</strong>
+      </div>
+    `;
+  }).join('');
+}
+
+/* HISTOGRAMME : PRODUITS FINIS PAR JOUR */
+
+const HISTOGRAM_MAX_DAYS=21;
+
+function isoDay(value){
+  const day=String(value||'').slice(0,10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(day)?day:null;
+}
+
+function dayNumber(iso){
+  const [y,m,d]=iso.split('-').map(Number);
+  return Math.round(new Date(y,m-1,d).getTime()/86400000);
+}
+
+function addDaysISO(iso,offset){
+  const [y,m,d]=iso.split('-').map(Number);
+  const result=new Date(y,m-1,d+offset);
+
+  return `${result.getFullYear()}-${String(result.getMonth()+1).padStart(2,'0')}-${String(result.getDate()).padStart(2,'0')}`;
+}
+
+function shortDayLabel(iso){
+  const [y,m,d]=iso.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('fr-FR',{
+    day:'2-digit',
+    month:'short'
+  }).replace('.','');
+}
+
+function updateFinishedProductsHistogram(){
+
+  const box=document.getElementById('finished-histogram');
+  if(!box)return;
+
+  const badge=document.getElementById('histogram-days');
+  const summary=document.getElementById('histogram-summary');
+
+  const counts=new Map();
+
+  (db.finishedProducts||[]).forEach(product=>{
+    const day=isoDay(product.dateFabrication);
+    if(day)counts.set(day,(counts.get(day)||0)+1);
+  });
+
+  const recordedDays=[...counts.keys()].sort();
+
+  if(!recordedDays.length){
+
+    badge.textContent='0 jour';
+
+    box.innerHTML=`
+      <div class="histogram-empty">
+        ${I('M4 20V10M10 20V4M16 20v-7M22 20H2')}
+        <p>Aucun produit fini avec une date de fabrication.</p>
+      </div>
+    `;
+
+    summary.innerHTML='<span>Ajoutez un produit fini pour visualiser les productions par jour.</span>';
+    return;
+  }
+
+  const first=recordedDays[0];
+  const last=recordedDays[recordedDays.length-1];
+  const span=dayNumber(last)-dayNumber(first)+1;
+  const visible=Math.min(span,HISTOGRAM_MAX_DAYS);
+  const start=visible===span?first:addDaysISO(last,-(visible-1));
+
+  const series=Array.from({length:visible},(_,index)=>{
+    const day=addDaysISO(start,index);
+    return {day,count:counts.get(day)||0};
+  });
+
+  const max=Math.max(...series.map(item=>item.count),1);
+  const total=series.reduce((sum,item)=>sum+item.count,0);
+
+  badge.textContent=`${visible} jour${visible>1?'s':''}`;
+
+  box.innerHTML=`
+    <div class="histogram">
+      ${series.map(item=>{
+        const height=item.count?(Math.max(item.count/max*100,6)):0;
+
+        return `
+          <div class="histogram-col" title="${date(item.day)} — ${item.count} production${item.count>1?'s':''}">
+            <span class="histogram-value">${item.count}</span>
+            <div class="histogram-track">
+              <div class="histogram-bar" style="height:${height}%;${item.count?'':'min-height:0'}"></div>
+            </div>
+            <span class="histogram-label">${shortDayLabel(item.day)}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  summary.innerHTML=`
+    <span>Total affiché : <strong>${total}</strong> produit${total>1?'s':''}</span>
+    <span>${
+      span>visible
+        ? `${visible} derniers jours affichés sur ${span} jours`
+        : `Moyenne : <strong>${fmt(total/visible,1)}</strong> produit${total/visible>1?'s':''} / jour`
+    }</span>
+  `;
+}
+
+/* ============================================================
+   5. AFFICHAGE PRINCIPAL
+============================================================ */
+
+document.getElementById('today').textContent=date(today());
+document.getElementById('recipe-count').textContent=db.recipes.length;
+
+function render(){
+
+  const list=db.batches||[];
+  const app=document.getElementById('app');
+
+  if(list.length){
+
+    app.innerHTML=`
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Lots de production</h2>
+          <span class="badge">${list.length} lot${list.length>1?'s':''}</span>
+        </div>
+
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Lot / formule</th>
+                <th>Version</th>
+                <th>Date</th>
+                <th>Obtenu</th>
+                <th>Statut</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${[...list].reverse().map(b=>{
+
+                const r=db.recipes.find(r=>r.id===b.recipe);
+
+                let vLabel='—';
+                if(r && b.version){
+                  try{
+                    const v=version(b.recipe,b.version);
+                    vLabel='v'+v.num+'.0';
+                  }catch(e){}
+                }
+
+                return`
+                  <tr class="clickable" onclick="openBatchDetail('${b.id}')">
+
+                    <td>
+                      <div class="formula-name">
+                        <span class="formula-tile">
+                          ${I('M3 21V9l6 3V6l6 4V3h6v18H3z')}
+                        </span>
+
+                        <div>
+                          <b>${esc(b.code)}</b>
+                          <small>${esc(r?r.name:'Lot à suivre')}</small>
+                        </div>
+                      </div>
+                    </td>
+
+                    <td><span class="badge">${vLabel}</span></td>
+                    <td>${date(b.date)}</td>
+                    <td>${fmt(b.output,2)} kg</td>
+                    <td>${statusSelect('batch',b.id,b.status,'En préparation')}</td>
+                    <td>${I('m9 5 7 7-7 7')}</td>
+
+                  </tr>
+                `;
+
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>`;
+
+  }else{
+
+    app.innerHTML=`
+      <section class="panel">
+        <div class="empty">
+          ${I('M3 21V9l6 3V6l6 4V3h6v18H3z')}
+          <h3>Votre prochain lot commence ici</h3>
+          <p>Ajoutez un lot à suivre pour démarrer.</p>
+        </div>
+      </section>`;
+  }
+
+  renderFinishedProducts();
+  renderRecipes();
+  renderAnalyses();
+
+  updateStatistics();
+}
+
+/* ============================================================
+   6. PRODUITS FINIS
+============================================================ */
+
+function renderFinishedProducts(){
+
+  const app=document.getElementById('app');
+  const products=db.finishedProducts||[];
+
+  app.insertAdjacentHTML('beforeend',products.length?`
+
+    <section class="panel" style="margin-top:20px">
+
+      <div class="panel-head">
+        <h2>Produits finis</h2>
+        <span class="badge">${products.length} produit${products.length>1?'s':''}</span>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Dépôt</th>
+              <th>Famille</th>
+              <th>Produit</th>
+              <th>Code</th>
+              <th>Lot</th>
+              <th>Date de fabrication</th>
+              <th>Quantité</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            ${[...products].reverse().map(p=>`
+
+              <tr>
+                <td>${esc(p.depot)}</td>
+                <td>${esc(p.famille)}</td>
+                <td><b>${esc(p.produit)}</b></td>
+                <td>${esc(p.code)}</td>
+                <td>${esc(p.lot)}</td>
+                <td>${p.dateFabrication?date(p.dateFabrication):'—'}</td>
+                <td class="money">${fmt(p.quantite,3)}</td>
+                <td>${statusSelect('product',p.id,p.status,'Produit fini')}</td>
+
+                <td>
+                  <div class="actions">
+                    <button type="button" class="btn small" onclick="viewFinishedProduct('${p.id}')">Voir</button>
+                    <button type="button" class="btn small" onclick="editFinishedProduct('${p.id}')">Modifier</button>
+                    <button type="button" class="btn small" style="color:var(--red)" onclick="deleteFinishedProduct('${p.id}')">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  `:`
+
+    <section class="panel" style="margin-top:20px">
+      <div class="panel-head">
+        <h2>Produits finis</h2>
+        <span class="badge">0 produit</span>
+      </div>
+      <div class="empty">
+        <p>Aucun produit fini enregistré pour le moment.</p>
+      </div>
+    </section>
+
+  `);
+}
+
+
+/* ============================================================
+   FORMULES ENREGISTRÉES DANS FORMULES.HTML
+============================================================ */
+
+function recipeVersionStatus(status){
+  const labels={
+    dev:'En développement',
+    eval:'En évaluation',
+    approved:'Approuvée',
+    transferred:'Transférée en production',
+    archived:'Archivée',
+    draft:'Brouillon',
+    test:'En essai',
+    valid:'Validée'
+  };
+  return labels[status]||status||'—';
+}
+
+function renderRecipes(){
+  const app=document.getElementById('app');
+  const recipes=db.recipes||[];
+
+  app.insertAdjacentHTML('beforeend',recipes.length?`
+    <section class="panel" style="margin-top:20px">
+      <div class="panel-head">
+        <div>
+          <h2>Formules enregistrées</h2>
+          <small>Formules saisies dans formules.html</small>
+        </div>
+        <span class="badge">${recipes.length} formule${recipes.length>1?'s':''}</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Nom de la formule</th>
+              <th>Catégorie</th>
+              <th>État</th>
+              <th>Dernière version</th>
+              <th>Versions</th>
+              <th>Documents</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${[...recipes].map(r=>{
+              const versions=Array.isArray(r.versions)?r.versions:[];
+              const latest=versions.length?versions[versions.length-1]:null;
+              return `
+                <tr>
+                  <td><b>${esc(r.code||'—')}</b></td>
+                  <td><b>${esc(r.name||'Formule sans nom')}</b></td>
+                  <td>${esc(r.category||'—')}</td>
+                  <td>${esc(r.state||'—')}</td>
+                  <td>${latest?'v'+esc(latest.num??'—'):'—'}</td>
+                  <td>${versions.length}</td>
+                  <td>${Array.isArray(r.attachments)?r.attachments.length:0} fichier(s)</td>
+                  <td>
+                    <button type="button" class="btn small" onclick="openRecipeDetail('${String(r.id).replace(/'/g,"\\'")}')">
+                      Voir la formule
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `:`
+    <section class="panel" style="margin-top:20px">
+      <div class="panel-head">
+        <div>
+          <h2>Formules enregistrées</h2>
+          <small>Formules saisies dans formules.html</small>
+        </div>
+        <span class="badge">0 formule</span>
+      </div>
+      <div class="empty">
+        <p>Aucune formule enregistrée n'a été trouvée.</p>
+        <p>Ajoutez une formule dans formules.html avec le même navigateur.</p>
+      </div>
+    </section>
+  `);
+}
+
+function recipeLinesHtml(lines,depth=0,trail=[]){
+  if(!Array.isArray(lines)||!lines.length){
+    return '<tr><td colspan="4" class="muted">Aucune matière ou composition renseignée pour cette version.</td></tr>';
+  }
+
+  return lines.map(line=>{
+    const phase=esc(line.phase||'—');
+    const pct=Number(line.pct||0);
+    if(line.kind==='formula'){
+      const nested=db.recipes.find(x=>x.id===line.ref);
+      const nestedName=nested?nested.name:'Formule liée introuvable';
+      const nestedKey=String(line.ref||'');
+      let nestedInfo='';
+      if(nested && !trail.includes(nestedKey) && depth<5){
+        const nestedVersion=(nested.versions||[]).find(v=>v.id===line.version);
+        if(nestedVersion){
+          nestedInfo=`<tr><td colspan="4" style="padding-left:${20+(depth*12)}px;background:#fafbf8;color:var(--muted)">Composition de « ${esc(nestedName)} » — v${esc(nestedVersion.num??'—')}</td></tr>${recipeLinesHtml(nestedVersion.lines,depth+1,[...trail,nestedKey])}`;
+        }
+      }
+      return `<tr><td>${esc(nestedName)} <span class="badge">Sous-formule</span></td><td>${fmt(pct,3)} %</td><td>${phase}</td><td>—</td></tr>${nestedInfo}`;
+    }
+    const material=db.materials.find(m=>m.id===line.ref);
+    return `<tr><td>${esc(material?material.name:'Matière introuvable')}</td><td>${fmt(pct,3)} %</td><td>${phase}</td><td>${esc(material?material.inci||'—':'—')}</td></tr>`;
+  }).join('');
+}
+
+function formatRecipeFileSize(bytes){
+  const n=Number(bytes)||0;
+  if(n<1024)return n+' o';
+  if(n<1048576)return (n/1024).toFixed(1)+' Ko';
+  return (n/1048576).toFixed(2)+' Mo';
+}
+
+window.previewRecipeAttachment=function(recipeId,index){
+  const recipe=(db.recipes||[]).find(x=>String(x.id)===String(recipeId));
+  const file=recipe&&Array.isArray(recipe.attachments)?recipe.attachments[index]:null;
+  if(!file||!file.data)return toast('Le fichier est introuvable ou ne contient pas de données.');
+  if(!(String(file.name||'').toLowerCase().endsWith('.pdf')||String(file.type||'').toLowerCase()==='application/pdf'))return toast('L’aperçu est disponible uniquement pour les fichiers PDF.');
+  const dialog=document.getElementById('dialog');
+  dialog.innerHTML=`
+    <div class="dialog-head">
+      <div><h2>Aperçu du document</h2><small class="muted">${esc(file.name||'Document PDF')}</small></div>
+      <button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button>
+    </div>
+    <div class="dialog-body" style="height:70vh;padding:8px">
+      <iframe title="Aperçu PDF" src="${file.data}" style="width:100%;height:100%;border:0;border-radius:6px"></iframe>
+    </div>
+    <div class="dialog-footer">
+      <a class="btn small" href="${file.data}" download="${esc(file.name||'document.pdf')}" style="text-decoration:none">Télécharger</a>
+      <button type="button" class="btn" onclick="document.getElementById('dialog').close()">Fermer</button>
+    </div>`;
+  dialog.showModal();
+};
+
+window.openRecipeDetail=function(id){
+  const r=(db.recipes||[]).find(x=>String(x.id)===String(id));
+  if(!r)return toast('Formule introuvable.');
+
+  const versions=Array.isArray(r.versions)?r.versions:[];
+  document.getElementById('dialog').innerHTML=`
+    <div class="dialog-head">
+      <div>
+        <h2>${esc(r.name||'Détail de la formule')}</h2>
+        <small class="muted">${esc(r.code||'—')} · ${esc(r.category||'Catégorie non définie')}</small>
+      </div>
+      <button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">
+        ${I('M6 6l12 12M18 6 6 18')}
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-grid" style="margin-bottom:22px">
+        <div><small class="muted">Marque</small><p><b>${esc(r.brand||'—')}</b></p></div>
+        <div><small class="muted">Gamme</small><p><b>${esc(r.range||'—')}</b></p></div>
+        <div><small class="muted">Sous-catégorie</small><p><b>${esc(r.subCategory||'—')}</b></p></div>
+        <div><small class="muted">État</small><p><b>${esc(r.state||'—')}</b></p></div>
+        <div><small class="muted">Type de peau</small><p><b>${esc(r.skinType||'—')}</b></p></div>
+        <div><small class="muted">Format</small><p><b>${esc(r.format||'—')}</b></p></div>
+      </div>
+      ${r.descFr?`<div style="margin-bottom:16px"><small class="muted">Description</small><p>${esc(r.descFr)}</p></div>`:''}
+      ${r.usage?`<div style="margin-bottom:16px"><small class="muted">Utilisation</small><p>${esc(r.usage)}</p></div>`:''}
+      <section style="border:1px solid var(--line);border-radius:8px;margin:18px 0;overflow:hidden">
+        <div class="panel-head" style="background:#fafbf8;padding:14px 16px">
+          <div><h3>Documents importés</h3><small>Fichiers joints à cette formule depuis formules.html</small></div>
+          <span class="badge">${Array.isArray(r.attachments)?r.attachments.length:0} fichier(s)</span>
+        </div>
+        <div style="padding:14px">
+          ${(Array.isArray(r.attachments)&&r.attachments.length)?r.attachments.map((f,i)=>`
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line)">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+                <span style="font-size:22px">📎</span>
+                <div style="min-width:0"><b style="overflow-wrap:anywhere">${esc(f.name||'Document sans nom')}</b><div class="muted" style="font-size:11px">${formatRecipeFileSize(f.size||0)} · ${(String(f.name||'').split('.').pop()||'').toUpperCase()}</div></div>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap">
+                ${String(f.type||'').toLowerCase()==='application/pdf'||String(f.name||'').toLowerCase().endsWith('.pdf')?`<button type="button" class="btn small" onclick="previewRecipeAttachment('${String(r.id).replace(/'/g,"\\'")}',${i})">Aperçu PDF</button>`:''}
+                <a class="btn small" href="${f.data||'#'}" download="${esc(f.name||'document')}" style="text-decoration:none">Télécharger</a>
+              </div>
+            </div>`).join(''):'<div class="empty"><p>Aucun fichier importé pour cette formule.</p></div>'}
+        </div>
+      </section>
+      ${versions.length?versions.map(v=>`
+        <section style="border:1px solid var(--line);border-radius:8px;margin:18px 0;overflow:hidden">
+          <div class="panel-head" style="background:#fafbf8;padding:14px 16px">
+            <div>
+              <h3>Version ${esc(v.num??'—')}</h3>
+              <small>${v.date?date(v.date):'Date non renseignée'} · ${esc(recipeVersionStatus(v.status))}</small>
+            </div>
+            <span class="badge">${(v.lines||[]).length} ligne${(v.lines||[]).length>1?'s':''}</span>
+          </div>
+          <div style="padding:0 14px 14px;overflow-x:auto">
+            <table>
+              <thead><tr><th>Matière / sous-formule</th><th>Pourcentage</th><th>Phase</th><th>INCI</th></tr></thead>
+              <tbody>${recipeLinesHtml(v.lines,0,[String(r.id)])}</tbody>
+            </table>
+            ${v.settings?`<div class="form-grid" style="margin-top:14px">
+              <div><small class="muted">Taille du lot</small><p><b>${fmt(v.settings.batch,2)} kg</b></p></div>
+              <div><small class="muted">Rendement prévu</small><p><b>${fmt(v.settings.yield,1)} %</b></p></div>
+              <div><small class="muted">Poids unitaire</small><p><b>${fmt(v.settings.fill,2)} g</b></p></div>
+            </div>`:''}
+            ${v.note?`<p class="muted" style="margin-top:12px">Note : ${esc(v.note)}</p>`:''}
+          </div>
+        </section>
+      `).join(''):'<div class="empty">Cette formule ne contient pas encore de version.</div>'}
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn" onclick="document.getElementById('dialog').close()">Fermer</button>
+    </div>
+  `;
+  document.getElementById('dialog').showModal();
+};
+
+/* ============================================================
+   ANALYSES DU LABORATOIRE (lecture de laboratoire.html)
+============================================================ */
+
+function renderAnalyses(){
+  const app=document.getElementById('app');
+  const analyses=(db.analyses||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+
+  app.insertAdjacentHTML('beforeend',analyses.length?`
+    <section class="panel" style="margin-top:20px">
+      <div class="panel-head">
+        <div>
+          <h2>Analyses du laboratoire</h2>
+          <small>Rapports importés depuis laboratoire.html</small>
+        </div>
+        <span class="badge">${analyses.length} analyse${analyses.length>1?'s':''}</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Matière</th>
+              <th>Type d'analyse</th>
+              <th>Analyste</th>
+              <th>Rapport</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${analyses.map(a=>{
+              const mat=db.materials.find(m=>m.id===a.materialId);
+              return `
+                <tr>
+                  <td>${date(a.date)}</td>
+                  <td><b>${esc(mat?mat.name:'Matière supprimée')}</b>${mat?`<br><small class="muted">${esc(mat.code||'')}</small>`:''}</td>
+                  <td><span class="badge">${esc(a.type||'—')}</span></td>
+                  <td>${esc(a.analyst||'—')}</td>
+                  <td>
+                    ${a.fileName&&a.fileData
+                      ?`<a href="${a.fileData}" download="${esc(a.fileName)}" class="btn small" style="text-decoration:none">Télécharger</a>`
+                      :'<span class="muted">Aucun</span>'}
+                  </td>
+                  <td>
+                    <button type="button" class="btn small" onclick="viewProductionAnalysis('${String(a.id).replace(/'/g,"\\'")}')">Voir</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `:`
+    <section class="panel" style="margin-top:20px">
+      <div class="panel-head">
+        <div>
+          <h2>Analyses du laboratoire</h2>
+          <small>Rapports importés depuis laboratoire.html</small>
+        </div>
+        <span class="badge">0 analyse</span>
+      </div>
+      <div class="empty">
+        <p>Aucune analyse enregistrée pour le moment.</p>
+        <p>Ajoutez une analyse dans laboratoire.html avec le même navigateur.</p>
+      </div>
+    </section>
+  `);
+}
+
+window.viewProductionAnalysis=function(id){
+  const a=(db.analyses||[]).find(x=>String(x.id)===String(id));
+  if(!a)return toast('Analyse introuvable.');
+
+  const mat=db.materials.find(m=>m.id===a.materialId);
+  const params=Array.isArray(a.params)?a.params:[];
+
+  document.getElementById('dialog').innerHTML=`
+    <div class="dialog-head">
+      <div>
+        <h2>Analyse — ${esc(mat?mat.name:'Matière supprimée')}</h2>
+        <small class="muted">${esc(a.type||'—')} · ${date(a.date)} · ${esc(a.analyst||'—')}</small>
+      </div>
+      <button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">
+        ${I('M6 6l12 12M18 6 6 18')}
+      </button>
+    </div>
+
+    <div class="dialog-body">
+
+      <div class="form-grid" style="margin-bottom:22px">
+        <div><small class="muted">Matière</small><p><b>${esc(mat?mat.name:'—')}</b></p></div>
+        <div><small class="muted">Code</small><p><b>${esc(mat?mat.code||'—':'—')}</b></p></div>
+        <div><small class="muted">Type d'analyse</small><p><b>${esc(a.type||'—')}</b></p></div>
+        <div><small class="muted">Date</small><p><b>${date(a.date)}</b></p></div>
+        <div><small class="muted">Analyste</small><p><b>${esc(a.analyst||'—')}</b></p></div>
+      </div>
+
+      <div style="font-size:11px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:12px">
+        Résultats des tests
+      </div>
+
+      ${params.length?`
+        <table style="border:1px solid var(--line)">
+          <thead>
+            <tr>
+              <th>Paramètre</th>
+              <th>Résultat</th>
+              <th>Spécification</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${params.map(p=>`
+              <tr>
+                <td>${esc(p.name||'—')}</td>
+                <td><b>${esc(p.val||'—')}</b></td>
+                <td>${esc(p.spec||'—')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `:`
+        <div class="callout">Aucun paramètre mesuré renseigné pour cette analyse.</div>
+      `}
+
+      ${a.fileName&&a.fileData?`
+        <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn small" href="${a.fileData}" download="${esc(a.fileName)}" style="text-decoration:none">
+            Télécharger le rapport (${esc(a.fileName)})
+          </a>
+        </div>
+      `:''}
+
+    </div>
+
+    <div class="dialog-footer">
+      <button type="button" class="btn" onclick="document.getElementById('dialog').close()">Fermer</button>
+    </div>
+  `;
+
+  document.getElementById('dialog').showModal();
+};
+
+/* ============================================================
+   7. DÉTAIL D'UN LOT
+============================================================ */
+
+window.openBatchDetail=function(id){
+
+  const b=db.batches.find(x=>x.id===id);
+  if(!b)return;
+
+  const r=db.recipes.find(x=>x.id===b.recipe);
+
+  let v=null;
+  if(r && b.version){
+    try{v=version(b.recipe,b.version);}catch(e){}
+  }
+
+  const actual=b.actual||[];
+
+  document.getElementById('dialog').innerHTML=`
+
+    <div class="dialog-head">
+      <h2>Détail du lot ${esc(b.code)}</h2>
+
+      <button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">
+        ${I('M6 6l12 12M18 6 6 18')}
+      </button>
+    </div>
+
+    <div class="dialog-body">
+
+      <div class="form-grid" style="margin-bottom:20px">
+
+        <div>
+          <small class="muted">Formule</small>
+          <p><b>${esc(r?r.name:'Lot à suivre')}${v?' (v'+v.num+'.0)':''}</b></p>
+        </div>
+
+        <div>
+          <small class="muted">Date de fabrication</small>
+          <p><b>${date(b.date)}</b></p>
+        </div>
+
+        <div>
+          <small class="muted">Quantité obtenue</small>
+          <p><b>${fmt(b.output,2)} kg</b></p>
+        </div>
+
+        <div>
+          <small class="muted">Statut</small>
+          <p><b>${esc(normalizeProductionStatus(b.status,'En préparation'))}</b></p>
+        </div>
+
+      </div>
+
+      <div style="margin-top:24px;font-size:11px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px;font-weight:600">
+        Consommations réelles
+      </div>
+
+      ${actual.length?`
+
+        <table style="border:1px solid var(--line);margin-top:15px">
+          <thead>
+            <tr>
+              <th>Matière</th>
+              <th>Qté consommée (kg)</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            ${actual.map(a=>{
+
+              const m=db.materials.find(x=>x.id===a.ref);
+
+              return`
+                <tr>
+                  <td>${esc(m?m.name:'?')}</td>
+                  <td>${fmt(a.qty,3)}</td>
+                </tr>
+              `;
+
+            }).join('')}
+          </tbody>
+        </table>
+
+      `:`
+
+        <div class="callout">
+          Aucune consommation réelle n'est enregistrée pour ce lot.
+        </div>
+
+      `}
+
+    </div>
+
+    <div class="dialog-footer">
+      <button type="button" class="btn" onclick="document.getElementById('dialog').close()">Fermer</button>
+    </div>
+
+  `;
+
+  document.getElementById('dialog').showModal();
+};
+
+/* ============================================================
+   8. FONCTIONS DES FORMULAIRES
+============================================================ */
+
+function showDialog(title,body,submit='Enregistrer'){
+
+  document.getElementById('dialog').innerHTML=`
+    <form id="dlg">
+
+      <div class="dialog-head">
+        <h2>${title}</h2>
+
+        <button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">
+          ${I('M6 6l12 12M18 6 6 18')}
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        ${body}
+
+        <div id="err" style="display:none;color:#b34c42;background:#fff0ed;padding:11px;border-radius:5px;font-size:12px;margin-top:15px"></div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button>
+        <button type="submit" class="btn primary">${submit}</button>
+      </div>
+
+    </form>
+  `;
+
+  document.getElementById('dialog').showModal();
+}
+
+function field(label,name,value='',type='text',attrs='',full=false){
+
+  return`
+    <label class="field ${full?'full':''}">
+      ${label}
+      <input type="${type}" name="${name}" value="${esc(value)}" ${attrs}>
+    </label>
+  `;
+}
+
+/* ============================================================
+   9. FORMULAIRE PRODUIT FINI
+============================================================ */
+
+function finishedProductForm(product={}){
+
+  return`
+    <p class="dialog-help">Renseignez les informations du produit fini.</p>
+
+    <div class="form-grid">
+
+      ${field('Dépôt','depot',product.depot||'','text','required placeholder="Ex. Dépôt principal"')}
+
+      ${field('Famille','famille',product.famille||'','text','required placeholder="Ex. Soins visage"')}
+
+      ${field('Produit','produit',product.produit||'','text','required placeholder="Nom du produit"')}
+
+      ${field('Code','finished-code',product.code||'','text','required placeholder="Code produit"')}
+
+      ${field('Lot','finished-lot',product.lot||'','text','required placeholder="Numéro de lot"')}
+
+      ${field('Date de fabrication','dateFabrication',product.dateFabrication||today(),'date','required')}
+
+      ${field('Quantité','quantite',product.quantite??'','number','required min="0.001" step="any" placeholder="Saisir la quantité"')}
+
+    </div>
+  `;
+}
+
+function readFinishedProduct(form,existing={}){
+
+  const d=new FormData(form);
+
+  const product={
+    ...existing,
+    id:existing.id||uid(),
+    depot:String(d.get('depot')||'').trim(),
+    famille:String(d.get('famille')||'').trim(),
+    produit:String(d.get('produit')||'').trim(),
+    code:String(d.get('finished-code')||'').trim(),
+    lot:String(d.get('finished-lot')||'').trim(),
+    dateFabrication:String(d.get('dateFabrication')||''),
+    quantite:Number(d.get('quantite'))
+  };
+
+  if(
+    !product.depot||
+    !product.famille||
+    !product.produit||
+    !product.code||
+    !product.lot||
+    !product.dateFabrication||
+    !(product.quantite>0)
+  ){
+    throw Error('Veuillez remplir tous les champs avec une quantité supérieure à zéro.');
+  }
+
+  return product;
+}
+
+/* AJOUTER PRODUIT FINI */
+
+document.getElementById('btn-add-finished').addEventListener('click',()=>{
+
+  showDialog('Ajouter un produit fini',finishedProductForm(),'Enregistrer le produit');
+
+  document.getElementById('dlg').onsubmit=e=>{
+
+    e.preventDefault();
+
+    try{
+
+      const product=readFinishedProduct(e.target);
+
+      db.finishedProducts=db.finishedProducts||[];
+      db.finishedProducts.push(product);
+
+      persist();
+
+      document.getElementById('dialog').close();
+
+      render();
+
+      toast('Produit fini enregistré.');
+
+    }catch(ex){
+
+      const error=document.getElementById('err');
+      error.textContent=ex.message;
+      error.style.display='block';
+
+    }
+  };
+});
+
+/* VOIR PRODUIT FINI */
+
+window.viewFinishedProduct=function(id){
+
+  const p=(db.finishedProducts||[]).find(x=>x.id===id);
+
+  if(!p)return toast('Produit introuvable.');
+
+  document.getElementById('dialog').innerHTML=`
+
+    <div class="dialog-head">
+      <h2>Détail du produit fini</h2>
+
+      <button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">
+        ${I('M6 6l12 12M18 6 6 18')}
+      </button>
+    </div>
+
+    <div class="dialog-body">
+
+      <div class="form-grid">
+
+        <div><small class="muted">Dépôt</small><p><b>${esc(p.depot)}</b></p></div>
+        <div><small class="muted">Famille</small><p><b>${esc(p.famille)}</b></p></div>
+        <div><small class="muted">Produit</small><p><b>${esc(p.produit)}</b></p></div>
+        <div><small class="muted">Code</small><p><b>${esc(p.code)}</b></p></div>
+        <div><small class="muted">Lot</small><p><b>${esc(p.lot)}</b></p></div>
+        <div><small class="muted">Date de fabrication</small><p><b>${p.dateFabrication?date(p.dateFabrication):'—'}</b></p></div>
+        <div><small class="muted">Quantité</small><p><b>${fmt(p.quantite,3)}</b></p></div>
+        <div><small class="muted">Statut</small><p><b>${esc(normalizeProductionStatus(p.status,'Produit fini'))}</b></p></div>
+
+      </div>
+
+    </div>
+
+    <div class="dialog-footer">
+      <button type="button" class="btn" onclick="document.getElementById('dialog').close()">Fermer</button>
+    </div>
+  `;
+
+  document.getElementById('dialog').showModal();
+};
+
+/* MODIFIER PRODUIT FINI */
+
+window.editFinishedProduct=function(id){
+
+  const index=(db.finishedProducts||[]).findIndex(x=>x.id===id);
+
+  if(index<0)return toast('Produit introuvable.');
+
+  const product=db.finishedProducts[index];
+
+  showDialog(
+    'Modifier le produit fini',
+    finishedProductForm(product),
+    'Enregistrer les modifications'
+  );
+
+  document.getElementById('dlg').onsubmit=e=>{
+
+    e.preventDefault();
+
+    try{
+
+      db.finishedProducts[index]=readFinishedProduct(e.target,product);
+
+      persist();
+
+      document.getElementById('dialog').close();
+
+      render();
+
+      toast('Produit fini modifié.');
+
+    }catch(ex){
+
+      const error=document.getElementById('err');
+      error.textContent=ex.message;
+      error.style.display='block';
+
+    }
+  };
+};
+
+/* SUPPRIMER PRODUIT FINI */
+
+window.deleteFinishedProduct=function(id){
+
+  const product=(db.finishedProducts||[]).find(x=>x.id===id);
+
+  if(!product)return toast('Produit introuvable.');
+
+  if(!confirm(`Voulez-vous vraiment supprimer le produit fini « ${product.produit} » (lot ${product.lot}) ?`))return;
+
+  db.finishedProducts=db.finishedProducts.filter(x=>x.id!==id);
+
+  persist();
+  render();
+
+  toast('Produit fini supprimé.');
+};
+
+/* ============================================================
+   10. CONSOMMATIONS RÉELLES (helper)
+============================================================ */
+
+function actualRow(a={}){
+
+  const ref=a.ref||'';
+
+  return`
+    <div class="editor-line" data-actual style="grid-template-columns:minmax(0,1fr) 130px 130px 36px">
+
+      <select name="actual-ref">
+        ${db.materials.map(m=>`
+          <option value="${m.id}" ${ref===m.id?'selected':''}>
+            ${esc(m.name)}
+          </option>
+        `).join('')}
+      </select>
+
+      <input name="actual-qty" type="number" value="${a.qty??''}" min="0" step="any" placeholder="Qté (kg)" required>
+
+      <input name="actual-price" type="number" value="${a.price??''}" min="0" step="any" placeholder="Prix / kg" required>
+
+      <button type="button" class="icon-btn" data-rm title="Supprimer">
+        ${I('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15')}
+      </button>
+
+    </div>
+  `;
+}
+
+/* ============================================================
+   11. AJOUTER UN LOT À SUIVRE
+============================================================ */
+
+document.getElementById('btn-add-tracking').addEventListener('click',()=>{
+
+  showDialog('Ajouter un lot à suivre',`
+
+    <p class="dialog-help">
+      Saisissez les informations du lot à suivre, puis ses consommations réelles.
+    </p>
+
+    <div class="form-grid">
+
+      ${field('Référence du lot','tracking-code','LOT-'+new Date().getFullYear()+'-'+String(db.batches.length+1).padStart(3,'0'),'text','required')}
+
+      ${field('Date','tracking-date',today(),'date','required')}
+
+      ${field('Quantité obtenue (kg)','tracking-output','','number','required min="0.001" step="any"')}
+
+      ${field('Poids net / unité (g)','tracking-fill',50,'number','required min="0.001" step="any"')}
+
+      ${field('Emballage / unité','tracking-pack',48,'number','required min="0" step="any"')}
+
+      ${field("Main-d'œuvre / lot",'tracking-labor',3600,'number','required min="0" step="any"')}
+
+      ${field('Énergie / lot','tracking-energy',950,'number','required min="0" step="any"')}
+
+      ${field('Frais indirects (%)','tracking-overhead',8,'number','required min="0" step="any"')}
+
+      <label class="field full">
+        Observations
+        <textarea name="tracking-notes"></textarea>
+      </label>
+
+    </div>
+
+    <h3 style="margin:24px 0 4px">Consommations réelles</h3>
+    <p class="dialog-help" style="margin-bottom:12px">Ajoutez les matières utilisées avec leur quantité consommée (en kg).</p>
+
+    <div class="editor-line line-labels" style="grid-template-columns:minmax(0,1fr) 130px 130px 36px">
+      <span>MATIÈRE</span>
+      <span>QTÉ CONSOMMÉE (KG)</span>
+      <span>PRIX / KG</span>
+      <span></span>
+    </div>
+
+    <div id="tracking-actual-lines"></div>
+
+    <div style="margin-top:10px">
+      <button type="button" class="btn small" id="tracking-add-line">
+        ${I('M12 5v14M5 12h14')}
+        Ajouter une matière
+      </button>
+    </div>
+
+  `,'Enregistrer le lot');
+
+  const linesBox=document.getElementById('tracking-actual-lines');
+
+  function addLine(data={}){
+
+    let price=data.price;
+    if(price==null){
+      const m=db.materials.find(m=>m.id===data.ref)||db.materials[0];
+      price=m?m.price:'';
+    }
+
+    const wrapper=document.createElement('div');
+    wrapper.innerHTML=actualRow({ref:data.ref||(db.materials[0]&&db.materials[0].id),qty:data.qty,price});
+
+    const line=wrapper.firstElementChild;
+
+    line.querySelector('[name="actual-ref"]').addEventListener('change',e=>{
+      const m=db.materials.find(m=>m.id===e.target.value);
+      const priceInput=line.querySelector('[name="actual-price"]');
+      if(m && priceInput && !priceInput.value){
+        priceInput.value=m.price;
+      }
+    });
+
+    linesBox.appendChild(line);
+  }
+
+  addLine();
+
+  document.getElementById('tracking-add-line').onclick=()=>addLine();
+
+  document.getElementById('dialog').addEventListener('click',e=>{
+    if(e.target.closest('[data-rm]')&&e.target.closest('[data-actual]')?.parentElement?.id==='tracking-actual-lines'){
+      e.target.closest('[data-actual]').remove();
+    }
+  });
+
+  document.getElementById('dlg').onsubmit=e=>{
+
+    e.preventDefault();
+
+    const d=new FormData(e.target);
+
+    try{
+
+      const code=String(d.get('tracking-code')||'').trim();
+      const dateVal=String(d.get('tracking-date')||'');
+      const output=Number(d.get('tracking-output'));
+      const fill=Number(d.get('tracking-fill'));
+      const pack=Number(d.get('tracking-pack'));
+      const labor=Number(d.get('tracking-labor'));
+      const energy=Number(d.get('tracking-energy'));
+      const overhead=Number(d.get('tracking-overhead'));
+      const notes=String(d.get('tracking-notes')||'').trim();
+
+      if(!code||!dateVal||!(output>0)||!(fill>0)){
+        throw Error('Veuillez remplir les champs obligatoires.');
+      }
+
+      if(db.batches.some(x=>x.code.toLowerCase()===code.toLowerCase())){
+        throw Error('Cette référence de lot existe déjà.');
+      }
+
+      const actual=[...linesBox.querySelectorAll('[data-actual]')].map(row=>({
+        ref:row.querySelector('[name="actual-ref"]').value,
+        qty:Number(row.querySelector('[name="actual-qty"]').value),
+        price:Number(row.querySelector('[name="actual-price"]').value)
+      })).filter(a=>a.qty>0);
+
+      if(actual.some(a=>!(a.qty>=0)||!(a.price>=0)||!a.ref)){
+        throw Error('Consommations réelles invalides.');
+      }
+
+      const b={
+        id:uid(),
+        recipe:null,
+        version:null,
+        code,
+        date:dateVal,
+        target:output,
+        output,
+        fill,
+        pack,
+        labor,
+        energy,
+        overhead,
+        notes,
+        actual,
+        status:'À suivre'
+      };
+
+      db.batches.push(b);
+
+      persist();
+
+      document.getElementById('dialog').close();
+
+      render();
+
+      toast('Lot à suivre enregistré.');
+
+    }catch(ex){
+
+      const el=document.getElementById('err');
+      el.textContent=ex.message;
+      el.style.display='block';
+
+    }
+  };
+});
+
+/* ============================================================
+   12. INITIALISATION
+============================================================ */
+
+render();
+
+</script>
+</body>
+</html>

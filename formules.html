@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier PRODERMA — Formules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a2b4c;--muted:#6b7a90;--green:#5bc0de;--line:#e5e9f0;--paper:#f8f9fc;--white:#fff;--red:#bb5650;--shadow:0 4px 24px #1a2b4c0a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Georgia',serif;line-height:1.5}
+h1,h2,h3,.brand{font-family:'Playfair Display',Georgia,serif;font-weight:700}
+h1{font-size:31px;letter-spacing:-.5px}h2{font-size:19px}h3{font-size:15px}p{margin:0}
+a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;font:inherit}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.sidebar{position:fixed;inset:0 auto 0 0;width:234px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:31px 20px;z-index:20}
+.brand{text-align:center;margin-bottom:20px}.brand img{max-width:100%;height:auto;display:block;margin:0 auto}
+.workspace{border:1px solid var(--line);border-radius:9px;margin:0 0 26px;padding:13px;display:flex;gap:10px;align-items:center}
+.workspace b{font-size:12px;display:block}.workspace small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.workspace-icon{background:#eff4ee;color:var(--green);border-radius:7px;padding:7px;display:flex}
+.nav-label{font-size:10px;color:#9ba59e;letter-spacing:1.5px;font-weight:600;margin:0 13px 12px}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nav a{padding:12px 13px;display:flex;gap:12px;align-items:center;color:#7a867f;border-radius:7px;font-size:13px;font-weight:500}
+.nav a:hover{background:#f6f8f4;color:var(--green)}.nav a.active{background:#eaf2eb;color:var(--green);font-weight:700}
+.nav .count{font-size:10px;margin-left:auto;padding:2px 6px;background:#d7e7d8;border-radius:4px}
+.sidebar-bottom{margin-top:auto}.storage{border:1px solid var(--line);border-radius:9px;padding:13px;margin:30px 0 21px;color:var(--muted);font-size:11px;line-height:1.6}
+.storage b{color:var(--ink);font-size:12px;display:flex;gap:6px;align-items:center;margin-bottom:5px}
+.dot{width:6px;height:6px;background:#67a783;display:inline-block;border-radius:50%}
+.profile{border-top:1px solid var(--line);padding-top:20px;display:flex;gap:10px;align-items:center;font-size:12px}
+.avatar{background:#f0e7db;color:#8a6e49;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:11px;font-weight:700}
+.profile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.shell{margin-left:234px}
+.topbar{height:78px;background:#ffffffb8;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 39px}
+.crumb{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:12px}.crumb span:last-child{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:18px}.date{font-size:11px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:6px 10px;border-radius:20px;background:#fff;color:var(--muted);font-size:10px}
+.content{max-width:1590px;padding:34px 39px 32px;margin:auto}
+.heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:27px}
+.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:600;color:var(--muted);margin-bottom:9px}
+.subtitle{margin-top:9px;color:var(--muted);font-size:13px;line-height:1.6}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:10px 15px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:600;min-height:39px;font-family:'Georgia',serif}
+.btn:hover{background:#f0f4ed}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:#4da8c9}.btn.small{padding:7px 11px;min-height:32px;font-size:11px}.btn svg{width:16px;height:16px}
+.btn.danger{color:var(--red);border-color:#f0d3ce}
+.btn.danger:hover{background:#fff0ed}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;gap:12px}
+.panel-head small{font-size:11px;color:var(--muted)}
+.filters{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 22px 19px;flex-wrap:wrap}
+.search{display:flex;gap:8px;align-items:center;background:#f8f9f6;border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+.search svg{width:15px;color:#8d9890}.search input{border:0;outline:none;background:transparent;width:160px;font-size:11px;color:var(--ink)}
+.segmented{display:flex;gap:4px;flex-wrap:wrap}.segmented button{background:transparent;padding:7px 10px;border-radius:5px;font-size:11px;color:var(--muted)}
+.segmented button.active{color:var(--green);background:#eff4ec;font-weight:600}
+
+/* CARTES DE FORMULES */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:0 22px 22px}
+.formula-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s,border-color .2s;position:relative}
+.formula-card:hover{box-shadow:0 10px 30px #1a2b4c14;transform:translateY(-2px);border-color:#c8dde8}
+.card-photo{position:relative;width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,#eaf1df 0%,#e5eef0 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.card-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.card-photo .placeholder{color:#9eb69c;width:64px;height:64px;opacity:.7}
+.card-photo .photo-actions{position:absolute;top:10px;right:10px;display:flex;gap:6px;opacity:0;transition:opacity .2s}
+.formula-card:hover .card-photo .photo-actions{opacity:1}
+.photo-btn{background:#ffffffee;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:var(--ink);box-shadow:0 2px 8px #1a2b4c22;cursor:pointer;border:0}
+.photo-btn:hover{background:var(--green);color:#fff}
+.photo-btn.danger:hover{background:var(--red)}
+.photo-btn svg{width:15px;height:15px}
+.card-badges{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card-title{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:16px;line-height:1.3;color:var(--ink);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-sub{font-size:10px;color:var(--muted);letter-spacing:.3px}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:10px;color:var(--muted);padding-top:10px;border-top:1px solid var(--line);margin-top:auto}
+.card-meta .badge{font-size:9px;padding:3px 7px}
+.card-cost{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line)}
+.card-cost strong{font-family:'Playfair Display',Georgia,serif;font-size:16px;color:var(--ink);letter-spacing:-.4px}
+.card-cost .unit{font-size:9px}
+.card-actions{display:flex;gap:6px;padding-top:10px;border-top:1px solid var(--line);margin-top:auto}
+.card-actions .btn{flex:1;padding:7px 8px;font-size:10px;min-height:30px;gap:4px}
+.card-actions .btn svg{width:13px;height:13px}
+
+.badge{padding:5px 8px;border-radius:5px;background:#f0f1ee;color:#869087;font-size:10px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.badge.valid,.badge.approved{background:#eaf3e9;color:#527c56}
+.badge.test,.badge.eval{background:#faf1df;color:#af873d}
+.badge.draft,.badge.dev{background:#edf0f5;color:#7a8ba0}
+.badge.archived{background:#eee;color:#888}
+.badge.version{background:#e5eef0;color:#527c8c}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.unit{font-size:10px;color:var(--muted)}.muted{color:var(--muted)}
+.text-link{border:0;background:none;color:var(--green);font-size:11px;padding:0;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.empty{padding:50px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.empty svg{width:30px;height:30px;color:#9eb69c;margin-bottom:14px}.empty h3{margin-bottom:7px;color:var(--ink)}
+.bottom-note{margin-top:22px;color:#9ca69e;font-size:10px;display:flex;justify-content:space-between;gap:15px}
+
+dialog{padding:0;border:1px solid var(--line);border-radius:13px;width:840px;max-width:calc(100vw - 30px);max-height:90dvh;color:var(--ink);box-shadow:0 20px 90px #16392c33}
+dialog::backdrop{background:#15372e50;backdrop-filter:blur(3px)}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:23px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.dialog-head h2{font-size:19px}.dialog-body{padding:24px 26px;overflow:auto;max-height:calc(90dvh - 150px)}.dialog-footer{padding:18px 26px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px;background:#fafbf8;position:sticky;bottom:0;z-index:2}
+.dialog-help{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:21px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field{display:flex;flex-direction:column;gap:7px;color:#6d7e71;font-size:11px}
+.field input,.field select,.field textarea{background:#fafbf8;border:1px solid #dfe5db;border-radius:6px;padding:10px 11px;min-width:0;width:100%;color:var(--ink);font-size:12px}
+.field textarea{min-height:85px;resize:vertical;line-height:1.7}
+.field.full{grid-column:1/-1}
+.field-with-add{display:flex;gap:6px;align-items:stretch}
+.field-with-add select,.field-with-add input{flex:1;min-width:0}
+.field-with-add .add-btn{background:var(--green);color:#fff;border-radius:6px;padding:0 10px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:36px;cursor:pointer}
+.field-with-add .add-btn:hover{background:#4da8c9}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:7px;color:var(--muted);background:transparent;border-radius:5px}
+.icon-btn:hover{background:#edf3ed;color:var(--green)}
+.form-error{color:#b34c42;background:#fff0ed;padding:11px;border-radius:5px;font-size:12px;margin-top:15px;display:none;line-height:1.7}
+.photo-upload-zone{border:2px dashed var(--line);border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;background:#fafbf8}
+.photo-upload-zone:hover{border-color:var(--green);background:#f1f8fa}
+.photo-upload-zone.dragover{border-color:var(--green);background:#e8f4f8}
+.photo-upload-zone p{font-size:12px;color:var(--muted);margin:8px 0 0}
+.photo-preview{display:flex;align-items:center;gap:14px;padding:14px;background:#fafbf8;border:1px solid var(--line);border-radius:10px}
+.photo-preview img{width:80px;height:80px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
+.photo-preview .info{flex:1;min-width:0}
+.photo-preview .info b{display:block;font-size:12px;margin-bottom:4px}
+.photo-preview .info small{font-size:10px;color:var(--muted)}
+.attachments-box{border:1px solid var(--line);border-radius:9px;padding:14px;background:#fafbf8}
+.attachments-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.attachment-item{display:flex;align-items:center;gap:10px;padding:9px 10px;background:#fff;border:1px solid var(--line);border-radius:7px;font-size:11px}
+.attachment-item .file-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.attachment-item .file-size{color:var(--muted);white-space:nowrap;font-size:10px}
+.attachment-item a{color:var(--green);font-weight:600}
+.attachment-item button{background:transparent;color:var(--red);padding:4px 7px;border-radius:4px}
+.attachment-item button:hover{background:#fff0ed}
+.attachments-help{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.6}
+.delete-warn{background:#fff0ed;border:1px solid #f0d3ce;border-radius:8px;padding:16px;font-size:12px;line-height:1.7;color:#8b3a33;margin-bottom:16px}
+.delete-warn b{color:#b34c42}
+.delete-warn ul{margin:8px 0 0;padding-left:20px}
+#toast{position:fixed;bottom:28px;left:calc(50% + 100px);transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1e4b3c;color:#fff;padding:13px 20px;border-radius:9px;z-index:100;font-size:12px;transition:all .2s;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1000px){.sidebar{width:190px}.shell{margin-left:190px}.heading{flex-wrap:wrap}.cards-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:0 18px 18px}}
+@media(max-width:760px){.sidebar{width:66px;padding:24px 9px}.brand img{max-width:40px}.workspace,.nav-label,.storage,.profile,.nav .nav-text,.nav .count{display:none}.nav a{padding:12px;justify-content:center}.shell{margin-left:66px}.content{padding:25px 17px}.topbar{height:61px;padding:0 18px}.topbar .date,.topbar .pill{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.heading h1{font-size:27px}.cards-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0 14px 14px}.card-body{padding:14px}.card-title{font-size:14px}.card-actions{flex-direction:column}.card-actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><img src="img/logo.png" alt="PRODERMA"></div>
+  <div class="workspace"><span class="workspace-icon"><svg viewBox="0 0 24 24"><path d="M20 3C6 2 2 9 5 16s13 6 15-13zM5 20l11-12"/></svg></span><div><b>Laboratoire R&D</b><small>Espace de formulation</small></div></div>
+  <div class="nav-label">ESPACE DE TRAVAIL</div>
+  <nav class="nav">
+    <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span class="nav-text">Vue d'ensemble</span></a>
+    <a href="formules.html" class="active"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3"/></svg><span class="nav-text">Formules</span><span class="count" id="recipe-count">0</span></a>
+    <a href="matieres.html"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5zM3 8l9 5 9-5M12 13v9"/></svg><span class="nav-text">Matières premières</span></a>
+    <a href="production.html"><svg viewBox="0 0 24 24"><path d="M3 21V9l6 3V6l6 4V3h6v18H3zM7 17h1M12 17h1M17 17h1"/></svg><span class="nav-text">Production</span></a>
+    <a href="laboratoire.html"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3"/></svg><span class="nav-text">Laboratoire (Analyses)</span></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <nav class="nav">
+      <a href="guide.html"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9a3 3 0 0 1 6 0c0 2-3 2-3 5M12 17h.01"/></svg><span class="nav-text">Guide de l'atelier</span></a>
+      <a href="parametres.html"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM9 3l-1 3-3 1-2 5 2 5 3 1 1 3h6l1-3 3-1 2-5-2-5-3-1-1-3H9z"/></svg><span class="nav-text">Paramètres & sauvegarde</span></a>
+    </nav>
+    <div class="storage"><b><i class="dot"></i> Sauvegarde locale</b>Vos données sont conservées dans ce navigateur.</div>
+    <div class="profile"><div class="avatar">RD</div><div><b>Équipe formulation</b><small>Recherche & développement</small></div></div>
+  </div>
+</aside>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="crumb">Laboratoire <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><span>Formules</span></div>
+    <div class="top-actions"><span class="date" id="today"></span><span class="pill"><i class="dot"></i> Espace privé</span></div>
+  </header>
+  <main class="content">
+    <div class="heading"><div>
+      <p class="eyebrow">RECHERCHE & DÉVELOPPEMENT</p>
+      <h1>Bibliothèque de formules</h1>
+      <p class="subtitle">Retrouvez vos recettes, prémélanges et versions de développement.</p>
+    </div><div class="actions"><button class="btn primary" id="btn-new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nouvelle formule</button></div></div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Toutes les formules <span class="muted" style="font-size:12px;font-weight:400" id="count"></span></h2>
+        <button class="btn small" id="btn-export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg>Exporter</button>
+      </div>
+      <div class="filters">
+        <div class="segmented" id="filters"></div>
+        <label class="search"><svg viewBox="0 0 24 24"><path d="M21 21l-5-5M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15z"/></svg><input id="search" placeholder="Rechercher une formule…" aria-label="Rechercher"></label>
+      </div>
+      <div id="results"></div>
+      <div class="table-footer" style="padding:15px 22px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between;align-items:center"><span>Dernière version de chaque formule</span><span>Les exemples sont fictifs</span></div>
+    </section>
+    <footer class="bottom-note"><span>ATELIER PRODERMA · De l'idée à la formule.</span><span>Calculs massiques · Prix HT · Données locales</span></footer>
+  </main>
+</div>
+
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="photo-input" accept="image/*" hidden>
+
+<script>
+// ============================================================
+// 1. LISTES DE RÉFÉRENCE
+// ============================================================
+const KEY='atelier-formulation-v1';
+const LISTS_KEY='atelier-formulation-lists';
+const labels={draft:'Brouillon',test:'En essai',valid:'Validée',archived:'Archivée'};
+const statusLabels={dev:'En développement',eval:'En évaluation',approved:'Approuvée',transferred:'Transférée en production',archived:'Archivée'};
+
+const DEFAULT_LISTS={
+  categories:['Crème','Gel','Crème-gel','Sérum','Shampooing','Gel douche','Savon liquide','Savon intime'],
+  subCategories:['Visage','Corps','Mains','Cheveux','Intime','Autre'],
+  skinTypes:['Tous types','Peau sèche','Peau grasse','Peau mixte','Peau sensible','Peau mature','Peau jeune'],
+  states:['Idée','Brief validé','Formulation en cours','Essais en cours','En évaluation AQ','Approuvée','Transférée en production','Archivée']
+};
+function loadLists(){
+  try{
+    const raw=localStorage.getItem(LISTS_KEY);
+    if(!raw)return structuredClone(DEFAULT_LISTS);
+    const parsed=JSON.parse(raw);
+    for(const k of Object.keys(DEFAULT_LISTS)){
+      if(!Array.isArray(parsed[k]))parsed[k]=structuredClone(DEFAULT_LISTS[k]);
+    }
+    return parsed;
+  }catch{return structuredClone(DEFAULT_LISTS);}
+}
+let LISTS=loadLists();
+function saveLists(){try{localStorage.setItem(LISTS_KEY,JSON.stringify(LISTS));}catch{}}
+
+// ============================================================
+// 2. SEED COMPLET
+// ============================================================
+function seed(){
+ const materials=[['m1','Eau purifiée','Aqua',12,'Solvant'],['m2','Glycérine végétale','Glycerin',480,'Humectant'],['m3','Gel d\'aloe vera','Aloe Barbadensis Leaf Juice',690,'Actif'],['m4','Huile d\'amande douce','Prunus Amygdalus Dulcis Oil',1850,'Émollient'],['m5','Triglycérides capryliques','Caprylic/Capric Triglyceride',1250,'Émollient'],['m6','Cire émulsifiante','Cetearyl Alcohol, Cetearyl Glucoside',2100,'Émulsifiant'],['m7','Niacinamide','Niacinamide',3800,'Actif'],['m8','Conservateur','Phenoxyethanol, Ethylhexylglycerin',2900,'Conservateur'],['m9','Parfum douceur','Parfum',6500,'Parfum'],['m10','Acide hyaluronique','Sodium Hyaluronate',42000,'Actif'],['m11','Gomme xanthane','Xanthan Gum',1700,'Texturant'],['m12','Tensioactif doux','Coco-Glucoside',950,'Tensioactif']].map(([id,name,inci,price,family])=>({id,name,inci,price,family,code:'MP-'+id,nature:'Synthétique',origin:'Laboratoire',supplier:'Fournisseur A',supplierRef:'REF-'+id,docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'Aucune',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:price}));
+ const prices=Object.fromEntries(materials.map(m=>[m.id,m.price]));
+ const settings={batch:100,yield:98,fill:50,pack:48,labor:3600,energy:950,overhead:8};
+ const M=(ref,pct,phase='A')=>({kind:'material',ref,pct,phase});
+ const V=(id,num,status,lines,note,date='2026-10-28')=>({id,num,status,lines,note,date,prices:{...prices},settings:{...settings},process:'A · Préparer la phase aqueuse.\nB · Incorporer la phase huileuse.\nC · Finition et contrôle.',tests:'Essai de démonstration.',aq:{},reg:{checklist:{},status:'Vérification nécessaire',notes:''},label:{approved:false},workflow:{step:1,history:[]}});
+ const base=V('vb1',1,'approved',[M('m1',80),M('m2',5),M('m3',15)],'Base aqueuse.','2026-10-12');
+ const cream=(pct=3)=>[{kind:'formula',ref:'r1',version:'vb1',pct:73-pct,phase:'A'},M('m4',12,'B'),M('m5',8,'B'),M('m6',5,'B'),M('m7',pct,'C'),M('m8',1,'C'),M('m9',1,'C')];
+ const recipes=[
+   {id:'r2',code:'FRM-001',name:'Crème hydratante douceur',category:'Crème',color:'',brand:'PRODERMA',range:'Hydra Douceur',subCategory:'Visage',descFr:'Crème hydratante quotidienne pour peaux sensibles.',descAr:'كريم مرطب يومي للبشرة الحساسة.',usage:'Application matin et soir sur le visage.',population:'Adultes 25-50 ans',skinType:'Peau sensible',sensory:'Texture fondante, non grasse',promises:'Hydratation 24h, apaisement, éclat',format:'Pot 50 ml',packaging:'Pot verre + couvercle PP',targetPrice:2500,manager:'Équipe R&D',state:'Essais en cours',createdAt:'2026-10-14',updatedAt:'2026-10-28',photo:'',
+    versions:[V('vc1',1,'archived',cream(2),'Premier prototype.','2026-10-14'),V('vc2',2,'approved',cream(3),'Version de référence.','2026-10-22'),V('vc3',3,'draft',cream(4),'Ajustement niacinamide.','2026-10-28')]},
+   {id:'r3',code:'FRM-002',name:'Sérum éclat niacinamide',category:'Sérum',color:'pink',brand:'PRODERMA',range:'Éclat',subCategory:'Visage',descFr:'Sérum concentré en niacinamide pour un teint éclatant.',descAr:'سيروم مركز بالنياسيناميد لإشراقة البشرة.',usage:'Application le soir sur peau propre.',population:'Adultes 20-45 ans',skinType:'Peau mixte',sensory:'Texture fluide, absorption rapide',promises:'Éclat, uniformité du teint, anti-taches',format:'Flacon 30 ml',packaging:'Flacon verre ambré + pipette',targetPrice:3500,manager:'Équipe R&D',state:'En évaluation AQ',createdAt:'2026-10-26',updatedAt:'2026-10-26',photo:'',
+    versions:[V('vs1',1,'eval',[M('m1',88.5),M('m2',5),M('m7',5,'C'),M('m10',.5,'C'),M('m8',1,'C')],'Évaluation texture.','2026-10-26')]},
+   {id:'r4',code:'FRM-003',name:'Gel nettoyant délicat',category:'Gel',color:'blue',brand:'PRODERMA',range:'Pure Douceur',subCategory:'Visage',descFr:'Gel nettoyant sans savon pour peaux sensibles.',descAr:'جل منظف بدون صابون للبشرة الحساسة.',usage:'Application quotidienne, rincer à l\'eau tiède.',population:'Tous âges',skinType:'Peau sensible',sensory:'Mousse douce, rinçage facile',promises:'Nettoie sans agresser, respecte la barrière cutanée',format:'Tube 200 ml',packaging:'Tube PE + bouchon PP',targetPrice:1200,manager:'Équipe R&D',state:'Approuvée',createdAt:'2026-10-24',updatedAt:'2026-10-24',photo:'',
+    versions:[V('vg1',1,'approved',[M('m1',70),M('m12',20,'B'),M('m2',5),M('m3',3),M('m11',1,'A'),M('m8',1,'C')],'Formule pilote validée.','2026-10-24')]},
+   {id:'r5',code:'FRM-004',name:'Lait corps nourrissant',category:'Crème',color:'gold',brand:'PRODERMA',range:'Nutrition',subCategory:'Corps',descFr:'Lait corporel riche en actifs nourrissants.',descAr:'حليب للجسم غني بالمكونات المغذية.',usage:'Application quotidienne sur le corps.',population:'Adultes',skinType:'Peau sèche',sensory:'Texture onctueuse, pénétration rapide',promises:'Nourrit intensément, restaure le confort',format:'Flacon 400 ml',packaging:'Flacon PE + pompe',targetPrice:1800,manager:'Équipe R&D',state:'Formulation en cours',createdAt:'2026-10-27',updatedAt:'2026-10-27',photo:'',
+    versions:[V('vl1',1,'draft',[{kind:'formula',ref:'r1',version:'vb1',pct:78,phase:'A'},M('m4',10,'B'),M('m5',6,'B'),M('m6',5,'B'),M('m8',1,'C')],'Premier essai.','2026-10-27')]},
+   {id:'r1',code:'PRE-001',name:'Base hydratante aloe vera',category:'Prémélange',color:'blue',brand:'PRODERMA',range:'Interne',subCategory:'Autre',descFr:'Prémélange aqueux à base d\'aloe vera.',descAr:'خليط مائي أساسه الألوفيرا.',usage:'Base pour formules hydratantes.',population:'Interne',skinType:'Tous types',sensory:'Gel aqueux',promises:'Hydratation, apaisement',format:'Vrac',packaging:'Bidon 5 L',targetPrice:0,manager:'Équipe R&D',state:'Approuvée',createdAt:'2026-10-12',updatedAt:'2026-10-12',photo:'',
+    versions:[base]}
+ ];
+ return {schema:1,currency:'DZD',materials,recipes,batches:[],activities:[{text:'Nouvelle version · Crème hydratante douceur',date:'2026-10-28',type:'version'},{text:'Essai en cours · Sérum éclat niacinamide',date:'2026-10-26',type:'test'},{text:'Formule validée · Gel nettoyant délicat',date:'2026-10-24',type:'check'}]};
+}
+
+// ============================================================
+// 3. CHARGEMENT ROBUSTE + MIGRATION
+// ============================================================
+function loadDB(){
+  let raw=null;
+  try{raw=localStorage.getItem(KEY);}catch{}
+  if(!raw){
+    const fresh=seed();
+    try{localStorage.setItem(KEY,JSON.stringify(fresh));}catch{}
+    return fresh;
+  }
+  try{
+    const parsed=JSON.parse(raw);
+    if(!parsed||!Array.isArray(parsed.recipes)||!Array.isArray(parsed.materials)||parsed.recipes.length===0||parsed.materials.length===0){
+      const fresh=seed();
+      try{localStorage.setItem(KEY,JSON.stringify(fresh));}catch{}
+      return fresh;
+    }
+    if(!parsed.batches)parsed.batches=[];
+    if(!parsed.activities)parsed.activities=[];
+    if(!parsed.currency)parsed.currency='DZD';
+    return parsed;
+  }catch{
+    const fresh=seed();
+    try{localStorage.setItem(KEY,JSON.stringify(fresh));}catch{}
+    return fresh;
+  }
+}
+let db=loadDB();
+
+db.recipes.forEach(r=>{
+  if(!r.brand)r.brand='';
+  if(!r.range)r.range='';
+  if(!r.subCategory)r.subCategory='';
+  if(!r.descFr)r.descFr='';
+  if(!r.descAr)r.descAr='';
+  if(!r.usage)r.usage='';
+  if(!r.population)r.population='';
+  if(!r.skinType)r.skinType='Tous types';
+  if(!r.sensory)r.sensory='';
+  if(!r.promises)r.promises='';
+  if(!r.format)r.format='';
+  if(!r.packaging)r.packaging='';
+  if(!r.targetPrice)r.targetPrice=0;
+  if(!r.manager)r.manager='';
+  if(!r.state || !LISTS.states.includes(r.state)) r.state='Formulation en cours';
+  if(!r.createdAt)r.createdAt=r.versions?.[0]?.date||new Date().toISOString().slice(0,10);
+  if(!r.updatedAt)r.updatedAt=r.createdAt;
+  if(r.photo===undefined)r.photo='';
+});
+
+// ============================================================
+// 4. UTILITAIRES
+// ============================================================
+const fmt=(n,d=2)=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=n=>`${fmt(n)} <span class="unit">${db.currency==='DZD'?'DA':db.currency}</span>`;
+const date=s=>new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const today=()=>new Date().toISOString().slice(0,10);
+const I=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto?.randomUUID?.()||'id-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+const badge=v=>{let label=statusLabels[v.status]||labels[v.status]||v.status;return `<span class="badge ${v.status}">${label}</span>`;};
+
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch{throw new Error('Stockage plein. Supprimez des photos ou exportez la sauvegarde.');}}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),4000);}
+
+function formatFileSize(bytes){if(bytes<1024)return bytes+' o';if(bytes<1048576)return (bytes/1024).toFixed(1)+' Ko';return (bytes/1048576).toFixed(2)+' Mo';}
+function readFileAsDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Impossible de lire le fichier.'));reader.readAsDataURL(file);});}
+function renderAttachments(list,container,onRemove){
+  container.innerHTML=list.length?list.map((f,i)=>`<div class="attachment-item"><span>📎</span><span class="file-name" title="${esc(f.name)}">${esc(f.name)}</span><span class="file-size">${formatFileSize(f.size||0)}</span><a href="${f.data}" download="${esc(f.name)}">Télécharger</a><button type="button" data-remove-file="${i}" title="Supprimer">✕</button></div>`).join(''):'<p class="muted" style="font-size:11px">Aucun fichier joint à cette formule.</p>';
+  container.querySelectorAll('[data-remove-file]').forEach(btn=>btn.onclick=()=>onRemove(Number(btn.dataset.removeFile)));
+}
+async function addAttachments(files,list,refresh){
+  for(const file of files){
+    if(list.length>=10){toast('Maximum 10 fichiers par formule.');break;}
+    if(file.size>2*1024*1024){toast('Fichier trop volumineux : '+file.name+' (max 2 Mo).');continue;}
+    if(list.some(x=>x.name===file.name&&x.size===file.size)){toast('Ce fichier est déjà ajouté : '+file.name);continue;}
+    try{list.push({id:uid(),name:file.name,size:file.size,type:file.type||'application/octet-stream',data:await readFileAsDataURL(file)});}catch(err){toast(err.message);}
+  }
+  refresh();
+}
+
+function version(rid,vid){const r=db.recipes.find(r=>r.id===rid);if(!r)throw Error('Formule introuvable');const v=vid?r.versions.find(v=>v.id===vid):r.versions.at(-1);if(!v)throw Error('Version introuvable');return v;}
+function flatten(rid,vid,batch=100,trail=[]){const key=rid+':'+vid;if(trail.includes(key))throw Error('Référence circulaire');const v=version(rid,vid),acc=new Map();
+ for(const l of v.lines){const qty=batch*l.pct/100;let leaves;if(l.kind==='formula')leaves=flatten(l.ref,l.version,qty,[...trail,key]);else{const m=db.materials.find(m=>m.id===l.ref);if(!m)throw Error('Matière introuvable');leaves=[{id:m.id,name:m.name,inci:m.inci,qty,price:v.prices[m.id]??m.price}];}
+ for(const leaf of leaves){const old=acc.get(leaf.id);if(old){old.cost+=leaf.qty*leaf.price;old.qty+=leaf.qty;old.price=old.cost/old.qty;}else acc.set(leaf.id,{...leaf,cost:leaf.qty*leaf.price});}}
+ return [...acc.values()];}
+function cost(rid,vid,overrides={}){const v=version(rid,vid),s={...v.settings,...overrides};const leaves=flatten(rid,vid,s.batch),materials=leaves.reduce((t,x)=>t+x.cost,0);const output=s.batch*s.yield/100,units=Math.floor(output*1000/s.fill+1e-8),packaging=units*s.pack,direct=materials+packaging+s.labor+s.energy,overhead=direct*s.overhead/100,total=direct+overhead;return{leaves,materials,packaging,labor:s.labor,energy:s.energy,overhead,total,output,units,perKg:output>0?total/output:0,perUnit:units>0?total/units:0,settings:s};}
+const safeCost=(r,v)=>{try{return cost(r.id,v.id)}catch{return{materials:0,perKg:0,perUnit:0,leaves:[]}}};
+
+// ============================================================
+// 5. INIT
+// ============================================================
+document.getElementById('today').textContent=date(today());
+document.getElementById('recipe-count').textContent=db.recipes.length;
+document.getElementById('count').textContent=db.recipes.length;
+
+let filter='all',query='';
+
+// ============================================================
+// 5bis. GÉNÉRATION DES FILTRES PAR ÉTAT D'AVANCEMENT
+// ============================================================
+function renderFilters(){
+  const container=document.getElementById('filters');
+  container.innerHTML=`
+    <button class="active" data-filter="all">Toutes</button>
+    ${LISTS.states.map(s=>`<button data-filter="${esc(s)}">${esc(s)}</button>`).join('')}
+  `;
+}
+renderFilters();
+
+// ============================================================
+// 6. RENDU EN CARTES
+// ============================================================
+function renderCards(){
+  const list=db.recipes.filter(r=>{
+    const matchFilter = (filter==='all') || (r.state===filter);
+    const hay = (r.name+' '+r.code+' '+r.category+' '+(r.brand||'')+' '+(r.state||'')).toLowerCase();
+    return matchFilter && hay.includes(query.toLowerCase());
+  });
+
+  if(!list.length){
+    document.getElementById('results').innerHTML=`<div class="empty">${I('M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3')}<h3>Aucune formule trouvée</h3><p>Créez une recette ou ajustez votre recherche.</p><button class="btn primary small" id="btn-new-empty" style="margin-top:14px">+ Nouvelle formule</button></div>`;
+    return;
+  }
+
+  document.getElementById('results').innerHTML=`<div class="cards-grid">${list.map(r=>{
+    const v=r.versions.at(-1),c=safeCost(r,v);
+    const photo=r.photo?`<img src="${r.photo}" alt="${esc(r.name)}" loading="lazy">`:`<div class="placeholder">${I('M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3')}</div>`;
+    return `<article class="formula-card" data-id="${esc(r.id)}">
+      <div class="card-photo" onclick="openRecipe('${r.id}')">
+        ${photo}
+       <div class="card-badges">
+  <span class="badge version">v${v.num}.0</span>
+  <span class="badge">${esc(r.state||'Idée')}</span>
+</div>
+        <div class="photo-actions" onclick="event.stopPropagation()">
+          <button type="button" class="photo-btn" title="Changer la photo" onclick="changePhoto('${r.id}')">
+            ${I('M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z')}
+          </button>
+          ${r.photo?`<button type="button" class="photo-btn danger" title="Supprimer la photo" onclick="removePhoto('${r.id}')">
+            ${I('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15')}
+          </button>`:''}
+        </div>
+      </div>
+      <div class="card-body">
+        <div onclick="openRecipe('${r.id}')" style="cursor:pointer">
+          <p class="card-sub">${esc(r.code)} · ${esc(r.category)}${r.subCategory?' / '+esc(r.subCategory):''}</p>
+          <h3 class="card-title">${esc(r.name)}</h3>
+        </div>
+        ${r.brand||r.range?`<div class="card-sub" style="margin-top:-4px">${esc(r.brand||'')}${r.range?' · '+esc(r.range):''}</div>`:''}
+        <div class="card-meta">
+          <span>${I('M12 7v5l3 2')} ${date(v.date)}</span>
+          <span>📎 ${(r.attachments||[]).length} fichier(s)</span>
+          <span style="margin-left:auto">${esc(r.state||'—')}</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn small" onclick="openRecipe('${r.id}')" title="Ouvrir la fiche">
+            ${I('M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z')} Voir
+          </button>
+          <button class="btn small" onclick="editRecipe('${r.id}')" title="Modifier la fiche">
+            ${I('m16 3 5 5-12 12-6 1 1-6L16 3z')} Modifier
+          </button>
+          <button class="btn small danger" onclick="deleteRecipe('${r.id}')" title="Supprimer la fiche">
+            ${I('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15')} Supprimer
+          </button>
+        </div>
+      </div>
+    </article>`;
+  }).join('')}</div>`;
+}
+renderCards();
+
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  filter=b.dataset.filter;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));
+  renderCards();
+});
+document.getElementById('search').addEventListener('input',e=>{query=e.target.value;renderCards();});
+
+// ============================================================
+// 7. ACTIONS : OUVRIR / MODIFIER / SUPPRIMER
+// ============================================================
+window.openRecipe=function(id){
+  location.href='formule.html?id='+encodeURIComponent(id);
+};
+
+window.editRecipe=function(id){
+  const r=db.recipes.find(x=>x.id===id);
+  if(!r)return toast('Formule introuvable.');
+  openEditDialog(r);
+};
+
+window.deleteRecipe=function(id){
+  const r=db.recipes.find(x=>x.id===id);
+  if(!r)return toast('Formule introuvable.');
+  const batches=(db.batches||[]).filter(b=>b.recipe===id);
+  const usedBy=[];
+  db.recipes.forEach(parent=>{
+    if(parent.id===id)return;
+    parent.versions.forEach(v=>{
+      v.lines.forEach(l=>{
+        if(l.kind==='formula'&&l.ref===id){
+          usedBy.push({name:parent.name,version:`v${v.num}.0`,status:v.status});
+        }
+      });
+    });
+  });
+
+  let warnHtml=`<div class="delete-warn">
+    <p><b>⚠️ Suppression irréversible</b></p>
+    <p style="margin-top:8px">Vous êtes sur le point de supprimer définitivement :</p>
+    <p style="margin-top:8px"><b>${esc(r.name)}</b> (${esc(r.code)}) — ${r.versions.length} version(s)</p>`;
+  if(batches.length)warnHtml+=`<p style="margin-top:10px">🔴 <b>${batches.length} lot(s) de production</b> seront également supprimés :</p><ul>${batches.map(b=>`<li>${esc(b.code)} — ${date(b.date)}</li>`).join('')}</ul>`;
+  if(usedBy.length)warnHtml+=`<p style="margin-top:10px">🔴 Cette formule est utilisée comme <b>sous-formule</b> dans :</p><ul>${usedBy.map(u=>`<li>${esc(u.name)} — ${u.version}</li>`).join('')}</ul><p style="margin-top:8px">La suppression cassera ces compositions.</p>`;
+  warnHtml+=`</div>
+    <label class="field">Pour confirmer, saisissez <b>${esc(r.code)}</b>
+      <input name="confirm" required autocomplete="off" placeholder="${esc(r.code)}">
+    </label>
+    <label class="field" style="margin-top:10px;flex-direction:row;align-items:center;gap:8px">
+      <input type="checkbox" name="keep_batches" style="width:auto;margin:0" ${batches.length?'':'checked'}>
+      <span>Conserver les lots de production (dissocier seulement la formule)</span>
+    </label>`;
+
+  showDialog('Supprimer la formule',warnHtml,'Supprimer définitivement');
+  const form=document.getElementById('dlg-form');
+  form.querySelector('.btn.primary').classList.add('danger');
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const data=new FormData(e.target),err=document.getElementById('dlg-err');
+    err.style.display='none';
+    try{
+      if(data.get('confirm').trim()!==r.code)throw Error('Le code saisi ne correspond pas. Saisissez « '+r.code+' » pour confirmer.');
+      const keepBatches=!!data.get('keep_batches');
+      if(batches.length&&!keepBatches){
+        db.batches=db.batches.filter(b=>b.recipe!==id);
+      }else if(batches.length&&keepBatches){
+        db.batches.forEach(b=>{if(b.recipe===id){b.recipe=null;b.recipeSnapshot={code:r.code,name:r.name};}});
+      }
+      db.recipes.forEach(parent=>{
+        parent.versions.forEach(v=>{
+          v.lines=v.lines.filter(l=>!(l.kind==='formula'&&l.ref===id));
+        });
+      });
+      db.recipes=db.recipes.filter(x=>x.id!==id);
+      db.activities=db.activities||[];
+      db.activities.unshift({text:'Formule supprimée · '+r.name,date:today(),type:'delete'});
+      persist();
+      document.getElementById('dialog').close();
+      renderFilters();
+      renderCards();
+      document.getElementById('count').textContent=db.recipes.length;
+      document.getElementById('recipe-count').textContent=db.recipes.length;
+      toast('Formule supprimée.');
+    }catch(ex){err.textContent=ex.message;err.style.display='block';}
+  };
+};
+
+// ============================================================
+// 8. DIALOGUE D'ÉDITION COMPLET
+// ============================================================
+function openEditDialog(r){
+  let editPhoto=r.photo||'';
+  showDialog('Modifier la fiche',`
+  <h3 style="margin:0 0 12px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Photo du produit</h3>
+  <div id="edit-photo-zone">
+    ${editPhoto?`<div class="photo-preview">
+      <img src="${editPhoto}" alt="Photo">
+      <div class="info"><b>Photo actuelle</b><small>Cliquez sur « Remplacer » pour changer</small></div>
+      <button type="button" class="btn small" id="replace-photo">Remplacer</button>
+      <button type="button" class="btn small" id="remove-photo" style="color:var(--red)">Supprimer</button>
+    </div>`:`<div class="photo-upload-zone" id="photo-zone">
+      ${I('M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z')}
+      <p><b>Cliquez pour ajouter une photo</b><br>ou glissez-déposez une image (JPG, PNG — max 2 Mo)</p></div>`}
+  </div>
+
+  <h3 style="margin:24px 0 12px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Identification</h3>
+  <div class="form-grid">
+    ${field('Identifiant interne *','code',r.code,'text','required maxlength="50"')}
+    ${field('Nom commercial *','name',r.name,'text','required maxlength="150"')}
+    ${field('Marque','brand',r.brand||'','text','maxlength="100"')}
+    ${field('Gamme','range',r.range||'','text','maxlength="100"')}
+    ${selectWithAdd('categories','Catégorie',r.category,true)}
+    ${selectWithAdd('subCategories','Sous-catégorie',r.subCategory||'')}
+  </div>
+
+  <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Description</h3>
+  <div class="form-grid">
+    <label class="field full">Description en français<textarea name="descFr" maxlength="2000">${esc(r.descFr||'')}</textarea></label>
+    <label class="field full">الوصف بالعربية<textarea name="descAr" maxlength="2000" dir="rtl">${esc(r.descAr||'')}</textarea></label>
+  </div>
+
+  <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Usage & cible</h3>
+  <div class="form-grid">
+    ${field('Usage / zone d\'application','usage',r.usage||'','text','maxlength="200"')}
+    ${field('Population cible','population',r.population||'','text','maxlength="200"')}
+    ${selectWithAdd('skinTypes','Type de peau',r.skinType||'Tous types')}
+    ${field('Sensorialité recherchée','sensory',r.sensory||'','text','maxlength="200"')}
+    <label class="field full">Promesses cosmétiques<textarea name="promises" maxlength="500">${esc(r.promises||'')}</textarea></label>
+  </div>
+
+  <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Format & prix</h3>
+  <div class="form-grid">
+    ${field('Format commercial','format',r.format||'','text','maxlength="100"')}
+    ${field('Packaging envisagé','packaging',r.packaging||'','text','maxlength="100"')}
+    ${field('Prix public cible ('+db.currency+')','targetPrice',r.targetPrice||0,'number','min="0" step="0.01"')}
+    ${field('Responsable du projet','manager',r.manager||'','text','maxlength="100"')}
+    ${selectWithAdd('states','État d\'avancement',r.state||'Formulation en cours',true)}
+  </div>
+
+  <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Notes internes</h3>
+  <div class="form-grid">
+    <label class="field full">Objectif de développement<textarea name="note" maxlength="5000">${esc(r.note||'')}</textarea></label>
+  </div>
+  <h3 style="margin:24px 0 12px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Documents de la formule</h3>
+  <div class="attachments-box"><input type="file" id="formula-files-input" multiple hidden>
+    <button type="button" class="btn small" id="formula-files-add">＋ Ajouter des fichiers</button>
+    <p class="attachments-help">PDF, Word, Excel, images ou autres documents · 2 Mo maximum par fichier · 10 fichiers maximum.</p>
+    <div class="attachments-list" id="formula-files-list"></div>
+  </div>`, 'Enregistrer les modifications');
+
+  document.querySelectorAll('#dlg-form .add-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      const listKey=btn.dataset.list,label=btn.dataset.label;
+      promptAddToList(listKey,label).then(()=>{
+        const select=btn.parentElement.querySelector('select');
+        const current=select.value;
+        select.innerHTML=LISTS[listKey].map(x=>`<option ${x===current?'selected':''}>${esc(x)}</option>`).join('');
+      });
+    };
+  });
+
+  const photoZone=document.getElementById('edit-photo-zone');
+  const newPhotoInput=document.createElement('input');
+  newPhotoInput.type='file';newPhotoInput.accept='image/*';newPhotoInput.style.display='none';
+  document.body.appendChild(newPhotoInput);
+
+  function bindPhotoButtons(){
+    const replace=document.getElementById('replace-photo');
+    const remove=document.getElementById('remove-photo');
+    if(replace)replace.onclick=()=>newPhotoInput.click();
+    if(remove)remove.onclick=()=>{editPhoto='';renderPhotoZone();};
+    const zone=document.getElementById('photo-zone');
+    if(zone){
+      zone.onclick=()=>newPhotoInput.click();
+      zone.ondragover=e=>{e.preventDefault();zone.classList.add('dragover');};
+      zone.ondragleave=()=>zone.classList.remove('dragover');
+      zone.ondrop=async e=>{e.preventDefault();zone.classList.remove('dragover');const f=e.dataTransfer.files[0];if(f)await handlePhoto(f);};
+    }
+  }
+  function renderPhotoZone(){
+    if(editPhoto){
+      photoZone.innerHTML=`<div class="photo-preview">
+        <img src="${editPhoto}" alt="Photo">
+        <div class="info"><b>Photo actuelle</b><small>Cliquez sur « Remplacer » pour changer</small></div>
+        <button type="button" class="btn small" id="replace-photo">Remplacer</button>
+        <button type="button" class="btn small" id="remove-photo" style="color:var(--red)">Supprimer</button>
+      </div>`;
+    }else{
+      photoZone.innerHTML=`<div class="photo-upload-zone" id="photo-zone">
+        ${I('M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z')}
+        <p><b>Cliquez pour ajouter une photo</b><br>ou glissez-déposez une image (JPG, PNG — max 2 Mo)</p></div>`;
+    }
+    bindPhotoButtons();
+  }
+  bindPhotoButtons();
+  let formulaFiles=Array.isArray(r.attachments)?r.attachments.map(f=>({...f})):[];
+  const filesInput=document.getElementById('formula-files-input');
+  const filesList=document.getElementById('formula-files-list');
+  const refreshFiles=()=>renderAttachments(formulaFiles,filesList,index=>{formulaFiles.splice(index,1);refreshFiles();});
+  document.getElementById('formula-files-add').onclick=()=>filesInput.click();
+  filesInput.onchange=async e=>{await addAttachments([...e.target.files],formulaFiles,refreshFiles);filesInput.value='';};
+  refreshFiles();
+  newPhotoInput.onchange=async e=>{const f=e.target.files[0];if(f)await handlePhoto(f);newPhotoInput.value='';};
+  async function handlePhoto(file){
+    if(!file.type.startsWith('image/')){toast('Fichier image requis.');return;}
+    if(file.size>2*1024*1024){toast('Image trop lourde (max 2 Mo).');return;}
+    try{editPhoto=await compressImage(file,800,0.82);renderPhotoZone();toast('Photo sélectionnée.');}
+    catch(err){toast('Erreur : '+err.message);}
+  }
+
+  document.getElementById('dlg-form').onsubmit=e=>{
+    e.preventDefault();
+    const data=new FormData(e.target),err=document.getElementById('dlg-err');
+    err.style.display='none';
+    try{
+      const code=data.get('code').trim(),name=data.get('name').trim();
+      if(!code||!name)throw Error('Le code et le nom sont obligatoires.');
+      if(!/^[A-Za-z0-9_-]+$/.test(code))throw Error('Le code ne doit contenir que des lettres, chiffres, tirets et underscores.');
+      if(db.recipes.some(x=>x.id!==r.id&&x.code.toLowerCase()===code.toLowerCase()))throw Error('Ce code interne existe déjà.');
+      if(!Array.isArray(r.history))r.history=[];
+      r.history.push({date:today(),text:'Modification de la fiche descriptive'});
+      r.code=code;r.name=name;
+      r.brand=data.get('brand').trim();
+      r.range=data.get('range').trim();
+      r.category=data.get('categories');
+      r.subCategory=data.get('subCategories');
+      r.descFr=data.get('descFr').trim();
+      r.descAr=data.get('descAr').trim();
+      r.usage=data.get('usage').trim();
+      r.population=data.get('population').trim();
+      r.skinType=data.get('skinTypes');
+      r.sensory=data.get('sensory').trim();
+      r.promises=data.get('promises').trim();
+      r.format=data.get('format').trim();
+      r.packaging=data.get('packaging').trim();
+      r.targetPrice=Number(data.get('targetPrice'))||0;
+      r.manager=data.get('manager').trim();
+      r.state=data.get('states');
+      r.note=data.get('note').trim();
+      r.photo=editPhoto;
+      r.attachments=formulaFiles;
+      r.updatedAt=today();
+      persist();
+      document.getElementById('dialog').close();
+      renderFilters();
+      renderCards();
+      toast('Fiche mise à jour.');
+    }catch(ex){err.textContent=ex.message;err.style.display='block';}
+  };
+}
+
+// ============================================================
+// 9. GESTION DES PHOTOS (carte)
+// ============================================================
+let pendingPhotoTarget=null;
+const photoInput=document.getElementById('photo-input');
+
+window.changePhoto=function(recipeId){
+  pendingPhotoTarget=recipeId;
+  photoInput.value='';
+  photoInput.click();
+};
+
+photoInput.addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){toast('Fichier image requis.');return;}
+  if(file.size>2*1024*1024){toast('Image trop lourde (max 2 Mo).');return;}
+  try{
+    const dataUrl=await compressImage(file,800,0.82);
+    const r=db.recipes.find(x=>x.id===pendingPhotoTarget);
+    if(!r)throw Error('Formule introuvable.');
+    r.photo=dataUrl;
+    r.updatedAt=today();
+    persist();
+    renderCards();
+    toast('Photo enregistrée.');
+  }catch(err){toast('Erreur : '+err.message);}
+});
+
+window.removePhoto=function(recipeId){
+  if(!confirm('Supprimer la photo de cette formule ?'))return;
+  const r=db.recipes.find(x=>x.id===recipeId);
+  if(!r)return;
+  r.photo='';r.updatedAt=today();
+  persist();
+  renderCards();
+  toast('Photo supprimée.');
+};
+
+function compressImage(file,maxWidth=800,quality=0.82){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      const img=new Image();
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>maxWidth){h=Math.round(h*maxWidth/w);w=maxWidth;}
+        const canvas=document.createElement('canvas');
+        canvas.width=w;canvas.height=h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL('image/jpeg',quality));
+      };
+      img.onerror=()=>reject(new Error('Image illisible.'));
+      img.src=ev.target.result;
+    };
+    reader.onerror=()=>reject(new Error('Lecture impossible.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+// ============================================================
+// 10. DIALOGUE GÉNÉRIQUE
+// ============================================================
+function showDialog(title,body,submit='Enregistrer'){
+  const d=document.getElementById('dialog');
+  d.innerHTML=`<form id="dlg-form"><div class="dialog-head"><h2>${title}</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div>
+  <div class="dialog-body">${body}<div class="form-error" id="dlg-err"></div></div>
+  <div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button><button type="submit" class="btn primary">${submit}</button></div></form>`;
+  d.showModal();
+}
+function field(label,name,value='',type='text',attrs='',full=false){return `<label class="field ${full?'full':''}">${label}<input type="${type}" name="${name}" value="${esc(value)}" ${attrs}></label>`;}
+function selectWithAdd(listKey,label,selected,required=false){
+  return `<label class="field">${label}${required?' *':''}
+    <div class="field-with-add">
+      <select name="${listKey}" ${required?'required':''}>${LISTS[listKey].map(x=>`<option ${x===selected?'selected':''}>${esc(x)}</option>`).join('')}</select>
+      <button type="button" class="add-btn" data-list="${listKey}" data-label="${esc(label)}" title="Ajouter une valeur">+</button>
+    </div>
+  </label>`;
+}
+function promptAddToList(listKey, label){
+  return new Promise(resolve=>{
+    const d=document.getElementById('dialog');const mainDialogContent=d.innerHTML;
+    d.innerHTML=`<form id="add-list-form"><div class="dialog-head"><h2>Ajouter à « ${esc(label)} »</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div>
+    <div class="dialog-body"><p style="font-size:12px;color:var(--muted);margin-bottom:14px">La nouvelle valeur sera immédiatement disponible.</p>
+    <label class="field">Nouvelle valeur *<input name="value" required maxlength="80" placeholder="Ex. Baume"></label><div class="form-error" id="add-list-err" style="display:none"></div></div>
+    <div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button><button type="submit" class="btn primary">Ajouter</button></div></form>`;
+    if(!d.open)d.showModal();
+    d.querySelector('#add-list-form').onsubmit=ev=>{
+      ev.preventDefault();
+      const val=new FormData(ev.target).get('value').trim();
+      const err=d.querySelector('#add-list-err');
+      if(!val){err.textContent='Valeur requise.';err.style.display='block';return;}
+      if(LISTS[listKey].some(x=>x.toLowerCase()===val.toLowerCase())){err.textContent='Cette valeur existe déjà.';err.style.display='block';return;}
+      LISTS[listKey].push(val);saveLists();
+      d.close();d.innerHTML=mainDialogContent;d.showModal();
+      toast('« '+val+' » ajouté à '+label+'.');
+      resolve(val);
+    };
+  });
+}
+
+// ============================================================
+// 11. NOUVELLE FORMULE
+// ============================================================
+let newRecipePhoto='';
+function openNewRecipe(){
+  newRecipePhoto='';
+  let newRecipeFiles=[];
+  const next=db.recipes.length+1;
+  const year=new Date().getFullYear();
+  showDialog('Nouvelle formule',`
+  <h3 style="margin:0 0 12px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Photo du produit</h3>
+  <div id="photo-preview-zone">
+    <div class="photo-upload-zone" id="photo-zone">
+      ${I('M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z')}
+      <p><b>Cliquez pour ajouter une photo</b><br>ou glissez-déposez une image (JPG, PNG — max 2 Mo)</p>
+    </div>
+  </div>
+  <h3 style="margin:24px 0 12px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Identification</h3>
+  <div class="form-grid">
+    ${field('Identifiant interne unique *','code','FRM-'+year+'-'+String(next).padStart(3,'0'),'text','required maxlength="50"')}
+    ${field('Nom commercial *','name','','text','required maxlength="150"')}
+    ${field('Marque','brand','','text','maxlength="100"')}
+    ${field('Gamme','range','','text','maxlength="100"')}
+    ${selectWithAdd('categories','Catégorie',null,true)}
+    ${selectWithAdd('subCategories','Sous-catégorie',null)}
+  </div>
+  <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Description</h3>
+  <div class="form-grid">
+    <label class="field full">Description en français<textarea name="descFr" maxlength="2000"></textarea></label>
+    <label class="field full">الوصف بالعربية<textarea name="descAr" maxlength="2000" dir="rtl"></textarea></label>
+  </div>
+  <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Usage & cible</h3>
+  <div class="form-grid">
+    ${field('Usage','usage','','text','maxlength="200"')}
+    ${field('Population cible','population','','text','maxlength="200"')}
+    ${selectWithAdd('skinTypes','Type de peau',null)}
+    ${field('Sensorialité','sensory','','text','maxlength="200"')}
+    <label class="field full">Promesses cosmétiques<textarea name="promises" maxlength="500"></textarea></label>
+  </div>
+  <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Format & prix</h3>
+  <div class="form-grid">
+    ${field('Format commercial','format','','text','maxlength="100"')}
+    ${field('Packaging','packaging','','text','maxlength="100"')}
+    ${field('Responsable du projet','manager','','text','maxlength="100"')}
+    ${selectWithAdd('states','État d\'avancement',null,true)}
+    ${field('Taille du lot (kg) *','batch',100,'number','required min="0.001" step="0.001"')}
+    ${field('Poids net / unité (g) *','fill',50,'number','required min="0.001" step="0.001"')}
+  </div>
+  <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Notes internes</h3>
+  <div class="form-grid"><label class="field full">Objectif de développement<textarea name="note" maxlength="5000"></textarea></label></div>
+  <h3 style="margin:24px 0 12px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Documents de la formule</h3>
+  <div class="attachments-box"><input type="file" id="new-formula-files-input" multiple hidden>
+    <button type="button" class="btn small" id="new-formula-files-add">＋ Ajouter des fichiers</button>
+    <p class="attachments-help">PDF, Word, Excel, images ou autres documents · 2 Mo maximum par fichier · 10 fichiers maximum.</p>
+    <div class="attachments-list" id="new-formula-files-list"></div>
+  </div>`,'Créer la formule');
+
+  const newFilesInput=document.getElementById('new-formula-files-input');
+  const newFilesList=document.getElementById('new-formula-files-list');
+  const refreshNewFiles=()=>renderAttachments(newRecipeFiles,newFilesList,index=>{newRecipeFiles.splice(index,1);refreshNewFiles();});
+  document.getElementById('new-formula-files-add').onclick=()=>newFilesInput.click();
+  newFilesInput.onchange=async e=>{await addAttachments([...e.target.files],newRecipeFiles,refreshNewFiles);newFilesInput.value='';};
+  refreshNewFiles();
+
+  document.querySelectorAll('#dlg-form .add-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      const listKey=btn.dataset.list,label=btn.dataset.label;
+      promptAddToList(listKey,label).then(()=>{
+        const select=btn.parentElement.querySelector('select');
+        const current=select.value;
+        select.innerHTML=LISTS[listKey].map(x=>`<option ${x===current?'selected':''}>${esc(x)}</option>`).join('');
+      });
+    };
+  });
+
+  const zone=document.getElementById('photo-zone');
+  const previewZone=document.getElementById('photo-preview-zone');
+  const newPhotoInput=document.createElement('input');
+  newPhotoInput.type='file';newPhotoInput.accept='image/*';newPhotoInput.style.display='none';
+  document.body.appendChild(newPhotoInput);
+  zone.addEventListener('click',()=>newPhotoInput.click());
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('dragover');});
+  zone.addEventListener('dragleave',()=>zone.classList.remove('dragover'));
+  zone.addEventListener('drop',async e=>{e.preventDefault();zone.classList.remove('dragover');const f=e.dataTransfer.files[0];if(f)await handleNewPhoto(f);});
+  newPhotoInput.addEventListener('change',async e=>{const f=e.target.files[0];if(f)await handleNewPhoto(f);newPhotoInput.value='';});
+
+  async function handleNewPhoto(file){
+    if(!file.type.startsWith('image/')){toast('Fichier image requis.');return;}
+    if(file.size>2*1024*1024){toast('Image trop lourde (max 2 Mo).');return;}
+    try{
+      const dataUrl=await compressImage(file,800,0.82);
+      newRecipePhoto=dataUrl;
+      previewZone.innerHTML=`<div class="photo-preview">
+        <img src="${dataUrl}" alt="Aperçu">
+        <div class="info"><b>Photo sélectionnée</b><small>Cliquez sur « Remplacer » pour changer</small></div>
+        <button type="button" class="btn small" id="replace-photo">Remplacer</button>
+        <button type="button" class="btn small" id="remove-photo" style="color:var(--red)">Supprimer</button>
+      </div>`;
+      document.getElementById('replace-photo').onclick=()=>newPhotoInput.click();
+      document.getElementById('remove-photo').onclick=()=>{newRecipePhoto='';renderPhotoZone();};
+    }catch(err){toast('Erreur : '+err.message);}
+  }
+  function renderPhotoZone(){
+    previewZone.innerHTML=`<div class="photo-upload-zone" id="photo-zone">
+      ${I('M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z')}
+      <p><b>Cliquez pour ajouter une photo</b><br>ou glissez-déposez une image (JPG, PNG — max 2 Mo)</p></div>`;
+    document.getElementById('photo-zone').onclick=()=>newPhotoInput.click();
+  }
+
+  document.getElementById('dlg-form').onsubmit=e=>{
+    e.preventDefault();
+    const data=new FormData(e.target),err=document.getElementById('dlg-err');
+    err.style.display='none';
+    try{
+      const name=data.get('name').trim(),code=data.get('code').trim();
+      if(!name||!code)throw Error('Le nom commercial et l\'identifiant interne sont obligatoires.');
+      if(!/^[A-Za-z0-9_-]+$/.test(code))throw Error('L\'identifiant interne ne doit contenir que des lettres, chiffres, tirets et underscores.');
+      if(db.recipes.some(r=>r.code.toLowerCase()===code.toLowerCase()))throw Error('Cet identifiant interne existe déjà.');
+      const batch=Number(data.get('batch')),fill=Number(data.get('fill'));
+      if(!(batch>0)||!(fill>0))throw Error('Taille de lot et poids unitaire doivent être positifs.');
+      const now=today();
+      const r={
+        id:uid(),code,name,
+        brand:data.get('brand').trim(),
+        range:data.get('range').trim(),
+        category:data.get('categories'),
+        subCategory:data.get('subCategories'),
+        descFr:data.get('descFr').trim(),descAr:data.get('descAr').trim(),
+        usage:data.get('usage').trim(),population:data.get('population').trim(),
+        skinType:data.get('skinTypes'),sensory:data.get('sensory').trim(),
+        promises:data.get('promises').trim(),
+        format:data.get('format').trim(),packaging:data.get('packaging').trim(),
+        manager:data.get('manager').trim(),state:data.get('states'),
+        createdAt:now,updatedAt:now,photo:newRecipePhoto,attachments:newRecipeFiles,
+        note:data.get('note').trim(),
+        color:['','pink','blue','gold'][db.recipes.length%4],
+        versions:[{id:uid(),num:1,status:'dev',date:now,note:data.get('note').trim(),lines:[],
+          prices:Object.fromEntries(db.materials.map(m=>[m.id,m.price])),
+          process:'',tests:'',
+          aq:{},reg:{checklist:{},status:'Vérification nécessaire',notes:''},
+          label:{approved:false},workflow:{step:1,history:[]},
+          settings:{batch,fill,yield:100,pack:0,labor:0,energy:0,overhead:0}}]
+      };
+      db.recipes.push(r);
+      persist();
+      document.getElementById('dialog').close();
+      location.href='formule.html?id='+encodeURIComponent(r.id);
+    }catch(ex){err.textContent=ex.message;err.style.display='block';}
+  };
+}
+document.getElementById('btn-new').onclick=openNewRecipe;
+document.getElementById('results').addEventListener('click',e=>{
+  if(e.target.id==='btn-new-empty')openNewRecipe();
+});
+
+// ============================================================
+// 12. EXPORT CSV
+// ============================================================
+document.getElementById('btn-export').addEventListener('click',()=>{
+  const rows=[['Référence','Formule','Marque','Gamme','Catégorie','Sous-catégorie','Version','Statut','État','Lot kg','Rendement %','Poids unitaire g','Matière/kg','Revient/kg fini','Revient/unité','Devise','Photo']];
+  db.recipes.forEach(r=>{const v=r.versions.at(-1),c=safeCost(r,v);rows.push([r.code,r.name,r.brand||'',r.range||'',r.category,r.subCategory||'',v.num,statusLabels[v.status]||labels[v.status]||v.status,r.state||'',v.settings.batch,v.settings.yield,v.settings.fill,c.materials/(v.settings.batch||1),c.perKg,c.perUnit,db.currency,r.photo?'oui':'non']);});
+  const csv='\uFEFF'+rows.map(row=>row.map(x=>{let s=String(x??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='atelier-formules-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove();
+  toast('Export CSV généré.');
+});
+</script>
+</body>
+</html>

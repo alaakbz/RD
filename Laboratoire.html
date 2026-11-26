@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier PRODERMA — Laboratoire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a2b4c;--muted:#6b7a90;--green:#5bc0de;--line:#e5e9f0;--paper:#f8f9fc;--white:#fff;--shadow:0 4px 24px #1a2b4c0a;--red:#bb5650;--orange:#b67b34}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Georgia',serif;line-height:1.5}
+h1,h2,h3,.brand{font-family:'Playfair Display',Georgia,serif;font-weight:700}h1{font-size:31px}h2{font-size:19px}h3{font-size:15px}p{margin:0}a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;font:inherit}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.sidebar{position:fixed;inset:0 auto 0 0;width:234px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:31px 20px;z-index:20}
+.brand{text-align:center;margin-bottom:20px}.brand img{max-width:100%;height:auto;display:block;margin:0 auto}
+.workspace{border:1px solid var(--line);border-radius:9px;margin:0 0 26px;padding:13px;display:flex;gap:10px;align-items:center}
+.workspace b{font-size:12px;display:block}.workspace small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.workspace-icon{background:#eff4ee;color:var(--green);border-radius:7px;padding:7px;display:flex}
+.nav-label{font-size:10px;color:#9ba59e;letter-spacing:1.5px;font-weight:600;margin:0 13px 12px}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nav a{padding:12px 13px;display:flex;gap:12px;align-items:center;color:#7a867f;border-radius:7px;font-size:13px;font-weight:500}
+.nav a:hover{background:#f6f8f4;color:var(--green)}.nav a.active{background:#eaf2eb;color:var(--green);font-weight:700}
+.nav .count{font-size:10px;margin-left:auto;padding:2px 6px;background:#d7e7d8;border-radius:4px}
+.sidebar-bottom{margin-top:auto}.storage{border:1px solid var(--line);border-radius:9px;padding:13px;margin:30px 0 21px;color:var(--muted);font-size:11px;line-height:1.6}
+.storage b{color:var(--ink);font-size:12px;display:flex;gap:6px;align-items:center;margin-bottom:5px}
+.dot{width:6px;height:6px;background:#67a783;display:inline-block;border-radius:50%}
+.profile{border-top:1px solid var(--line);padding-top:20px;display:flex;gap:10px;align-items:center;font-size:12px}
+.avatar{background:#f0e7db;color:#8a6e49;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:11px;font-weight:700}
+.profile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.shell{margin-left:234px}
+.topbar{height:78px;background:#ffffffb8;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 39px}
+.crumb{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:12px}.crumb span:last-child{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:18px}.date{font-size:11px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:6px 10px;border-radius:20px;background:#fff;color:var(--muted);font-size:10px}
+.content{max-width:1590px;padding:34px 39px 32px;margin:auto}
+.heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:27px}
+.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:600;color:var(--muted);margin-bottom:9px}
+.subtitle{margin-top:9px;color:var(--muted);font-size:13px;line-height:1.6}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:10px 15px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:600;min-height:39px;font-family:'Georgia',serif}
+.btn:hover{background:#f0f4ed}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{color:var(--red);border-color:#f0d3ce}.btn.danger:hover{background:#fff0ed}
+.btn.small{padding:7px 11px;min-height:32px;font-size:11px}.btn svg{width:16px;height:16px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;gap:12px}
+.callout{padding:13px 17px;background:#f1f5ee;border:1px solid #e2e9dc;border-radius:7px;color:#6b8164;font-size:11px;line-height:1.7;margin-bottom:19px;display:flex;align-items:center;gap:10px}
+.callout.warn{background:#fff8e9;color:#a57a31;border-color:#f0dfbc}
+.search{display:flex;gap:8px;align-items:center;background:#f8f9f6;border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+.search svg{width:15px;color:#8d9890}.search input{border:0;outline:none;background:transparent;width:160px;font-size:11px;color:var(--ink)}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{background:#fafbf8;color:#8e9990;letter-spacing:.65px;font-size:9px;text-transform:uppercase;font-weight:600;padding:13px 20px;border-block:1px solid var(--line);white-space:nowrap}
+td{border-bottom:1px solid #f0f2ed;padding:17px 20px;font-size:12px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}tr:hover td{background:#fbfcf9}
+.badge{padding:5px 8px;border-radius:5px;background:#f0f1ee;color:#869087;font-size:10px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.badge.valid{background:#eaf3e9;color:#527c56}.badge.warn{background:#faf1df;color:#af873d}.badge.draft{background:#edf0f5;color:#7a8ba0}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-footer{padding:15px 22px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+.empty{padding:50px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.empty svg{width:30px;height:30px;color:#9eb69c;margin-bottom:14px}
+.unit{font-size:10px;color:var(--muted)}.muted{color:var(--muted)}
+.bottom-note{margin-top:22px;color:#9ca69e;font-size:10px;display:flex;justify-content:space-between}
+/* Dialogs & forms */
+dialog{padding:0;border:1px solid var(--line);border-radius:13px;width:800px;max-width:calc(100vw - 30px);max-height:90dvh;box-shadow:0 20px 90px #16392c33}
+dialog::backdrop{background:#15372e50}.dialog-head{display:flex;justify-content:space-between;padding:23px 26px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2}
+.dialog-body{padding:24px 26px;overflow:auto;max-height:calc(90dvh - 150px)}.dialog-footer{padding:18px 26px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px;background:#fafbf8;position:sticky;bottom:0;z-index:2}
+.dialog-help{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:21px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field{display:flex;flex-direction:column;gap:7px;color:#6d7e71;font-size:11px}
+.field input,.field select,.field textarea{background:#fafbf8;border:1px solid #dfe5db;border-radius:6px;padding:10px 11px;width:100%;color:var(--ink);font-size:12px}
+.field textarea{min-height:70px;resize:vertical;line-height:1.7}
+.field.full{grid-column:1/-1}
+.section-title{font-size:11px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px;margin:20px 0 12px;font-weight:600}
+.section-title:first-child{margin-top:0}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:7px;color:var(--muted);background:transparent;border-radius:5px}
+.icon-btn:hover{background:#edf3ed;color:var(--green)}
+.form-error{color:#b34c42;background:#fff0ed;padding:11px;border-radius:5px;font-size:12px;margin-top:15px;display:none;line-height:1.7}
+/* Paramètres d'analyse */
+.param-row{display:grid;grid-template-columns:1fr 100px 1fr 30px;gap:8px;align-items:center;margin-bottom:8px}
+.param-row input{padding:7px;border:1px solid #e5e9f0;border-radius:5px;font-size:12px;width:100%}
+.param-row.header{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+/* Upload Zone */
+.upload-zone{border:2px dashed var(--line);border-radius:10px;padding:20px;text-align:center;cursor:pointer;background:#fafbf8;transition:all .2s}
+.upload-zone:hover{border-color:var(--green);background:#f1f8fa}
+.upload-zone svg{width:32px;height:32px;color:#9eb69c;margin-bottom:10px}
+.upload-zone p{font-size:12px;color:var(--muted)}
+.file-preview{display:flex;align-items:center;gap:10px;background:#fafbf8;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:10px}
+.file-preview .icon{background:#eaf2eb;color:var(--green);border-radius:6px;padding:8px}
+.file-preview .info{flex:1;min-width:0}
+.file-preview .info b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-preview .info small{font-size:10px;color:var(--muted)}
+#toast{position:fixed;bottom:28px;left:calc(50% + 100px);transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1e4b3c;color:#fff;padding:13px 20px;border-radius:9px;z-index:100;font-size:12px;transition:all .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.sidebar{width:190px}.shell{margin-left:190px}.heading{flex-wrap:wrap}}
+@media(max-width:760px){.sidebar{width:66px;padding:24px 9px}.brand img{max-width:40px}.workspace,.nav-label,.storage,.profile,.nav .nav-text,.nav .count{display:none}.nav a{padding:12px;justify-content:center}.shell{margin-left:66px}.content{padding:25px 17px}.topbar{height:61px;padding:0 18px}.topbar .date,.topbar .pill{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.param-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><img src="img/logo.png" alt="PRODERMA"></div>
+  <div class="workspace"><span class="workspace-icon"><svg viewBox="0 0 24 24"><path d="M20 3C6 2 2 9 5 16s13 6 15-13zM5 20l11-12"/></svg></span><div><b>Laboratoire R&D</b><small>Espace de formulation</small></div></div>
+  <div class="nav-label">ESPACE DE TRAVAIL</div>
+  <nav class="nav">
+    <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span class="nav-text">Vue d'ensemble</span></a>
+    <a href="formules.html"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3"/></svg><span class="nav-text">Formules</span></a>
+    <a href="matieres.html"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5zM3 8l9 5 9-5M12 13v9"/></svg><span class="nav-text">Matières</span></a>
+   
+    <a href="production.html"><svg viewBox="0 0 24 24"><path d="M3 21V9l6 3V6l6 4V3h6v18H3z"/></svg><span class="nav-text">Production</span></a>
+    
+    
+    <a href="laboratoire.html" class="active"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3"/></svg><span class="nav-text">Laboratoire (Analyses)</span></a>
+    
+  </nav>
+  <div class="sidebar-bottom">
+    <nav class="nav"><a href="guide.html"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9a3 3 0 0 1 6 0c0 2-3 2-3 5M12 17h.01"/></svg><span class="nav-text">Guide</span></a>
+    <a href="parametres.html"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span class="nav-text">Paramètres</span></a></nav>
+    <div class="storage"><b><i class="dot"></i> Sauvegarde locale</b>Vos données sont conservées dans ce navigateur.</div>
+    <div class="profile"><div class="avatar">RD</div><div><b>Équipe formulation</b><small>Recherche & développement</small></div></div>
+  </div>
+</aside>
+<div class="shell">
+  <header class="topbar"><div class="crumb">Laboratoire <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><span>Analyses</span></div>
+    <div class="top-actions"><span class="date" id="today"></span><span class="pill"><i class="dot"></i> Espace privé</span></div></header>
+  <main class="content">
+    <div class="heading">
+      <div><p class="eyebrow">CONTRÔLE QUALITÉ</p><h1>Analyses du laboratoire.</h1><p class="subtitle">Centralisez les résultats physico-chimiques et microbiologiques de vos matières premières.</p></div>
+      <div class="actions"><button class="btn primary" id="btn-new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nouvelle analyse</button></div>
+    </div>
+    <div class="callout"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5z"/></svg>Vous pouvez joindre le rapport d'analyse au format PDF ou Word.</div>
+    
+    <section class="panel">
+      <div class="panel-head"><h2>Historique des analyses <span class="muted" style="font-size:12px" id="count"></span></h2>
+        <label class="search"><svg viewBox="0 0 24 24"><path d="M21 21l-5-5M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15z"/></svg><input id="search" placeholder="Matière, analyste…"></label>
+      </div>
+      <div id="results"></div>
+      <div class="table-footer"><span>Fichiers stockés localement.</span><span id="currency"></span></div>
+    </section>
+    <footer class="bottom-note"><span>ATELIER PRODERMA · Analyses</span><span>Données locales</span></footer>
+  </main>
+</div>
+<dialog id="dialog"></dialog><div id="toast"></div>
+
+<script>
+// ============================================================
+// 1. BASE DE DONNÉES & EXEMPLES (SEED)
+// ============================================================
+const KEY='atelier-formulation-v1';
+
+function seed(){
+  return {
+    schema:1,
+    currency:'DZD',
+    materials:[
+      {id:'m1',code:'MP-001',name:'Eau purifiée',inci:'Aqua',price:12},
+      {id:'m2',code:'MP-002',name:'Glycérine végétale',inci:'Glycerin',price:480},
+      {id:'m3',code:'MP-003',name:'Gel d\'aloe vera',inci:'Aloe Barbadensis Leaf Juice',price:690},
+      {id:'m4',code:'MP-004',name:'Huile d\'amande douce',inci:'Prunus Amygdalus Dulcis Oil',price:1850}
+    ],
+    recipes:[],
+    batches:[],
+    activities:[],
+    analyses:[
+      {
+        id:'an1', materialId:'m3', type:'Physico-chimique', date:'2026-10-25', analyst:'Dr. Amine',
+        params:[
+          {name:'pH', val:'5.5', spec:'5.0 - 6.0'},
+          {name:'Aspect', val:'Gel limpide', spec:'Conforme'},
+          {name:'Viscosité (cP)', val:'3200', spec:'2500 - 4000'}
+        ],
+        fileName:'Rapport_Aloe_Vera_2026.pdf',
+        fileData:'data:application/pdf;base64,JVBERi0xLjQKJcfsj6IKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvTWVkaWFCb3hbMCAwIDYxMiA3OTJdL1BhcmVudCAyIDAgUi9SZXNvdXJjZXM8PC9Gb250PDwvRjEgNCAwIFI+Pj4+L0NvbnRlbnRzIDUgMCBSPj4KZW5kb2JqCjQgMCBvYmoKPDwvVHlwZS9Gb250L1N1YnR5cGUvVHlwZTEvQmFzZUZvbnQvSGVsdmV0aWNhPj4KZW5kb2JqCjUgMCBvYmoKPDwvTGVuZ3RoIDQ0Pj4Kc3RyZWFtCkJUCi9GMSAxMiBUZgoxMCA3MDAgVGQKKFJhcHBvcnQgZCBBbmFseXNlKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDYyIDAwMDAwIG4gCjAwMDAwMDAxMTcgMDAwMDAgbiAKMDAwMDAwMDI0NyAwMDAwMCBuIAowMDAwMDAwMzI2IDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA2L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKNDE5CiUlRU9GCg==',
+        createdAt:new Date().toISOString()
+      },
+      {
+        id:'an2', materialId:'m4', type:'Microbiologique', date:'2026-10-26', analyst:'Sarah L.',
+        params:[
+          {name:'Germes totaux', val:'< 100 UFC/g', spec:'< 1000 UFC/g'},
+          {name:'E. Coli', val:'Absence', spec:'Absence'},
+          {name:'Levures & Moisissures', val:'Absence', spec:'< 100 UFC/g'}
+        ],
+        fileName:null, fileData:null,
+        createdAt:new Date().toISOString()
+      },
+      {
+        id:'an3', materialId:'m2', type:'Physico-chimique', date:'2026-10-27', analyst:'Dr. Amine',
+        params:[
+          {name:'Indice de réfraction', val:'1.473', spec:'1.470 - 1.475'},
+          {name:'Densité', val:'1.260', spec:'1.250 - 1.270'},
+          {name:'Couleur', val:'Incolore', spec:'Conforme'}
+        ],
+        fileName:'Fiche_Technique_Glycerine.docx',
+        fileData:'data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,UEsDBBQABgAIAAAAIQDfpNJsDgYAAA0GAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbCCiLgEoAgA=',
+        createdAt:new Date().toISOString()
+      }
+    ]
+  };
+}
+
+function loadDB(){
+  let raw=null;try{raw=localStorage.getItem(KEY);}catch{}
+  if(!raw){
+    const fresh=seed();
+    try{localStorage.setItem(KEY,JSON.stringify(fresh));}catch{}
+    return fresh;
+  }
+  try{
+    const p=JSON.parse(raw);
+    if(!p.analyses)p.analyses=[];
+    if(!p.materials)p.materials=[];
+    // Migration : ajouter des exemples si la base existante est vide d'analyses
+    if(p.analyses.length===0){
+      const s = seed();
+      p.analyses = s.analyses;
+      try{localStorage.setItem(KEY,JSON.stringify(p));}catch{}
+    }
+    return p;
+  }catch{
+    const fresh=seed();
+    try{localStorage.setItem(KEY,JSON.stringify(fresh));}catch{}
+    return fresh;
+  }
+}
+let db=loadDB();
+
+const fmt=(n,d=2)=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const date=s=>new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>crypto?.randomUUID?.()||'id-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+const I=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch{}}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),4000);}
+
+// ============================================================
+// 2. INITIALISATION
+// ============================================================
+document.getElementById('today').textContent=date(today());
+document.getElementById('count').textContent=db.analyses.length;
+document.getElementById('currency').textContent=db.currency||'DZD';
+
+let query='';
+function renderTable(){
+  const list = db.analyses.filter(a => {
+    const mat = db.materials.find(m => m.id === a.materialId);
+    const str = (mat?mat.name:'') + ' ' + a.analyst + ' ' + a.type;
+    return str.toLowerCase().includes(query.toLowerCase());
+  }).sort((a,b)=> new Date(b.date) - new Date(a.date));
+
+  document.getElementById('results').innerHTML = list.length ? `
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Matière</th>
+            <th>Type d'analyse</th>
+            <th>Analyste</th>
+            <th>Rapport</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map(a => {
+            const mat = db.materials.find(m => m.id === a.materialId);
+            return `<tr>
+              <td>${date(a.date)}</td>
+              <td><b>${esc(mat ? mat.name : 'Matière supprimée')}</b><br><small class="muted">${esc(mat ? mat.code : '')}</small></td>
+              <td><span class="badge ${a.type==='Physico-chimique'?'valid':'draft'}">${esc(a.type)}</span></td>
+              <td>${esc(a.analyst)}</td>
+              <td>
+                ${a.fileName ? `<a href="${a.fileData}" download="${esc(a.fileName)}" class="btn small" style="text-decoration:none;display:inline-flex;gap:4px;color:var(--green);border-color:var(--green)">${I('M14 2H4v20h16V8l-6-6zM14 2v6h6')} ${esc(a.fileName).substring(0,15)}...</a>` : '<span class="muted">Aucun</span>'}
+              </td>
+              <td>
+                <button class="icon-btn" onclick="viewAnalysis('${a.id}')" title="Voir les résultats">${I('M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z')}</button>
+                <button class="icon-btn" onclick="deleteAnalysis('${a.id}')" title="Supprimer">${I('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15')}</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  ` : `<div class="empty">${I('M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3')}<h3>Aucune analyse</h3><p>Ajoutez un rapport d'analyse pour commencer.</p></div>`;
+}
+renderTable();
+document.getElementById('search').addEventListener('input',e=>{query=e.target.value;renderTable();});
+
+// ============================================================
+// 3. FORMULAIRE D'AJOUT
+// ============================================================
+document.getElementById('btn-new').addEventListener('click',()=>{
+  if(!db.materials || db.materials.length === 0){
+    return toast("Veuillez d'abord ajouter des matières premières dans la base.");
+  }
+
+  const matOptions = db.materials.map(m => `<option value="${m.id}">${esc(m.name)} (${esc(m.code)})</option>`).join('');
+
+  document.getElementById('dialog').innerHTML = `
+    <form id="dlg-form">
+      <div class="dialog-head">
+        <h2>Nouvelle analyse</h2>
+        <button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button>
+      </div>
+      
+      <div class="dialog-body">
+        <div class="form-grid">
+          <label class="field">Matière première *
+            <select name="materialId" required>${matOptions}</select>
+          </label>
+          <label class="field">Type d'analyse *
+            <select name="type" required>
+              <option value="Physico-chimique">Physico-chimique</option>
+              <option value="Microbiologique">Microbiologique</option>
+            </select>
+          </label>
+          <label class="field">Date de l'analyse *
+            <input type="date" name="date" value="${today()}" required>
+          </label>
+          <label class="field">Analyste *
+            <input type="text" name="analyst" required maxlength="100" placeholder="Nom de l'analyste">
+          </label>
+        </div>
+
+        <div class="section-title" style="margin-top:24px">Résultats des tests</div>
+        <div class="param-row header">
+          <span>Paramètre (ex: pH, Viscosité)</span>
+          <span>Résultat</span>
+          <span>Spécification</span>
+          <span></span>
+        </div>
+        <div id="params-container">
+          ${paramRow()}
+        </div>
+        <button type="button" class="btn small" id="add-param">+ Ajouter un paramètre</button>
+
+        <div class="section-title" style="margin-top:24px">Rapport d'analyse (Optionnel)</div>
+        <div class="upload-zone" id="upload-zone">
+          ${I('M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12')}
+          <p><b>Cliquez pour joindre un fichier</b><br>PDF, DOC, DOCX (Max 5 Mo)</p>
+        </div>
+        <input type="file" id="file-input" accept=".pdf,.doc,.docx" hidden>
+        <div id="file-preview"></div>
+
+        <div class="form-error" id="dlg-err"></div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button>
+        <button type="submit" class="btn primary">Enregistrer</button>
+      </div>
+    </form>
+  `;
+  document.getElementById('dialog').showModal();
+
+  // Gestion dynamique des paramètres
+  function paramRow() {
+    return `<div class="param-row" data-param>
+      <input name="param_name" placeholder="Ex: pH" required>
+      <input name="param_val" placeholder="Ex: 5.5" required>
+      <input name="param_spec" placeholder="Ex: 5.0 - 6.0">
+      <button type="button" class="icon-btn" onclick="this.parentElement.remove()">${I('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15')}</button>
+    </div>`;
+  }
+  document.getElementById('add-param').onclick = () => {
+    document.getElementById('params-container').insertAdjacentHTML('beforeend', paramRow());
+  };
+
+  // Gestion de l'upload de fichier
+  let currentFile = null;
+  const zone = document.getElementById('upload-zone');
+  const fileInput = document.getElementById('file-input');
+  const preview = document.getElementById('file-preview');
+
+  zone.onclick = () => fileInput.click();
+  fileInput.onchange = (e) => {
+    const file = e.target.files[0];
+    if(!file) return;
+    if(file.size > 5 * 1024 * 1024) {
+      toast('Fichier trop volumineux (max 5 Mo).');
+      fileInput.value = '';
+      return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      currentFile = { name: file.name, data: ev.target.result };
+      preview.innerHTML = `
+        <div class="file-preview">
+          <div class="icon">${I('M14 2H4v20h16V8l-6-6zM14 2v6h6')}</div>
+          <div class="info"><b>${esc(file.name)}</b><small>${(file.size/1024).toFixed(1)} Ko</small></div>
+          <button type="button" class="btn small danger" id="remove-file">Retirer</button>
+        </div>
+      `;
+      document.getElementById('remove-file').onclick = () => {
+        currentFile = null;
+        preview.innerHTML = '';
+        fileInput.value = '';
+      };
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Soumission du formulaire
+  document.getElementById('dlg-form').onsubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const err = document.getElementById('dlg-err');
+    err.style.display = 'none';
+
+    try {
+      const materialId = data.get('materialId');
+      const type = data.get('type');
+      const dateVal = data.get('date');
+      const analyst = data.get('analyst').trim();
+
+      if(!materialId || !type || !dateVal || !analyst) throw new Error('Veuillez remplir tous les champs obligatoires.');
+
+      // Récupérer les paramètres
+      const params = [];
+      document.querySelectorAll('[data-param]').forEach(row => {
+        const name = row.querySelector('[name="param_name"]').value.trim();
+        const val = row.querySelector('[name="param_val"]').value.trim();
+        const spec = row.querySelector('[name="param_spec"]').value.trim();
+        if(name && val) params.push({ name, val, spec });
+      });
+
+      if(params.length === 0) throw new Error('Ajoutez au moins un paramètre d\'analyse.');
+
+      // Créer l'analyse
+      const newAnalysis = {
+        id: uid(),
+        materialId,
+        type,
+        date: dateVal,
+        analyst,
+        params,
+        fileName: currentFile ? currentFile.name : null,
+        fileData: currentFile ? currentFile.data : null,
+        createdAt: new Date().toISOString()
+      };
+
+      db.analyses.push(newAnalysis);
+      persist();
+      document.getElementById('dialog').close();
+      renderTable();
+      document.getElementById('count').textContent = db.analyses.length;
+      toast('Analyse enregistrée avec succès.');
+
+    } catch(ex) {
+      err.textContent = ex.message;
+      err.style.display = 'block';
+    }
+  };
+});
+
+// ============================================================
+// 4. VOIR & SUPPRIMER
+// ============================================================
+window.viewAnalysis = function(id) {
+  const a = db.analyses.find(x => x.id === id);
+  if(!a) return;
+  const mat = db.materials.find(m => m.id === a.materialId);
+
+  document.getElementById('dialog').innerHTML = `
+    <div class="dialog-head">
+      <h2>Détail de l'analyse</h2>
+      <button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-grid" style="margin-bottom:20px">
+        <div><small class="muted">Matière</small><p><b>${esc(mat ? mat.name : 'Inconnue')}</b></p></div>
+        <div><small class="muted">Type</small><p><b>${esc(a.type)}</b></p></div>
+        <div><small class="muted">Date</small><p><b>${date(a.date)}</b></p></div>
+        <div><small class="muted">Analyste</small><p><b>${esc(a.analyst)}</b></p></div>
+      </div>
+
+      <div class="section-title">Résultats</div>
+      <table style="border:1px solid var(--line); border-radius:6px; margin-bottom:20px">
+        <thead><tr><th>Paramètre</th><th>Résultat</th><th>Spécification</th></tr></thead>
+        <tbody>
+          ${a.params.map(p => `<tr><td>${esc(p.name)}</td><td><b>${esc(p.val)}</b></td><td class="muted">${esc(p.spec||'—')}</td></tr>`).join('')}
+        </tbody>
+      </table>
+
+      ${a.fileName ? `
+        <div class="section-title">Rapport joint</div>
+        <a href="${a.fileData}" download="${esc(a.fileName)}" class="btn" style="text-decoration:none; display:inline-flex">
+          ${I('M14 2H4v20h16V8l-6-6zM14 2v6h6')} Télécharger ${esc(a.fileName)}
+        </a>
+      ` : ''}
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn" onclick="document.getElementById('dialog').close()">Fermer</button>
+    </div>
+  `;
+  document.getElementById('dialog').showModal();
+};
+
+window.deleteAnalysis = function(id) {
+  if(!confirm('Supprimer cette analyse définitivement ?')) return;
+  db.analyses = db.analyses.filter(a => a.id !== id);
+  persist();
+  renderTable();
+  document.getElementById('count').textContent = db.analyses.length;
+  toast('Analyse supprimée.');
+};
+</script>
+</body>
+</html>

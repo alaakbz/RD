@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier PRODERMA — Détail formule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a2b4c;--muted:#6b7a90;--green:#5bc0de;--line:#e5e9f0;--paper:#f8f9fc;--white:#fff;--shadow:0 4px 24px #1a2b4c0a;--red:#bb5650}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Georgia',serif;line-height:1.5}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700}h1{font-size:31px}h2{font-size:19px}h3{font-size:15px}p{margin:0}a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;font:inherit}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.sidebar{position:fixed;inset:0 auto 0 0;width:234px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:31px 20px;z-index:20}
+.brand{text-align:center;margin-bottom:20px}.brand img{max-width:100%;height:auto;display:block;margin:0 auto}
+.workspace{border:1px solid var(--line);border-radius:9px;margin:0 0 26px;padding:13px;display:flex;gap:10px;align-items:center}
+.workspace b{font-size:12px;display:block}.workspace small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.workspace-icon{background:#eff4ee;color:var(--green);border-radius:7px;padding:7px;display:flex}
+.nav-label{font-size:10px;color:#9ba59e;letter-spacing:1.5px;font-weight:600;margin:0 13px 12px}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nav a{padding:12px 13px;display:flex;gap:12px;align-items:center;color:#7a867f;border-radius:7px;font-size:13px;font-weight:500}
+.nav a:hover{background:#f6f8f4;color:var(--green)}.nav a.active{background:#eaf2eb;color:var(--green);font-weight:700}
+.nav .count{font-size:10px;margin-left:auto;padding:2px 6px;background:#d7e7d8;border-radius:4px}
+.sidebar-bottom{margin-top:auto}.storage{border:1px solid var(--line);border-radius:9px;padding:13px;margin:30px 0 21px;color:var(--muted);font-size:11px;line-height:1.6}
+.storage b{color:var(--ink);font-size:12px;display:flex;gap:6px;align-items:center;margin-bottom:5px}
+.dot{width:6px;height:6px;background:#67a783;display:inline-block;border-radius:50%}
+.profile{border-top:1px solid var(--line);padding-top:20px;display:flex;gap:10px;align-items:center;font-size:12px}
+.avatar{background:#f0e7db;color:#8a6e49;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:11px;font-weight:700}
+.profile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.shell{margin-left:234px}
+.topbar{height:78px;background:#ffffffb8;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 39px}
+.crumb{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:12px}.crumb span:last-child{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:18px}.date{font-size:11px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:6px 10px;border-radius:20px;background:#fff;color:var(--muted);font-size:10px}
+.content{max-width:1590px;padding:34px 39px 32px;margin:auto}
+.heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:27px}
+.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:600;color:var(--muted);margin-bottom:9px}
+.subtitle{margin-top:9px;color:var(--muted);font-size:13px;line-height:1.6}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:10px 15px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:600;min-height:39px;font-family:'Georgia',serif}
+.btn:hover{background:#f0f4ed}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.small{padding:7px 11px;min-height:32px;font-size:11px}.btn svg{width:16px;height:16px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 23px;gap:26px;overflow-x:auto}
+.tabs button{padding:13px 0 15px;background:transparent;color:var(--muted);border-bottom:2px solid transparent;font-size:12px;white-space:nowrap;display:flex;gap:7px;align-items:center}
+.tabs button.active{border-color:var(--green);color:var(--green);font-weight:700}
+.back{margin-bottom:19px}
+.detail-head{display:flex;align-items:center;gap:15px}
+.formula-tile{width:51px;height:53px;border-radius:8px;background:#eaf1df;display:grid;place-items:center;color:#6b8a47;flex-shrink:0}
+.formula-tile.pink{background:#f4e8e6;color:#b38a80}.formula-tile.blue{background:#e5eef0;color:#70919b}.formula-tile.gold{background:#f5edde;color:#b2935c}
+.meta{display:flex;gap:10px;align-items:center;color:var(--muted);margin-top:8px;font-size:11px;flex-wrap:wrap}
+.version-picker{border:1px solid var(--line);padding:8px 10px;color:var(--ink);border-radius:6px;background:#fff;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;gap:12px}
+.panel-head small{font-size:11px;color:var(--muted)}
+.panel-body{padding:22px}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{background:#fafbf8;color:#8e9990;letter-spacing:.65px;font-size:9px;text-transform:uppercase;font-weight:600;padding:13px 20px;border-block:1px solid var(--line);white-space:nowrap}
+td{border-bottom:1px solid #f0f2ed;padding:17px 20px;font-size:12px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+.phase{width:22px;height:22px;border-radius:5px;background:#eef2e9;display:grid;place-items:center;font-size:10px;color:#75916d}
+.formula-name{display:flex;gap:11px;align-items:center}
+.formula-name b{font-weight:600;display:block;font-size:12px}.formula-name small{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+.badge{padding:5px 8px;border-radius:5px;background:#f0f1ee;color:#869087;font-size:10px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.badge.valid,.badge.approved{background:#eaf3e9;color:#527c56}.badge.test,.badge.eval{background:#faf1df;color:#af873d}.badge.draft,.badge.dev,.badge.archived{background:#edf0f5;color:#7a8ba0}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.summary-line{display:flex;justify-content:space-between;padding:12px 0;font-size:12px;border-bottom:1px solid var(--line);gap:12px}
+.summary-line:last-child{border:0}.summary-line small{color:var(--muted);font-size:10px}
+.summary-total{background:var(--green);color:#fff;border-radius:9px;padding:20px;margin-top:16px}
+.summary-total span{color:#bcd5c6;font-size:11px}.summary-total strong{font-family:'Playfair Display',Georgia,serif;font-size:27px;letter-spacing:-1px;display:block;margin-top:7px}.summary-total small{font-size:10px;color:#bcd5c6;display:block;margin-top:7px}
+.aside-card{padding:21px;margin-bottom:19px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.aside-card h3{margin-bottom:20px}
+.insight{background:#eef1e7;border:0}.insight h3{line-height:1.6;font-size:13px;margin-bottom:8px}.insight p{font-size:11px;line-height:1.8;color:#88917b;margin-bottom:16px}
+.callout{padding:13px 17px;background:#f1f5ee;border:1px solid #e2e9dc;border-radius:7px;color:#6b8164;font-size:11px;line-height:1.7;margin-bottom:19px;display:flex;align-items:center;gap:10px}
+.callout.warn{background:#fff8e9;color:#a57a31;border-color:#f0dfbc}
+.text-link{border:0;background:none;color:var(--green);font-size:11px;padding:0;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.stack{display:flex;flex-direction:column;gap:20px}
+.version-card{display:flex;gap:20px;align-items:flex-start;padding:24px;border-bottom:1px solid var(--line)}
+.version-card:last-child{border:0}.version-bubble{padding:11px;background:#edf3e9;border-radius:8px;font-weight:700;color:var(--green)}
+.version-card p{color:var(--muted);font-size:12px;line-height:1.8;margin-top:8px}
+.version-changes{margin-top:12px;display:flex;flex-direction:column;gap:5px}
+.chg{font-size:11px;line-height:1.6;padding:5px 9px;border-radius:5px;background:#f7f8f5;color:#5f6b62;border-left:3px solid #d7ddd4}
+.chg.add{border-color:#5bc0de;background:#f0f8fb;color:#3f7f93}
+.chg.mod{border-color:#d9a441;background:#fdf7e9;color:#8a6a24}
+.chg.del{border-color:#bb5650;background:#fdf1ef;color:#9a4842}
+.chg.none{color:var(--muted);background:transparent;border-color:var(--line)}
+.empty{padding:50px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.empty svg{width:30px;height:30px;color:#9eb69c;margin-bottom:14px}.empty h3{margin-bottom:7px;color:var(--ink)}
+.unit{font-size:10px;color:var(--muted)}.muted{color:var(--muted)}
+.bottom-note{margin-top:22px;color:#9ca69e;font-size:10px;display:flex;justify-content:space-between;gap:15px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field{display:flex;flex-direction:column;gap:7px;color:#6d7e71;font-size:11px}
+.field input,.field select,.field textarea{background:#fafbf8;border:1px solid #dfe5db;border-radius:6px;padding:10px 11px;min-width:0;width:100%;color:var(--ink);font-size:12px}
+.field textarea{min-height:85px;resize:vertical;line-height:1.7}.field.full{grid-column:1/-1}
+.field-with-add{display:flex;gap:6px;align-items:stretch}
+.field-with-add select,.field-with-add input{flex:1;min-width:0}
+.field-with-add .add-btn{background:var(--green);color:#fff;border-radius:6px;padding:0 10px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:36px;cursor:pointer}
+.field-with-add .add-btn:hover{background:#4da8c9}
+.form-error{color:#b34c42;background:#fff0ed;padding:11px;border-radius:5px;font-size:12px;margin-top:15px;display:none;line-height:1.7}
+dialog{padding:0;border:1px solid var(--line);border-radius:13px;width:700px;max-width:calc(100vw - 30px);max-height:90dvh;box-shadow:0 20px 90px #16392c33}
+dialog::backdrop{background:#15372e50}.dialog-head{display:flex;justify-content:space-between;padding:23px 26px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2}
+.dialog-body{padding:24px 26px;overflow:auto;max-height:calc(90dvh - 150px)}.dialog-footer{padding:18px 26px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px;background:#fafbf8;position:sticky;bottom:0;z-index:2}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:7px;color:var(--muted);background:transparent;border-radius:5px}
+.icon-btn:hover{background:#edf3ed;color:var(--green)}
+#toast{position:fixed;bottom:28px;left:calc(50% + 100px);transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1e4b3c;color:#fff;padding:13px 20px;border-radius:9px;z-index:100;font-size:12px;transition:all .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.fiche-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fiche-grid > div{font-size:12px}
+.fiche-grid small{color:var(--muted);font-size:10px;display:block;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.fiche-grid p{line-height:1.6}
+.label-lang{display:flex;align-items:center;gap:18px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.label-lang b{font-family:'Playfair Display',Georgia,serif;font-size:16px;color:var(--ink)}
+.label-lang label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;cursor:pointer}
+.label-lang input{width:14px;height:14px;accent-color:var(--green);margin:0}
+.label-form{display:flex;flex-direction:column;gap:22px}
+.label-field{display:flex;flex-direction:column;gap:8px}
+.label-field-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.label-field-head>span{font-size:11px;color:#6d7e71;font-weight:600;letter-spacing:.2px}
+.label-field-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.label-field input,.label-field textarea{background:#fafbf8;border:1px solid #dfe5db;border-radius:6px;padding:10px 11px;width:100%;color:var(--ink);font-size:12px;font-family:'Georgia',serif}
+.label-field textarea{resize:vertical;line-height:1.7;min-height:54px}
+.label-field input:focus,.label-field textarea:focus{outline:none;border-color:var(--green);background:#fff}
+.label-field textarea[name="lf-ingredients"]{min-height:88px}
+.label-actions{display:flex;justify-content:flex-end;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.label-field .btn svg{width:14px;height:14px}
+.label-field .text-link svg{width:14px;height:14px}
+@media(max-width:1000px){.sidebar{width:190px}.shell{margin-left:190px}.layout{grid-template-columns:1fr}.fiche-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{width:66px;padding:24px 9px}.brand img{max-width:40px}.workspace,.nav-label,.storage,.profile,.nav .nav-text,.nav .count{display:none}.nav a{padding:12px;justify-content:center}.shell{margin-left:66px}.content{padding:25px 17px}.topbar{height:61px;padding:0 18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.detail-head .formula-tile{display:none}.fiche-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><img src="img/logo.png" alt="PRODERMA"></div>
+  <div class="workspace"><span class="workspace-icon"><svg viewBox="0 0 24 24"><path d="M20 3C6 2 2 9 5 16s13 6 15-13zM5 20l11-12"/></svg></span><div><b>Laboratoire R&D</b><small>Espace de formulation</small></div></div>
+  <div class="nav-label">ESPACE DE TRAVAIL</div>
+  <nav class="nav">
+    <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span class="nav-text">Vue d'ensemble</span></a>
+    <a href="formules.html" class="active"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3"/></svg><span class="nav-text">Formules</span><span class="count" id="recipe-count">0</span></a>
+    <a href="matieres.html"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5zM3 8l9 5 9-5M12 13v9"/></svg><span class="nav-text">Matières</span></a>
+    <a href="production.html"><svg viewBox="0 0 24 24"><path d="M3 21V9l6 3V6l6 4V3h6v18H3z"/></svg><span class="nav-text">Production</span></a>
+    <a href="couts.html"><svg viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-4M13 16V8M18 16V5"/></svg><span class="nav-text">Coûts</span></a>
+
+  </nav>
+  <div class="sidebar-bottom">
+    <nav class="nav"><a href="guide.html"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9a3 3 0 0 1 6 0c0 2-3 2-3 5M12 17h.01"/></svg><span class="nav-text">Guide</span></a>
+    <a href="parametres.html"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span class="nav-text">Paramètres</span></a></nav>
+    <div class="storage"><b><i class="dot"></i> Sauvegarde locale</b>Vos données sont conservées dans ce navigateur.</div>
+    <div class="profile"><div class="avatar">RD</div><div><b>Équipe formulation</b><small>Recherche & développement</small></div></div>
+  </div>
+</aside>
+<div class="shell">
+  <header class="topbar"><div class="crumb">Laboratoire <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><span id="crumb-page">Détail formule</span></div>
+    <div class="top-actions"><span class="date" id="today"></span><span class="pill"><i class="dot"></i> Espace privé</span></div></header>
+  <main class="content" id="app"></main>
+</div>
+<dialog id="dialog"></dialog>
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// 1. LISTES DE RÉFÉRENCE
+// ============================================================
+const KEY='atelier-formulation-v1';
+const LISTS_KEY='atelier-formulation-lists';
+const labels={draft:'Brouillon',test:'En essai',valid:'Validée',archived:'Archivée',dev:'En développement',eval:'En évaluation',approved:'Approuvée',transferred:'Transférée'};
+const statusLabels={dev:'En développement',eval:'En évaluation',approved:'Approuvée',transferred:'Transférée en production',archived:'Archivée'};
+const DEFAULT_LISTS={
+  categories:['Crème','Gel','Crème-gel','Sérum','Shampooing','Gel douche','Savon liquide','Savon intime'],
+  subCategories:['Visage','Corps','Mains','Cheveux','Intime','Autre'],
+  skinTypes:['Tous types','Peau sèche','Peau grasse','Peau mixte','Peau sensible','Peau mature','Peau jeune'],
+  states:['Idée','Brief validé','Formulation en cours','Essais en cours','En évaluation AQ','Approuvée','Transférée en production','Archivée']
+};
+function loadLists(){
+  try{
+    const raw=localStorage.getItem(LISTS_KEY);
+    if(!raw)return structuredClone(DEFAULT_LISTS);
+    const parsed=JSON.parse(raw);
+    for(const k of Object.keys(DEFAULT_LISTS)){
+      if(!Array.isArray(parsed[k]))parsed[k]=structuredClone(DEFAULT_LISTS[k]);
+    }
+    return parsed;
+  }catch{return structuredClone(DEFAULT_LISTS);}
+}
+let LISTS=loadLists();
+function saveLists(){try{localStorage.setItem(LISTS_KEY,JSON.stringify(LISTS));}catch{}}
+
+// ============================================================
+// 2. SEED
+// ============================================================
+function seed(){
+ const materials=[['m1','Eau purifiée','Aqua',12,'Solvant'],['m2','Glycérine végétale','Glycerin',480,'Humectant'],['m3','Gel d\'aloe vera','Aloe Barbadensis Leaf Juice',690,'Actif'],['m4','Huile d\'amande douce','Prunus Amygdalus Dulcis Oil',1850,'Émollient'],['m5','Triglycérides capryliques','Caprylic/Capric Triglyceride',1250,'Émollient'],['m6','Cire émulsifiante','Cetearyl Alcohol, Cetearyl Glucoside',2100,'Émulsifiant'],['m7','Niacinamide','Niacinamide',3800,'Actif'],['m8','Conservateur','Phenoxyethanol, Ethylhexylglycerin',2900,'Conservateur'],['m9','Parfum douceur','Parfum',6500,'Parfum'],['m10','Acide hyaluronique','Sodium Hyaluronate',42000,'Actif'],['m11','Gomme xanthane','Xanthan Gum',1700,'Texturant'],['m12','Tensioactif doux','Coco-Glucoside',950,'Tensioactif']].map(([id,name,inci,price,family])=>({id,name,inci,price,family,code:'MP-'+id,nature:'Synthétique',origin:'Laboratoire',supplier:'Fournisseur A',supplierRef:'REF-'+id,docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'Aucune',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:price,approved:true,qualified:true}));
+ const prices=Object.fromEntries(materials.map(m=>[m.id,m.price]));
+ const settings={batch:100,yield:98,fill:50,pack:48,labor:3600,energy:950,overhead:8};
+ const M=(ref,pct,phase='A')=>({kind:'material',ref,pct,phase});
+ const V=(id,num,status,lines,note,date='2026-10-28')=>({id,num,status,lines,note,date,prices:{...prices},settings:{...settings},process:'A · Préparer la phase aqueuse.\nB · Incorporer la phase huileuse.\nC · Finition et contrôle.',tests:'Essai de démonstration.',aq:{},reg:{checklist:{},status:'Vérification nécessaire',notes:''},label:{approved:false},workflow:{step:1,history:[]}});
+ const base=V('vb1',1,'approved',[M('m1',80),M('m2',5),M('m3',15)],'Base aqueuse.','2026-10-12');
+ const cream=(pct=3)=>[{kind:'formula',ref:'r1',version:'vb1',pct:73-pct,phase:'A'},M('m4',12,'B'),M('m5',8,'B'),M('m6',5,'B'),M('m7',pct,'C'),M('m8',1,'C'),M('m9',1,'C')];
+ const recipes=[
+   {id:'r2',code:'FRM-001',name:'Crème hydratante douceur',category:'Crème',color:'',brand:'PRODERMA',range:'Hydra Douceur',subCategory:'Visage',descFr:'Crème hydratante quotidienne pour peaux sensibles.',descAr:'كريم مرطب يومي للبشرة الحساسة.',usage:'Application matin et soir sur le visage.',population:'Adultes 25-50 ans',skinType:'Peau sensible',sensory:'Texture fondante, non grasse',promises:'Hydratation 24h, apaisement, éclat',format:'Pot 50 ml',packaging:'Pot verre + couvercle PP',targetPrice:2500,manager:'Équipe R&D',state:'Essais en cours',createdAt:'2026-10-14',updatedAt:'2026-10-28',
+    versions:[V('vc1',1,'archived',cream(2),'Premier prototype.','2026-10-14'),V('vc2',2,'approved',cream(3),'Version de référence.','2026-10-22'),V('vc3',3,'dev',cream(4),'Ajustement niacinamide.','2026-10-28')]},
+   {id:'r3',code:'FRM-002',name:'Sérum éclat niacinamide',category:'Sérum',color:'pink',brand:'PRODERMA',range:'Éclat',subCategory:'Visage',descFr:'Sérum concentré en niacinamide pour un teint éclatant.',descAr:'سيروم مركز بالنياسيناميد لإشراقة البشرة.',usage:'Application le soir sur peau propre.',population:'Adultes 20-45 ans',skinType:'Peau mixte',sensory:'Texture fluide, absorption rapide',promises:'Éclat, uniformité du teint, anti-taches',format:'Flacon 30 ml',packaging:'Flacon verre ambré + pipette',targetPrice:3500,manager:'Équipe R&D',state:'En évaluation AQ',createdAt:'2026-10-26',updatedAt:'2026-10-26',
+    versions:[V('vs1',1,'eval',[M('m1',88.5),M('m2',5),M('m7',5,'C'),M('m10',.5,'C'),M('m8',1,'C')],'Évaluation texture.','2026-10-26')]},
+   {id:'r4',code:'FRM-003',name:'Gel nettoyant délicat',category:'Gel',color:'blue',brand:'PRODERMA',range:'Pure Douceur',subCategory:'Visage',descFr:'Gel nettoyant sans savon pour peaux sensibles.',descAr:'جل منظف بدون صابون للبشرة الحساسة.',usage:'Application quotidienne, rincer à l\'eau tiède.',population:'Tous âges',skinType:'Peau sensible',sensory:'Mousse douce, rinçage facile',promises:'Nettoie sans agresser, respecte la barrière cutanée',format:'Tube 200 ml',packaging:'Tube PE + bouchon PP',targetPrice:1200,manager:'Équipe R&D',state:'Approuvée',createdAt:'2026-10-24',updatedAt:'2026-10-24',
+    versions:[V('vg1',1,'approved',[M('m1',70),M('m12',20,'B'),M('m2',5),M('m3',3),M('m11',1,'A'),M('m8',1,'C')],'Formule pilote validée.','2026-10-24')]},
+   {id:'r5',code:'FRM-004',name:'Lait corps nourrissant',category:'Crème',color:'gold',brand:'PRODERMA',range:'Nutrition',subCategory:'Corps',descFr:'Lait corporel riche en actifs nourrissants.',descAr:'حليب للجسم غني بالمكونات المغذية.',usage:'Application quotidienne sur le corps.',population:'Adultes',skinType:'Peau sèche',sensory:'Texture onctueuse, pénétration rapide',promises:'Nourrit intensément, restaure le confort',format:'Flacon 400 ml',packaging:'Flacon PE + pompe',targetPrice:1800,manager:'Équipe R&D',state:'Formulation en cours',createdAt:'2026-10-27',updatedAt:'2026-10-27',
+    versions:[V('vl1',1,'dev',[{kind:'formula',ref:'r1',version:'vb1',pct:78,phase:'A'},M('m4',10,'B'),M('m5',6,'B'),M('m6',5,'B'),M('m8',1,'C')],'Premier essai.','2026-10-27')]},
+   {id:'r1',code:'PRE-001',name:'Base hydratante aloe vera',category:'Prémélange',color:'blue',brand:'PRODERMA',range:'Interne',subCategory:'Autre',descFr:'Prémélange aqueux à base d\'aloe vera.',descAr:'خليط مائي أساسه الألوفيرا.',usage:'Base pour formules hydratantes.',population:'Interne',skinType:'Tous types',sensory:'Gel aqueux',promises:'Hydratation, apaisement',format:'Vrac',packaging:'Bidon 5 L',targetPrice:0,manager:'Équipe R&D',state:'Approuvée',createdAt:'2026-10-12',updatedAt:'2026-10-12',
+    versions:[base]}
+ ];
+ return {schema:1,currency:'DZD',materials,recipes,batches:[],activities:[{text:'Nouvelle version · Crème hydratante douceur',date:'2026-10-28',type:'version'},{text:'Essai en cours · Sérum éclat niacinamide',date:'2026-10-26',type:'test'},{text:'Formule validée · Gel nettoyant délicat',date:'2026-10-24',type:'check'}]};
+}
+
+// ============================================================
+// 3. CHARGEMENT ROBUSTE + MIGRATION
+// ============================================================
+function loadDB(){
+  let raw=null;
+  try{raw=localStorage.getItem(KEY);}catch{}
+  if(!raw){
+    const fresh=seed();
+    try{localStorage.setItem(KEY,JSON.stringify(fresh));}catch{}
+    return fresh;
+  }
+  try{
+    const parsed=JSON.parse(raw);
+    if(!parsed||!Array.isArray(parsed.recipes)||!Array.isArray(parsed.materials)||parsed.recipes.length===0||parsed.materials.length===0){
+      const fresh=seed();
+      try{localStorage.setItem(KEY,JSON.stringify(fresh));}catch{}
+      return fresh;
+    }
+    if(!parsed.batches)parsed.batches=[];
+    if(!parsed.activities)parsed.activities=[];
+    if(!parsed.currency)parsed.currency='DZD';
+    return parsed;
+  }catch{
+    const fresh=seed();
+    try{localStorage.setItem(KEY,JSON.stringify(fresh));}catch{}
+    return fresh;
+  }
+}
+let db=loadDB();
+
+db.recipes.forEach(r=>{
+  if(!r.brand)r.brand='';
+  if(!r.range)r.range='';
+  if(!r.subCategory)r.subCategory='';
+  if(!r.descFr)r.descFr='';
+  if(!r.descAr)r.descAr='';
+  if(!r.usage)r.usage='';
+  if(!r.population)r.population='';
+  if(!r.skinType)r.skinType='Tous types';
+  if(!r.sensory)r.sensory='';
+  if(!r.promises)r.promises='';
+  if(!r.format)r.format='';
+  if(!r.packaging)r.packaging='';
+  if(!r.targetPrice)r.targetPrice=0;
+  if(!r.manager)r.manager='';
+  if(!r.state)r.state='Formulation en cours';
+  if(!r.createdAt)r.createdAt=r.versions?.[0]?.date||new Date().toISOString().slice(0,10);
+  if(!r.updatedAt)r.updatedAt=r.createdAt;
+});
+
+// ============================================================
+// 4. UTILITAIRES
+// ============================================================
+const fmt=(n,d=2)=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=n=>`${fmt(n)} <span class="unit">${db.currency==='DZD'?'DA':db.currency}</span>`;
+const date=s=>new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const today=()=>new Date().toISOString().slice(0,10);
+const I=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto?.randomUUID?.()||'id-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+const badge=v=>{let label=statusLabels[v.status]||labels[v.status]||v.status;return `<span class="badge ${v.status}">${label}</span>`;};
+
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch{}}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),4000);}
+
+function version(rid,vid){const r=db.recipes.find(r=>r.id===rid);if(!r)throw Error('Formule introuvable');const v=vid?r.versions.find(v=>v.id===vid):r.versions.at(-1);if(!v)throw Error('Version introuvable');return v;}
+function latestVersion(){return [...r.versions].sort((a,b)=>a.num-b.num).at(-1);}
+function lineLabel(l){
+  if(l.kind==='formula'){const rec=db.recipes.find(x=>x.id===l.ref);return rec?rec.name:'?';}
+  const m=db.materials.find(x=>x.id===l.ref);return m?m.name:'?';
+}
+function versionChanges(recipe,ver){
+  const ordered=[...recipe.versions].sort((a,b)=>a.num-b.num);
+  const idx=ordered.findIndex(x=>x.id===ver.id);
+  let prev=ver.parentId?ordered.find(x=>x.id===ver.parentId):null;
+  if(!prev){
+    if(idx<=0)return null;
+    prev=ordered[idx-1];
+  }
+  const key=l=>`${l.kind}:${l.ref}`;
+  const prevMap=new Map(prev.lines.map(l=>[key(l),l]));
+  const curMap=new Map(ver.lines.map(l=>[key(l),l]));
+  const del=[],mod=[],add=[];
+  for(const [k,l] of prevMap){
+    if(!curMap.has(k))del.push({type:'del',text:`Suppression de ${lineLabel(l)}`});
+  }
+  for(const [k,l] of curMap){
+    const o=prevMap.get(k);
+    if(!o){add.push({type:'add',text:`Ajout de ${lineLabel(l)} (${fmt(l.pct)} %)`});continue;}
+    const bits=[];
+    if(Number(o.pct)!==Number(l.pct))bits.push(`${fmt(o.pct)} % → ${fmt(l.pct)} %`);
+    if((o.phase||'A')!==(l.phase||'A'))bits.push(`phase ${o.phase||'A'} → ${l.phase||'A'}`);
+    if(l.kind==='formula'&&o.version!==l.version){
+      const ov=db.recipes.find(x=>x.id===o.ref)?.versions.find(vv=>vv.id===o.version);
+      const nv=db.recipes.find(x=>x.id===l.ref)?.versions.find(vv=>vv.id===l.version);
+      bits.push(`v${ov?ov.num:'?'}.0 → v${nv?nv.num:'?'}.0`);
+    }
+    if(bits.length)mod.push({type:'mod',text:`Modification de ${lineLabel(l)} (${bits.join(', ')})`});
+  }
+  return [...del,...mod,...add];
+}
+function validateFormula(rid,vid,trail=[],locked=false){
+ const key=rid+':'+vid;if(trail.includes(key))throw Error('Référence circulaire.');const v=version(rid,vid);
+ if(!v.lines.length)throw Error('Ajoutez au moins un ingrédient.');if(Math.abs(v.lines.reduce((s,l)=>s+l.pct,0)-100)>1e-5)throw Error('Le total doit être 100 %.');
+ if(locked&&!['approved','transferred'].includes(v.status))throw Error('Validez chaque sous-formule.');
+ for(const l of v.lines){if(!Number.isFinite(l.pct)||l.pct<=0)throw Error('Proportion invalide.');if(l.kind==='formula')validateFormula(l.ref,l.version,[...trail,key],locked);else if(!db.materials.some(m=>m.id===l.ref))throw Error('Matière introuvable.');}
+ return true;
+}
+function flatten(rid,vid,batch=100,trail=[]){const key=rid+':'+vid;if(trail.includes(key))throw Error('Circulaire');const v=version(rid,vid),acc=new Map();
+ for(const l of v.lines){const qty=batch*l.pct/100;let leaves;if(l.kind==='formula')leaves=flatten(l.ref,l.version,qty,[...trail,key]);else{const m=db.materials.find(m=>m.id===l.ref);if(!m)throw Error('Matière introuvable');leaves=[{id:m.id,name:m.name,inci:m.inci,qty,price:v.prices[m.id]??m.price}];}
+ for(const leaf of leaves){const old=acc.get(leaf.id);if(old){old.cost+=leaf.qty*leaf.price;old.qty+=leaf.qty;old.price=old.cost/old.qty;}else acc.set(leaf.id,{...leaf,cost:leaf.qty*leaf.price});}}return [...acc.values()];}
+function cost(rid,vid,overrides={}){const v=version(rid,vid),s={...v.settings,...overrides};const leaves=flatten(rid,vid,s.batch),materials=leaves.reduce((t,x)=>t+x.cost,0);const output=s.batch*s.yield/100,units=Math.floor(output*1000/s.fill+1e-8),packaging=units*s.pack,direct=materials+packaging+s.labor+s.energy,overhead=direct*s.overhead/100,total=direct+overhead;return{leaves,materials,packaging,labor:s.labor,energy:s.energy,overhead,total,output,units,perKg:output>0?total/output:0,perUnit:units>0?total/units:0,settings:s};}
+const safeCost=(r,v)=>{try{return cost(r.id,v.id)}catch{return{materials:0,packaging:0,labor:0,energy:0,overhead:0,total:0,perKg:0,perUnit:0,output:0,units:0,leaves:[],settings:v.settings}}};
+
+// ============================================================
+// 5. INIT
+// ============================================================
+const params=new URLSearchParams(location.search);
+const recipeId=params.get('id');
+let currentVersionId=null,currentTab='fiche';
+
+document.getElementById('today').textContent=date(today());
+document.getElementById('recipe-count').textContent=db.recipes.length;
+
+const r=db.recipes.find(x=>x.id===recipeId);
+if(!r){
+  document.getElementById('app').innerHTML=`<div class="empty">${I('M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3')}<h3>Formule introuvable</h3><p>L'identifiant <code>${esc(recipeId||'—')}</code> ne correspond à aucune formule.</p><p style="margin-top:18px"><a class="btn primary" href="formules.html">Toutes les formules</a></p></div>`;
+  throw new Error('Formule introuvable');
+}
+currentVersionId=r.versions.at(-1).id;
+
+// ============================================================
+// 6. RENDU
+// ============================================================
+function render(){
+  // L'onglet Composition affiche toujours la dernière version
+  if(currentTab==='composition')currentVersionId=latestVersion().id;
+  const v=r.versions.find(x=>x.id===currentVersionId);
+  document.getElementById('crumb-page').textContent=r.name;
+  document.getElementById('app').innerHTML=`
+  <div class="back"><a class="btn small" href="formules.html">${I('M19 12H5m5-5-5 5 5 5')}Toutes les formules</a></div>
+  <div class="heading"><div><p class="eyebrow">FICHE DE FORMULATION</p>
+    <div class="detail-head"><span class="formula-tile ${r.color||''}">${I('M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3')}</span><h1>${esc(r.name)}</h1></div>
+    <div class="meta">${esc(r.code)} · ${esc(r.category)}${r.subCategory?' / '+esc(r.subCategory):''} · ${badge(v)} · ${date(v.date)}</div>
+    ${r.brand||r.range?`<div class="meta" style="margin-top:6px">${esc(r.brand||'—')}${r.range?' · '+esc(r.range):''}</div>`:''}</div>
+    <div class="actions">
+      ${currentTab==='composition'
+        ? `<span class="pill">${I('M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v5l3 2')}Dernière version · v${v.num}.0</span>`
+        : `<select class="version-picker" id="version-select" aria-label="Version">${[...r.versions].reverse().map(x=>`<option value="${x.id}" ${x.id===v.id?'selected':''}>v${x.num}.0 · ${labels[x.status]||statusLabels[x.status]||x.status}</option>`).join('')}</select>`}
+      <button class="btn" id="btn-new-version">Nouvelle version</button>
+      <button class="btn primary" id="btn-edit">Modifier</button>
+      <button class="btn small" id="btn-edit-fiche">Éditer la fiche</button>
+    </div></div>
+  <nav class="tabs">${[['fiche','Fiche'],['composition','Composition'],['versions','Versions'],['label','Étiquetage'],['ai','Assistant IA']].map(([id,l])=>`<button data-tab="${id}" class="${currentTab===id?'active':''}">${l}</button>`).join('')}</nav>
+  ${tabContent(v)}`;
+
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;render();});
+  const vsel=document.getElementById('version-select');if(vsel)vsel.onchange=e=>{currentVersionId=e.target.value;render();};
+  const bn=document.getElementById('btn-new-version');if(bn)bn.onclick=()=>newVersionDialog();
+  const be=document.getElementById('btn-edit');if(be)be.onclick=()=>editFormula(v.id);
+  const bef=document.getElementById('btn-edit-fiche');if(bef)bef.onclick=()=>editFiche();
+  const bc=document.getElementById('btn-compose');if(bc)bc.onclick=()=>editFormula(v.id);
+  const ben=document.getElementById('btn-edit-notes');if(ben)ben.onclick=()=>editNotes();
+  if(currentTab==='label')bindLabelForm(v);
+}
+
+function tabContent(v){
+  if(currentTab==='fiche')return ficheTab(v);
+  if(currentTab==='composition')return compTab(v);
+  if(currentTab==='versions')return versionsTab(v);
+  if(currentTab==='costing')return costTab(v);
+  if(currentTab==='aq')return `<div class="panel"><div class="panel-head"><h2>Contrôle Qualité</h2><button class="btn small" onclick="aqDialog()">Saisir</button></div><div class="panel-body"><p class="muted">Résultats AQ et stabilité liés à cette version.</p></div></div>`;
+  if(currentTab==='reg')return `<div class="panel"><div class="panel-head"><h2>Conformité réglementaire</h2><button class="btn small" onclick="regDialog()">Mettre à jour</button></div><div class="panel-body"><p class="muted">Vérification des exigences réglementaires.</p></div></div>`;
+  if(currentTab==='label')return labelTab(v);
+  if(currentTab==='ai')return `<div class="panel"><div class="panel-head"><h2>Assistant IA</h2></div><div class="panel-body"><div class="callout warn">L'IA assiste mais ne remplace pas les décisions humaines.</div><button class="btn primary" onclick="aiDialog()">${I('m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3')}Générer un brief</button></div></div>`;
+  return '';
+}
+
+// ============================================================
+// 7. ONGLET FICHE
+// ============================================================
+function ficheTab(v){
+  return `<section class="panel" style="margin-bottom:22px">
+    <div class="panel-head"><h2>Fiche descriptive</h2><span class="badge">${esc(r.state||'—')}</span></div>
+    <div class="panel-body">
+      <div class="fiche-grid">
+        <div><small>Identifiant interne</small><p>${esc(r.code)}</p></div>
+        <div><small>Nom commercial</small><p>${esc(r.name)}</p></div>
+        <div><small>Marque / Gamme</small><p>${esc(r.brand||'—')}${r.range?' · '+esc(r.range):''}</p></div>
+        <div><small>Catégorie / Sous-catégorie</small><p>${esc(r.category||'—')}${r.subCategory?' / '+esc(r.subCategory):''}</p></div>
+        <div><small>Usage</small><p>${esc(r.usage||'—')}</p></div>
+        <div><small>Population cible</small><p>${esc(r.population||'—')}</p></div>
+        <div><small>Type de peau</small><p>${esc(r.skinType||'—')}</p></div>
+        <div><small>Sensorialité</small><p>${esc(r.sensory||'—')}</p></div>
+        <div><small>Format commercial</small><p>${esc(r.format||'—')}</p></div>
+        <div><small>Packaging</small><p>${esc(r.packaging||'—')}</p></div>
+        <div><small>Prix public cible</small><p>${r.targetPrice?money(r.targetPrice):'—'}</p></div>
+        <div><small>Responsable projet</small><p>${esc(r.manager||'—')}</p></div>
+        <div><small>Date création</small><p>${r.createdAt?date(r.createdAt):'—'}</p></div>
+        <div><small>Date révision</small><p>${r.updatedAt?date(r.updatedAt):'—'}</p></div>
+        <div><small>État d'avancement</small><p>${esc(r.state||'—')}</p></div>
+      </div>
+      ${r.promises?`<div style="margin-top:18px"><small class="muted" style="text-transform:uppercase;letter-spacing:.5px;font-size:10px">Promesses cosmétiques</small><p style="margin-top:6px;line-height:1.7">${esc(r.promises)}</p></div>`:''}
+      ${r.descFr?`<div style="margin-top:18px"><small class="muted" style="text-transform:uppercase;letter-spacing:.5px;font-size:10px">Description FR</small><p style="margin-top:6px;line-height:1.7">${esc(r.descFr)}</p></div>`:''}
+      ${r.descAr?`<div style="margin-top:18px" dir="rtl"><small class="muted" style="text-transform:uppercase;letter-spacing:.5px;font-size:10px">الوصف</small><p style="margin-top:6px;line-height:1.7">${esc(r.descAr)}</p></div>`:''}
+    </div>
+  </section>`;
+}
+
+// ============================================================
+// 8. ONGLET COMPOSITION
+// ============================================================
+function compTab(v){
+  const c=safeCost(r,v);let error='';try{validateFormula(r.id,v.id)}catch(e){error=e.message}
+  const changes=versionChanges(r,v);
+  return `${error?`<div class="callout warn">${I('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9a3 3 0 0 1 6 0c0 2-3 2-3 5M12 17h.01')}${esc(error)}</div>`:''}
+  ${changes&&changes.length?`<div class="callout" style="display:block"><b style="display:block;margin-bottom:6px">Modifications de cette version</b><div class="version-changes" style="margin-top:0">${changes.map(x=>`<div class="chg ${x.type}">${esc(x.text)}</div>`).join('')}</div></div>`:''}
+  <div class="stack"><section class="panel"><div class="panel-head">
+    <div><h2>La recette</h2><small>Proportions massiques · Sous-formules liées</small></div>
+    <button class="btn primary small" id="btn-compose">${I('m16 3 5 5-12 12-6 1 1-6L16 3')}${v.lines.length?'Modifier la composition':'Remplir la composition'}</button>
+  </div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Phase</th><th>Ingrédient / Sous-formule</th><th>Proportion</th><th>Quantité</th><th>Coût matière</th></tr></thead><tbody>
+  ${v.lines.length ? v.lines.map(l=>{const isSub=l.kind==='formula',sub=isSub?db.recipes.find(x=>x.id===l.ref):null,m=!isSub?db.materials.find(x=>x.id===l.ref):null,lc=isSub?cost(l.ref,l.version,{batch:v.settings.batch*l.pct/100}).materials:v.settings.batch*l.pct/100*((v.prices&&v.prices[l.ref])??(m?m.price:0));return `<tr><td><span class="phase">${esc(l.phase||'A')}</span></td><td><div class="formula-name"><div><b>${esc(isSub?(sub?sub.name:'?'):(m?m.name:'?'))}${isSub?' <span class="badge">SOUS-FORMULE</span>':''}</b><small>${esc(isSub?(sub?sub.code:''):(m?m.inci:''))}</small></div></div></td><td>${fmt(l.pct)} %</td><td>${fmt(v.settings.batch*l.pct/100,3)} <span class="unit">kg</span></td><td>${money(lc)}</td></tr>`}).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:30px">Aucun ingrédient. Cliquez sur « Remplir la composition » pour commencer.</td></tr>'}
+  </tbody><tfoot><tr><td></td><td><b>Total</b></td><td><b>${fmt(v.lines.reduce((s,l)=>s+l.pct,0))} %</b></td><td><b>${fmt(v.settings.batch,3)} kg</b></td><td><b>${money(c.materials)}</b></td></tr></tfoot></table></div></section>
+  <section class="panel"><div class="panel-head"><h2>Procédé & essais</h2>${v.status==='dev'?`<button class="btn small" id="btn-edit-notes">Modifier</button>`:''}</div><div class="panel-body"><p style="white-space:pre-wrap;line-height:1.9;font-size:12px">${esc(v.process)||'Aucun procédé renseigné.'}</p><p style="white-space:pre-wrap;line-height:1.9;font-size:12px;color:var(--muted);margin-top:16px">${esc(v.tests)||''}</p></div></section></div>`;
+}
+
+// ============================================================
+// 9. ONGLET VERSIONS
+// ============================================================
+function versionsTab(v){
+  return `<div class="callout">${I('M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v5l3 2')}Chaque version conserve sa composition et ses prix.</div>
+  <section class="panel"><div class="panel-head"><h2>Historique</h2><button class="btn small" onclick="newVersionDialog()">Créer une version</button></div>
+  ${[...r.versions].reverse().map(x=>{
+    const changes=versionChanges(r,x);
+    return `<div class="version-card"><div class="version-bubble">v${x.num}.0</div><div style="flex:1"><div><b>${esc(r.name)}</b> ${badge(x)}</div><div style="font-size:10px;color:var(--muted);margin-top:7px">${date(x.date)} · ${x.lines.length} composants</div><p>${esc(x.note)||'Aucune note.'}</p>
+    <div class="version-changes">${changes===null?'<div class="chg none">Version initiale.</div>':changes.length?changes.map(c=>`<div class="chg ${c.type}">${esc(c.text)}</div>`).join(''):'<div class="chg none">Aucune modification de composition.</div>'}</div>
+    </div><div class="actions"><button class="btn small" onclick="viewVersion('${x.id}')">Consulter</button></div></div>`;
+  }).join('')}</section>`;
+}
+
+// ============================================================
+// 10. ONGLET COÛT
+// ============================================================
+function costTab(v){
+  const c=safeCost(r,v);const parts=[['Matières',c.materials,'#275c48'],['Emballages',c.packaging,'#87a582'],['Main-d’œuvre',c.labor,'#b4c59f'],['Énergie',c.energy,'#dacfb1'],['Frais indirects',c.overhead,'#e7b992']];
+  return `<div class="callout">${I('M4 3v18h17M8 16v-4M13 16V8M18 16V5')}Coût HT estimé.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px"><section class="panel"><div class="panel-head"><h2>Détail</h2></div><div class="panel-body">${parts.map(([l,n])=>`<div class="summary-line"><span>${l}</span><b>${money(n)}</b></div>`).join('')}
+  <div class="summary-total"><span>Coût du lot</span><strong>${money(c.total)}</strong><small>${fmt(c.output,3)} kg · ${fmt(c.units,0)} unités</small></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px">
+  <div class="summary-line"><span>Par kg fini</span><b>${money(c.perKg)}</b></div>
+  <div class="summary-line"><span>Par unité</span><b>${money(c.perUnit)}</b></div></div></div></section>
+  <section class="panel"><div class="panel-head"><h2>Hypothèses</h2></div><div class="panel-body"><div class="form-grid">
+  <label class="field">Lot (kg)<input value="${v.settings.batch}" readonly></label>
+  <label class="field">Rendement (%)<input value="${v.settings.yield}" readonly></label>
+  <label class="field">Poids unitaire (g)<input value="${v.settings.fill}" readonly></label>
+  <label class="field">Emballage / unité<input value="${v.settings.pack}" readonly></label>
+  <label class="field">Main-d’œuvre / lot<input value="${v.settings.labor}" readonly></label>
+  <label class="field">Énergie / lot<input value="${v.settings.energy}" readonly></label>
+  <label class="field">Frais indirects (%)<input value="${v.settings.overhead}" readonly></label>
+  </div></div></section></div>`;
+}
+
+// ============================================================
+// 10b. ONGLET ÉTIQUETAGE
+// ============================================================
+const LABEL_FIELDS=[
+  ['name','Dénomination','input'],
+  ['description','Fonction / description','textarea'],
+  ['ingredients','Ingrédients / Composition','textarea'],
+  ['usage',"Mode d'emploi",'textarea'],
+  ['precautions',"Précautions d'emploi",'textarea'],
+  ['storage','Conservation','input'],
+  ['manufacturer','Fabricant et adresse','textarea'],
+  ['claims','Allégations commerciales','textarea']
+];
+
+function labelDefaults(v){
+  return {
+    name:[r.name,r.format].filter(Boolean).join(' '),
+    description:r.descFr||r.promises||'',
+    ingredients:'',
+    usage:r.usage||'',
+    precautions:'Usage externe uniquement. Éviter le contact avec les yeux.',
+    storage:"Conserver à l'abri du soleil, dans un endroit frais et sec.",
+    manufacturer:'PRODERMA - zone industrielle AZ 02, Lot 217, Ilot 199, Algérie',
+    claims:r.promises||''
+  };
+}
+
+function labelData(v){
+  if(!v.label||typeof v.label!=='object')v.label={};
+  if(!v.label.fr||typeof v.label.fr!=='object')v.label.fr={};
+  const d=v.label.fr,def=labelDefaults(v);
+  for(const k of Object.keys(def))if(typeof d[k]!=='string')d[k]=def[k];
+  if(typeof d.optional!=='boolean')d.optional=false;
+  if(typeof v.label.approved!=='boolean')v.label.approved=false;
+  return v.label.fr;
+}
+
+function inciFromVersion(v){
+  try{
+    const leaves=flatten(r.id,v.id,v.settings.batch);
+    const seen=new Set(),list=[];
+    for(const leaf of leaves){
+      const inci=(leaf.inci||leaf.name||'').trim();
+      if(inci&&!seen.has(inci.toLowerCase())){seen.add(inci.toLowerCase());list.push(inci);}
+    }
+    return list.join(', ');
+  }catch{return '';}
+}
+
+function labelTab(v){
+  const lab=labelData(v);
+  return `<section class="panel">
+    <div class="panel-head"><div><h2>Étiquetage</h2><small>Contenu de l'étiquette · modifiable, enregistré automatiquement</small></div></div>
+    <div class="panel-body">
+      <div class="label-lang"><b>Français</b><label><input type="checkbox" id="lf-optional" ${lab.optional?'checked':''}> Facultatif</label></div>
+      <div class="label-form">
+        ${LABEL_FIELDS.map(([key,label,type])=>{
+          const value=lab[key]||'';
+          const control=type==='textarea'
+            ? `<textarea name="lf-${key}" maxlength="4000" rows="${key==='ingredients'?3:2}">${esc(value)}</textarea>`
+            : `<input type="text" name="lf-${key}" value="${esc(value)}" maxlength="500">`;
+          return `<div class="label-field">
+            <div class="label-field-head"><span>${label}</span>${key==='ingredients'?`<div class="label-field-tools"><button type="button" class="text-link" data-inci>${I('M4 4h16v16H4zM8 8h8M8 12h8M8 16h5')}Reprendre l'INCI</button></div>`:''}</div>
+            ${control}
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="label-actions"><button type="button" class="btn primary" id="btn-save-label">Enregistrer</button></div>
+    </div>
+  </section>`;
+}
+
+function bindLabelForm(v){
+  const lab=labelData(v);
+  const form=document.querySelector('.label-form');
+  if(!form)return;
+  const save=()=>{v.label.approved=false;r.updatedAt=today();persist();};
+
+  form.querySelectorAll('[name^="lf-"]').forEach(el=>{
+    el.addEventListener('input',()=>{
+      lab[el.name.slice(3)]=el.value;
+      save();
+    });
+  });
+
+  const opt=document.getElementById('lf-optional');
+  if(opt)opt.addEventListener('change',()=>{lab.optional=opt.checked;save();});
+
+  const inciBtn=form.querySelector('[data-inci]');
+  if(inciBtn)inciBtn.onclick=()=>{
+    const inci=inciFromVersion(v);
+    const field=form.querySelector('[name="lf-ingredients"]');
+    if(!field)return;
+    if(!inci){toast('Aucune matière trouvée dans la composition.');return;}
+    field.value=inci;
+    lab.ingredients=inci;
+    save();
+    toast('INCI repris depuis la composition.');
+  };
+
+  const saveBtn=document.getElementById('btn-save-label');
+  if(saveBtn)saveBtn.onclick=()=>{save();toast('Étiquetage enregistré.');};
+}
+
+// ============================================================
+// 11. DIALOGUES
+// ============================================================
+function openDialog(html){const d=document.getElementById('dialog');d.innerHTML=html;d.showModal();}
+function field(label,name,value='',type='text',attrs='',full=false){return `<label class="field ${full?'full':''}">${label}<input type="${type}" name="${name}" value="${esc(value)}" ${attrs}></label>`;}
+function selectWithAdd(listKey,label,selected,required=false){
+  return `<label class="field">${label}${required?' *':''}
+    <div class="field-with-add">
+      <select name="${listKey}" ${required?'required':''}>${LISTS[listKey].map(x=>`<option ${x===selected?'selected':''}>${esc(x)}</option>`).join('')}</select>
+      <button type="button" class="add-btn" data-list="${listKey}" data-label="${esc(label)}" title="Ajouter une valeur">+</button>
+    </div>
+  </label>`;
+}
+function promptAddToList(listKey, label){
+  return new Promise((resolve)=>{
+    const d=document.getElementById('dialog');
+    const mainContent=d.innerHTML;
+    d.innerHTML=`<form id="add-list-form"><div class="dialog-head"><h2>Ajouter à « ${esc(label)} »</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div>
+    <div class="dialog-body"><p style="font-size:12px;color:var(--muted);margin-bottom:14px">La nouvelle valeur sera immédiatement disponible.</p>
+    <label class="field">Nouvelle valeur *<input name="value" required maxlength="80" placeholder="Ex. Baume"></label>
+    <div class="form-error" id="add-list-err" style="display:none"></div></div>
+    <div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button><button type="submit" class="btn primary">Ajouter</button></div></form>`;
+    if(!d.open)d.showModal();
+    const form=d.querySelector('#add-list-form');
+    form.onsubmit=ev=>{
+      ev.preventDefault();
+      const val=new FormData(form).get('value').trim();
+      const err=d.querySelector('#add-list-err');
+      if(!val){err.textContent='Valeur requise.';err.style.display='block';return;}
+      if(LISTS[listKey].some(x=>x.toLowerCase()===val.toLowerCase())){err.textContent='Cette valeur existe déjà.';err.style.display='block';return;}
+      LISTS[listKey].push(val);saveLists();
+      d.close();
+      d.innerHTML=mainContent;d.showModal();
+      toast('« '+val+' » ajouté à '+label+'.');
+      resolve(val);
+    };
+  });
+}
+
+// --- Édition de la fiche descriptive ---
+function editFiche(){
+  openDialog(`<form id="dlg-fiche"><div class="dialog-head"><h2>Éditer la fiche descriptive</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div>
+  <div class="dialog-body">
+    <h3 style="margin:0 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Identification</h3>
+    <div class="form-grid">
+      ${field('Identifiant interne *','code',r.code,'text','required maxlength="50"')}
+      ${field('Nom commercial *','name',r.name,'text','required maxlength="150"')}
+      ${field('Marque','brand',r.brand||'','text','maxlength="100"')}
+      ${field('Gamme','range',r.range||'','text','maxlength="100"')}
+      ${selectWithAdd('categories','Catégorie',r.category,true)}
+      ${selectWithAdd('subCategories','Sous-catégorie',r.subCategory||'')}
+    </div>
+    <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Description</h3>
+    <div class="form-grid">
+      <label class="field full">Description en français<textarea name="descFr" maxlength="2000">${esc(r.descFr||'')}</textarea></label>
+      <label class="field full">الوصف بالعربية<textarea name="descAr" maxlength="2000" dir="rtl">${esc(r.descAr||'')}</textarea></label>
+    </div>
+    <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Usage & cible</h3>
+    <div class="form-grid">
+      ${field('Usage','usage',r.usage||'','text','maxlength="200"')}
+      ${field('Population cible','population',r.population||'','text','maxlength="200"')}
+      ${selectWithAdd('skinTypes','Type de peau',r.skinType||'Tous types')}
+      ${field('Sensorialité','sensory',r.sensory||'','text','maxlength="200"')}
+      <label class="field full">Promesses cosmétiques<textarea name="promises" maxlength="500">${esc(r.promises||'')}</textarea></label>
+    </div>
+    <h3 style="margin:24px 0 14px;font-size:13px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px">Format & prix</h3>
+    <div class="form-grid">
+      ${field('Format commercial','format',r.format||'','text','maxlength="100"')}
+      ${field('Packaging','packaging',r.packaging||'','text','maxlength="100"')}
+      ${field('Prix public cible ('+db.currency+')','targetPrice',r.targetPrice||0,'number','min="0" step="0.01"')}
+      ${field('Responsable du projet','manager',r.manager||'','text','maxlength="100"')}
+      ${selectWithAdd('states','État d\'avancement',r.state||'Formulation en cours',true)}
+    </div>
+    <div class="form-error" id="dlg-fiche-err" style="display:none"></div>
+  </div>
+  <div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button><button type="submit" class="btn primary">Enregistrer</button></div></form>`);
+
+  document.querySelectorAll('#dlg-fiche .add-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      const listKey=btn.dataset.list, label=btn.dataset.label;
+      promptAddToList(listKey,label).then(()=>{
+        const select=btn.parentElement.querySelector('select');
+        const current=select.value;
+        select.innerHTML=LISTS[listKey].map(x=>`<option ${x===current?'selected':''}>${esc(x)}</option>`).join('');
+      });
+    };
+  });
+
+  document.getElementById('dlg-fiche').onsubmit=e=>{
+    e.preventDefault();
+    const data=new FormData(e.target),err=document.getElementById('dlg-fiche-err');
+    err.style.display='none';
+    try{
+      const code=data.get('code').trim(),name=data.get('name').trim();
+      if(!code||!name)throw Error('Code et nom obligatoires.');
+      if(!/^[A-Za-z0-9_-]+$/.test(code))throw Error('Code invalide.');
+      if(db.recipes.some(x=>x.id!==r.id&&x.code.toLowerCase()===code.toLowerCase()))throw Error('Ce code existe déjà.');
+      r.code=code;r.name=name;
+      r.brand=data.get('brand').trim();
+      r.range=data.get('range').trim();
+      r.category=data.get('categories');
+      r.subCategory=data.get('subCategories');
+      r.descFr=data.get('descFr').trim();
+      r.descAr=data.get('descAr').trim();
+      r.usage=data.get('usage').trim();
+      r.population=data.get('population').trim();
+      r.skinType=data.get('skinTypes');
+      r.sensory=data.get('sensory').trim();
+      r.promises=data.get('promises').trim();
+      r.format=data.get('format').trim();
+      r.packaging=data.get('packaging').trim();
+      r.targetPrice=Number(data.get('targetPrice'))||0;
+      r.manager=data.get('manager').trim();
+      r.state=data.get('states');
+      r.updatedAt=today();
+      persist();document.getElementById('dialog').close();render();toast('Fiche mise à jour.');
+    }catch(ex){err.textContent=ex.message;err.style.display='block';}
+  };
+}
+
+// --- Édition des notes (Procédé & essais) ---
+function editNotes(){
+  const v=r.versions.find(x=>x.id===currentVersionId);
+  openDialog(`<form id="dlg-notes"><div class="dialog-head"><h2>Procédé & essais</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div>
+  <div class="dialog-body">
+    <label class="field full">Étapes de fabrication<textarea name="process" style="min-height:150px" maxlength="20000">${esc(v.process||'')}</textarea></label>
+    <label class="field full" style="margin-top:14px">Résultats d'essais & observations<textarea name="tests" style="min-height:130px" maxlength="20000">${esc(v.tests||'')}</textarea></label>
+  </div>
+  <div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button><button type="submit" class="btn primary">Enregistrer</button></div></form>`);
+
+  document.getElementById('dlg-notes').onsubmit=e=>{
+    e.preventDefault();
+    const data=new FormData(e.target);
+    v.process=data.get('process').trim();
+    v.tests=data.get('tests').trim();
+    v.date=today();
+    r.updatedAt=today();
+    persist();document.getElementById('dialog').close();render();toast('Procédé enregistré.');
+  };
+}
+
+// --- Nouvelle version ---
+function newVersionDialog(){
+  const v=r.versions.find(x=>x.id===currentVersionId);
+  openDialog(`<form id="dlg"><div class="dialog-head"><h2>Poursuivre le développement</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div>
+  <div class="dialog-body"><p style="font-size:12px;color:var(--muted);margin-bottom:16px">La version v${Math.max(...r.versions.map(x=>x.num))+1}.0 reprendra la composition de v${v.num}.0.</p>
+  <label class="field">Objectif<textarea name="note" required maxlength="5000"></textarea></label></div>
+  <div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button><button type="submit" class="btn primary">Créer</button></div></form>`);
+  document.getElementById('dlg').onsubmit=e=>{
+    e.preventDefault();
+    const nv=createNextVersion(v,new FormData(e.target).get('note').trim());
+    r.versions.push(nv);r.updatedAt=today();currentVersionId=nv.id;currentTab='composition';persist();document.getElementById('dialog').close();render();toast('Version créée.');
+  };
+}
+
+// --- Composition (CRÉATION AUTOMATIQUE DE VERSION À CHAQUE MODIFICATION) ---
+function nextVersionNumber(){return Math.max(...r.versions.map(x=>x.num))+1;}
+function createNextVersion(source,note){
+  const nv=structuredClone(source);
+  nv.id=uid();
+  nv.num=nextVersionNumber();
+  nv.parentId=source.id;
+  nv.status='dev';
+  nv.date=today();
+  nv.note=note;
+  nv.prices=Object.fromEntries(db.materials.map(m=>[m.id,m.price]));
+  return nv;
+}
+const lineSignature=lines=>JSON.stringify((lines||[]).map(l=>({kind:l.kind,ref:l.ref,version:l.version||'',pct:Number(l.pct),phase:(l.phase||'A').toUpperCase()})).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));
+function describeLineChanges(before,after){
+  const key=l=>`${l.kind}:${l.ref}:${l.version||''}`;
+  const b=new Map((before||[]).map(l=>[key(l),l]));
+  const a=new Map((after||[]).map(l=>[key(l),l]));
+  let added=0,removed=0,changed=0;
+  for(const [k,l] of a){
+    if(!b.has(k)){added++;continue;}
+    const o=b.get(k);
+    if(Number(o.pct)!==Number(l.pct)||(o.phase||'A')!==(l.phase||'A'))changed++;
+  }
+  for(const k of b.keys())if(!a.has(k))removed++;
+  const parts=[];
+  if(added)parts.push(added+' ajout'+(added>1?'s':''));
+  if(removed)parts.push(removed+' suppression'+(removed>1?'s':''));
+  if(changed)parts.push(changed+' ajustement'+(changed>1?'s':''));
+  return parts.join(', ');
+}
+
+function editFormula(vid){
+  const source=(vid?r.versions.find(x=>x.id===vid):null)||r.versions.find(x=>x.id===currentVersionId)||latestVersion();
+  const draft=structuredClone(source); // copie de travail pour l'affichage
+  const nextNum=nextVersionNumber();
+
+  const rowsHtml = draft.lines.length > 0 
+    ? draft.lines.map(l=>lineRow(l)).join('') 
+    : lineRow({kind:'material',ref:db.materials[0]?.id||'',pct:0,phase:'A'});
+
+  openDialog(`<form id="dlg"><div class="dialog-head"><h2>Modifier la composition</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div>
+  <div class="dialog-body">
+    <div class="callout">${I('M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v5l3 2')}À l'enregistrement, une nouvelle version (v${nextNum}.0) sera créée. La version actuelle (v${source.num}.0) restera consultable dans l'onglet Versions.</div>
+    <div id="lines">${rowsHtml}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+      <button type="button" class="btn small" id="add-line">+ Ajouter un ingrédient</button>
+      <b id="total">${fmt(draft.lines.reduce((s,l)=>s+l.pct,0))} %</b>
+    </div>
+  </div>
+  <div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button><button type="submit" class="btn primary">Enregistrer</button></div></form>`);
+
+  const updateTotal=()=>{
+    const n=[...document.querySelectorAll('[name="pct"]')].reduce((s,x)=>s+Number(x.value||0),0);
+    const el=document.getElementById('total');
+    if(el){
+      el.textContent=fmt(n)+' %';
+      el.style.color=Math.abs(n-100)<1e-5?'var(--green)':'var(--red)';
+    }
+  };
+
+  document.getElementById('add-line').onclick=()=>{
+    if(!db.materials.length)return toast('Ajoutez d\'abord une matière.');
+    document.getElementById('lines').insertAdjacentHTML('beforeend',lineRow({kind:'material',ref:db.materials[0].id,pct:0,phase:'A'}));
+    updateTotal();
+  };
+  
+  document.getElementById('lines').addEventListener('input',e=>{if(e.target.name==='pct')updateTotal();});
+  document.getElementById('lines').addEventListener('click',e=>{
+    if(e.target.closest('[data-rm]')){
+      e.target.closest('[data-line]').remove();
+      updateTotal();
+    }
+  });
+
+  document.getElementById('dlg').onsubmit=e=>{
+    e.preventDefault();
+    const lines=[...document.querySelectorAll('[data-line]')].map(row=>{
+      const val=row.querySelector('[name="comp"]').value;
+      const [kind,ref,vid]=val.split(':');
+      return{
+        kind:kind==='f'?'formula':'material',
+        ref,
+        ...(kind==='f'?{version:vid}:{}),
+        pct:Number(row.querySelector('[name="pct"]').value),
+        phase:row.querySelector('[name="phase"]').value||'A'
+      };
+    }).filter(l=>l.pct > 0); 
+
+    // Aucun changement réel : on ne crée pas de version inutile
+    if(lineSignature(lines)===lineSignature(source.lines)){
+      document.getElementById('dialog').close();
+      toast('Aucune modification de la composition.');
+      return;
+    }
+
+    const changes=describeLineChanges(source.lines,lines);
+    const nv=createNextVersion(source,'Modification de la composition'+(changes?' : '+changes:'')+'.');
+    nv.lines=lines;
+    r.versions.push(nv);
+
+    try{
+      validateFormula(r.id,nv.id);
+      r.updatedAt=today();
+      currentVersionId=nv.id;
+      currentTab='composition';
+      persist();
+      document.getElementById('dialog').close();
+      render();
+      toast('Nouvelle version v'+nv.num+'.0 enregistrée. La v'+source.num+'.0 est conservée.');
+    }catch(ex){
+      // En cas d'erreur de validation, on retire la version non valide
+      r.versions=r.versions.filter(x=>x.id!==nv.id);
+      alert(ex.message);
+    }
+  };
+}
+
+function lineRow(l){
+  const sel=l.kind==='formula'?`f:${l.ref}:${l.version}`:`m:${l.ref}`;
+  const subs=db.recipes.filter(r2=>r2.id!==r.id).flatMap(r2=>r2.versions.filter(vv=>['approved','transferred'].includes(vv.status)).map(vv=>({r:r2,v:vv})));
+  
+  return `<div data-line style="display:grid;grid-template-columns:45px 1fr 85px 30px;gap:8px;margin-bottom:8px;align-items:center">
+  <input name="phase" value="${esc(l.phase||'A')}" maxlength="3" placeholder="Ph." style="padding:7px;border:1px solid #e5e9f0;border-radius:5px;text-align:center">
+  <select name="comp" style="padding:7px;border:1px solid #e5e9f0;border-radius:5px">
+    <optgroup label="Matières premières">${db.materials.map(m=>`<option value="m:${m.id}" ${sel===`m:${m.id}`?'selected':''}>${esc(m.name)}</option>`).join('')}</optgroup>
+    ${subs.length?`<optgroup label="Sous-formules">${subs.map(({r:r2,v:vv})=>`<option value="f:${r2.id}:${vv.id}" ${sel===`f:${r2.id}:${vv.id}`?'selected':''}>${esc(r2.name)} · v${vv.num}.0</option>`).join('')}</optgroup>`:''}
+  </select>
+  <input name="pct" type="number" value="${l.pct}" min="0.00001" max="100" step="any" placeholder="%" style="padding:7px;border:1px solid #e5e9f0;border-radius:5px">
+  <button type="button" data-rm class="icon-btn" title="Supprimer">${I('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15')}</button></div>`;
+}
+
+// --- Statut ---
+function statusDialog(){
+  const v=r.versions.find(x=>x.id===currentVersionId);
+  const target=v.status==='dev'?'eval':'approved';
+  openDialog(`<form id="dlg"><div class="dialog-head"><h2>${target==='approved'?'Approuver':'Passer en évaluation'}</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div>
+  <div class="dialog-body"><p style="font-size:12px;color:var(--muted);margin-bottom:16px">La composition et les prix seront figés.${target==='approved'?' Les sous-formules doivent être approuvées.':''}</p>
+  <label class="field">Note de suivi<textarea name="note">${esc(v.note)}</textarea></label></div>
+  <div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button><button type="submit" class="btn primary">Confirmer</button></div></form>`);
+  document.getElementById('dlg').onsubmit=e=>{
+    e.preventDefault();
+    try{
+      validateFormula(r.id,v.id);
+      if(target==='approved') for(const l of v.lines) if(l.kind==='formula') validateFormula(l.ref,l.version,[],true);
+      v.status=target;v.note=new FormData(e.target).get('note').trim();v.date=today();r.updatedAt=today();persist();
+      document.getElementById('dialog').close();
+      render();
+      toast(target==='approved'?'Formule approuvée.':'Passée en évaluation.');
+    }catch(ex){alert(ex.message);}
+  };
+}
+
+// --- AQ / Réglementaire / Étiquetage / IA ---
+function aqDialog(){alert('Fonction AQ : à brancher sur un backend si besoin.');}
+function regDialog(){alert('Fonction réglementaire : à brancher.');}
+function aiDialog(){alert('Assistant IA : à brancher sur une API.');}
+
+function viewVersion(vid){
+  const rec=r;
+  const v=rec.versions.find(x=>x.id===vid);
+  if(!v)return;
+  const c=safeCost(rec,v);
+  const changes=versionChanges(rec,v);
+  const rows=v.lines.length?v.lines.map(l=>{
+    const isSub=l.kind==='formula',sub=isSub?db.recipes.find(x=>x.id===l.ref):null,m=!isSub?db.materials.find(x=>x.id===l.ref):null;
+    let lc=0;
+    try{
+      lc=isSub?cost(l.ref,l.version,{batch:v.settings.batch*l.pct/100}).materials:v.settings.batch*l.pct/100*((v.prices&&v.prices[l.ref])??(m?m.price:0));
+    }catch{}
+    return `<tr><td><span class="phase">${esc(l.phase||'A')}</span></td><td><div class="formula-name"><div><b>${esc(isSub?(sub?sub.name:'?'):(m?m.name:'?'))}${isSub?' <span class="badge">SOUS-FORMULE</span>':''}</b><small>${esc(isSub?(sub?sub.code:''):(m?m.inci:''))}</small></div></div></td><td>${fmt(l.pct)} %</td><td>${fmt(v.settings.batch*l.pct/100,3)} <span class="unit">kg</span></td><td>${money(lc)}</td></tr>`;
+  }).join(''):`<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:26px">Aucun ingrédient.</td></tr>`;
+
+  openDialog(`<div class="dialog-head"><h2>Version v${v.num}.0 · ${esc(rec.name)}</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div>
+  <div class="dialog-body">
+    <div class="meta" style="margin-top:0">${badge(v)} · ${date(v.date)} · ${v.lines.length} composants</div>
+    ${v.note?`<p style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.7">${esc(v.note)}</p>`:''}
+    <div class="version-changes" style="margin-top:14px">${changes===null?'<div class="chg none">Version initiale.</div>':changes.length?changes.map(x=>`<div class="chg ${x.type}">${esc(x.text)}</div>`).join(''):'<div class="chg none">Aucune modification de composition.</div>'}</div>
+    <div style="overflow-x:auto;margin-top:18px"><table><thead><tr><th>Phase</th><th>Ingrédient / Sous-formule</th><th>Proportion</th><th>Quantité</th><th>Coût matière</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td></td><td><b>Total</b></td><td><b>${fmt(v.lines.reduce((s,l)=>s+l.pct,0))} %</b></td><td><b>${fmt(v.settings.batch,3)} kg</b></td><td><b>${money(c.materials)}</b></td></tr></tfoot></table></div>
+  </div>
+  <div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Fermer</button></div>`);
+}
+
+// ============================================================
+// 12. LANCEMENT
+// ============================================================
+render();
+</script>
+</body>
+</html>

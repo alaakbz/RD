@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier PRODERMA — Matières premières</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a2b4c;--muted:#6b7a90;--green:#5bc0de;--line:#e5e9f0;--paper:#f8f9fc;--white:#fff;--shadow:0 4px 24px #1a2b4c0a;--red:#bb5650;--orange:#b67b34}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Georgia',serif;line-height:1.5}
+h1,h2,h3,.brand{font-family:'Playfair Display',Georgia,serif;font-weight:700}h1{font-size:31px}h2{font-size:19px}h3{font-size:15px}p{margin:0}a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;font:inherit}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.sidebar{position:fixed;inset:0 auto 0 0;width:234px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:31px 20px;z-index:20}
+.brand{text-align:center;margin-bottom:20px}.brand img{max-width:100%;height:auto;display:block;margin:0 auto}
+.workspace{border:1px solid var(--line);border-radius:9px;margin:0 0 26px;padding:13px;display:flex;gap:10px;align-items:center}
+.workspace b{font-size:12px;display:block}.workspace small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.workspace-icon{background:#eff4ee;color:var(--green);border-radius:7px;padding:7px;display:flex}
+.nav-label{font-size:10px;color:#9ba59e;letter-spacing:1.5px;font-weight:600;margin:0 13px 12px}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nav a{padding:12px 13px;display:flex;gap:12px;align-items:center;color:#7a867f;border-radius:7px;font-size:13px;font-weight:500}
+.nav a:hover{background:#f6f8f4;color:var(--green)}.nav a.active{background:#eaf2eb;color:var(--green);font-weight:700}
+.nav .count{font-size:10px;margin-left:auto;padding:2px 6px;background:#d7e7d8;border-radius:4px}
+.sidebar-bottom{margin-top:auto}.storage{border:1px solid var(--line);border-radius:9px;padding:13px;margin:30px 0 21px;color:var(--muted);font-size:11px;line-height:1.6}
+.storage b{color:var(--ink);font-size:12px;display:flex;gap:6px;align-items:center;margin-bottom:5px}
+.dot{width:6px;height:6px;background:#67a783;display:inline-block;border-radius:50%}
+.profile{border-top:1px solid var(--line);padding-top:20px;display:flex;gap:10px;align-items:center;font-size:12px}
+.avatar{background:#f0e7db;color:#8a6e49;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:11px;font-weight:700}
+.profile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.shell{margin-left:234px}
+.topbar{height:78px;background:#ffffffb8;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 39px}
+.crumb{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:12px}.crumb span:last-child{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:18px}.date{font-size:11px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:6px 10px;border-radius:20px;background:#fff;color:var(--muted);font-size:10px}
+.content{max-width:1590px;padding:34px 39px 32px;margin:auto}
+.heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:27px}
+.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:600;color:var(--muted);margin-bottom:9px}
+.subtitle{margin-top:9px;color:var(--muted);font-size:13px;line-height:1.6}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:10px 15px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:600;min-height:39px;font-family:'Georgia',serif}
+.btn:hover{background:#f0f4ed}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{color:var(--red)}.btn.small{padding:7px 11px;min-height:32px;font-size:11px}.btn svg{width:16px;height:16px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;gap:12px}
+.panel-head small{font-size:11px;color:var(--muted)}
+.callout{padding:13px 17px;background:#f1f5ee;border:1px solid #e2e9dc;border-radius:7px;color:#6b8164;font-size:11px;line-height:1.7;margin-bottom:19px;display:flex;align-items:center;gap:10px}
+.callout.warn{background:#fff8e9;color:#a57a31;border-color:#f0dfbc}
+.callout.error{background:#fff0ed;color:#b34c42;border-color:#f0d3ce}
+.search{display:flex;gap:8px;align-items:center;background:#f8f9f6;border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+.search svg{width:15px;color:#8d9890}.search input{border:0;outline:none;background:transparent;width:160px;font-size:11px;color:var(--ink)}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{background:#fafbf8;color:#8e9990;letter-spacing:.65px;font-size:9px;text-transform:uppercase;font-weight:600;padding:13px 20px;border-block:1px solid var(--line);white-space:nowrap}
+td{border-bottom:1px solid #f0f2ed;padding:17px 20px;font-size:12px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}tr:hover td{background:#fbfcf9}
+.badge{padding:5px 8px;border-radius:5px;background:#f0f1ee;color:#869087;font-size:10px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.badge.valid{background:#eaf3e9;color:#527c56}.badge.warn{background:#faf1df;color:#af873d}.badge.draft{background:#edf0f5;color:#7a8ba0}.badge.danger{background:#fff0ed;color:#b34c42}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-footer{padding:15px 22px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+.empty{padding:50px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.empty svg{width:30px;height:30px;color:#9eb69c;margin-bottom:14px}
+.unit{font-size:10px;color:var(--muted)}.muted{color:var(--muted)}
+.bottom-note{margin-top:22px;color:#9ca69e;font-size:10px;display:flex;justify-content:space-between}
+/* Dialogs & forms */
+dialog{padding:0;border:1px solid var(--line);border-radius:13px;width:840px;max-width:calc(100vw - 30px);max-height:90dvh;box-shadow:0 20px 90px #16392c33}
+dialog::backdrop{background:#15372e50}.dialog-head{display:flex;justify-content:space-between;padding:23px 26px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2}
+.dialog-body{padding:24px 26px;overflow:auto;max-height:calc(90dvh - 150px)}.dialog-footer{padding:18px 26px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px;background:#fafbf8;position:sticky;bottom:0;z-index:2}
+.dialog-help{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:21px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field{display:flex;flex-direction:column;gap:7px;color:#6d7e71;font-size:11px}
+.field input,.field select,.field textarea{background:#fafbf8;border:1px solid #dfe5db;border-radius:6px;padding:10px 11px;width:100%;color:var(--ink);font-size:12px}
+.field textarea{min-height:70px;resize:vertical;line-height:1.7}
+.field.full{grid-column:1/-1}
+.field-with-add{display:flex;gap:6px;align-items:stretch}
+.field-with-add select,.field-with-add input{flex:1;min-width:0}
+.field-with-add .add-btn{background:var(--green);color:#fff;border-radius:6px;padding:0 10px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:36px;cursor:pointer}
+.field-with-add .add-btn:hover{background:#4da8c9}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:7px;color:var(--muted);background:transparent;border-radius:5px}
+.icon-btn:hover{background:#edf3ed;color:var(--green)}
+.form-error{color:#b34c42;background:#fff0ed;padding:11px;border-radius:5px;font-size:12px;margin-top:15px;display:none;line-height:1.7}
+.section-title{font-size:11px;color:#6b7a90;text-transform:uppercase;letter-spacing:1px;margin:20px 0 12px;font-weight:600}
+.section-title:first-child{margin-top:0}
+.checkbox-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink)}
+.checkbox-row label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.checkbox-row input[type="checkbox"]{width:auto;margin:0}
+.inci-list{display:flex;flex-direction:column;gap:6px}
+.inci-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 30px;gap:8px;align-items:center}
+.inci-row input{width:100%}
+.inci-row input[type="number"]{text-align:right}
+#toast{position:fixed;bottom:28px;left:calc(50% + 100px);transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1e4b3c;color:#fff;padding:13px 20px;border-radius:9px;z-index:100;font-size:12px;transition:all .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.sidebar{width:190px}.shell{margin-left:190px}.heading{flex-wrap:wrap}}
+@media(max-width:760px){.sidebar{width:66px;padding:24px 9px}.brand img{max-width:40px}.workspace,.nav-label,.storage,.profile,.nav .nav-text,.nav .count{display:none}.nav a{padding:12px;justify-content:center}.shell{margin-left:66px}.content{padding:25px 17px}.topbar{height:61px;padding:0 18px}.topbar .date,.topbar .pill{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><img src="img/logo.png" alt="PRODERMA"></div>
+  <div class="workspace"><span class="workspace-icon"><svg viewBox="0 0 24 24"><path d="M20 3C6 2 2 9 5 16s13 6 15-13zM5 20l11-12"/></svg></span><div><b>Laboratoire R&D</b><small>Espace de formulation</small></div></div>
+  <div class="nav-label">ESPACE DE TRAVAIL</div>
+  <nav class="nav">
+    <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span class="nav-text">Vue d'ensemble</span></a>
+    <a href="formules.html"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3"/></svg><span class="nav-text">Formules</span><span class="count" id="recipe-count">0</span></a>
+    <a href="matieres.html" class="active"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5zM3 8l9 5 9-5M12 13v9"/></svg><span class="nav-text">Matières premières</span></a>
+    <a href="production.html"><svg viewBox="0 0 24 24"><path d="M3 21V9l6 3V6l6 4V3h6v18H3zM7 17h1M12 17h1M17 17h1"/></svg><span class="nav-text">Production</span></a>
+    
+   <a href="laboratoire.html" ><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3"/></svg><span class="nav-text">Laboratoire (Analyses)</span></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <nav class="nav">
+      <a href="guide.html"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9a3 3 0 0 1 6 0c0 2-3 2-3 5M12 17h.01"/></svg><span class="nav-text">Guide de l'atelier</span></a>
+      <a href="parametres.html"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM9 3l-1 3-3 1-2 5 2 5 3 1 1 3h6l1-3 3-1 2-5-2-5-3-1-1-3H9z"/></svg><span class="nav-text">Paramètres & sauvegarde</span></a>
+    </nav>
+    <div class="storage"><b><i class="dot"></i> Sauvegarde locale</b>Vos données sont conservées dans ce navigateur.</div>
+    <div class="profile"><div class="avatar">RD</div><div><b>Équipe formulation</b><small>Recherche & développement</small></div></div>
+  </div>
+</aside>
+<div class="shell">
+  <header class="topbar"><div class="crumb">Laboratoire <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><span>Matières premières</span></div>
+    <div class="top-actions"><span class="date" id="today"></span><span class="pill"><i class="dot"></i> Espace privé</span></div></header>
+  <main class="content">
+    <div class="heading"><div><p class="eyebrow">BIBLIOTHÈQUE MATIÈRES</p><h1>Au cœur de chaque formule.</h1><p class="subtitle">Centralisez vos ingrédients, leurs prix d'achat au kilogramme et leur statut de qualification.</p></div>
+      <div class="actions"><button class="btn primary" id="btn-new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Ajouter une matière</button></div></div>
+    <div class="callout" id="global-callout"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5z"/></svg><span>Les prix modifiés s'appliquent aux nouvelles versions. Un ingrédient non approuvé bloque l'approbation d'une formule.</span></div>
+    <section class="panel">
+      <div class="panel-head"><h2>Matières premières <span class="muted" style="font-size:12px" id="count"></span></h2>
+        <label class="search"><svg viewBox="0 0 24 24"><path d="M21 21l-5-5M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15z"/></svg><input id="search" placeholder="Nom, INCI, famille, code…"></label></div>
+      <div id="results"></div>
+      <div class="table-footer"><span>Prix HT par kilogramme.</span><span id="currency"></span></div>
+    </section>
+    <footer class="bottom-note"><span>ATELIER PRODERMA</span><span>Données locales</span></footer>
+  </main>
+</div>
+<dialog id="dialog"></dialog><div id="toast"></div>
+
+<script>
+// ============================================================
+// 1. LISTES DE RÉFÉRENCE
+// ============================================================
+const KEY='atelier-formulation-v1';
+const LISTS_KEY='atelier-formulation-lists';
+const DEFAULT_LISTS={
+  categories:['Crème','Gel','Crème-gel','Sérum','Shampooing','Gel douche','Savon liquide','Savon intime'],
+  subCategories:['Visage','Corps','Mains','Cheveux','Intime','Autre'],
+  skinTypes:['Tous types','Peau sèche','Peau grasse','Peau mixte','Peau sensible','Peau mature','Peau jeune'],
+  states:['Idée','Brief validé','Formulation en cours','Essais en cours','En évaluation AQ','Approuvée','Transférée en production','Archivée'],
+  matFamilies:['Solvant','Humectant','Actif','Émollient','Émulsifiant','Conservateur','Parfum','Texturant','Tensioactif','Antioxydant','Filtre UV','Pigment','Autre'],
+  matNatures:['Synthétique','Végétale','Minérale','Biotechnologique','Animale','Autre'],
+  matOrigins:['Laboratoire','Fournisseur local','Import','Extraction végétale','Fermentation','Autre'],
+  matQualities:['Conforme','En attente COA','Non conforme','À vérifier'],
+  matRegStatus:['Autorisé','Restreint','Interdit','Vérification nécessaire']
+};
+function loadLists(){
+  try{
+    const raw=localStorage.getItem(LISTS_KEY);
+    if(!raw)return structuredClone(DEFAULT_LISTS);
+    const parsed=JSON.parse(raw);
+    for(const k of Object.keys(DEFAULT_LISTS)){if(!Array.isArray(parsed[k]))parsed[k]=structuredClone(DEFAULT_LISTS[k]);}
+    return parsed;
+  }catch{return structuredClone(DEFAULT_LISTS);}
+}
+let LISTS=loadLists();
+function saveLists(){try{localStorage.setItem(LISTS_KEY,JSON.stringify(LISTS));}catch{}}
+
+// ============================================================
+// 2. SEED (sans historique)
+// ============================================================
+function seed(){
+ const materials=[
+  {id:'m1',code:'MP-001',name:'Eau purifiée',inci:'Aqua',inciSynonyms:'',price:12,family:'Solvant',function:'Solvant',nature:'Minérale',origin:'Laboratoire',supplier:'Interne',supplierRef:'INT-EAU',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:12,approved:true,qualified:true,inciConstituents:[]},
+  {id:'m2',code:'MP-002',name:'Glycérine végétale',inci:'Glycerin',inciSynonyms:'Glycérol',price:480,family:'Humectant',function:'Humectant',nature:'Végétale',origin:'Import',supplier:'Fournisseur A',supplierRef:'REF-GLY',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:480,approved:true,qualified:true,inciConstituents:[]},
+  {id:'m3',code:'MP-003',name:'Gel d\'aloe vera',inci:'Aloe Barbadensis Leaf Juice',inciSynonyms:'',price:690,family:'Actif',function:'Hydratant, apaisant',nature:'Végétale',origin:'Extraction végétale',supplier:'Fournisseur B',supplierRef:'REF-ALOE',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:690,approved:true,qualified:true,inciConstituents:[]},
+  {id:'m4',code:'MP-004',name:'Huile d\'amande douce',inci:'Prunus Amygdalus Dulcis Oil',inciSynonyms:'',price:1850,family:'Émollient',function:'Émollient',nature:'Végétale',origin:'Import',supplier:'Fournisseur A',supplierRef:'REF-AMANDE',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'',regStatus:'Autorisé',storage:'À l\'abri de la lumière',approvedCost:1850,approved:true,qualified:true,inciConstituents:[]},
+  {id:'m5',code:'MP-005',name:'Triglycérides capryliques',inci:'Caprylic/Capric Triglyceride',inciSynonyms:'',price:1250,family:'Émollient',function:'Émollient',nature:'Végétale',origin:'Import',supplier:'Fournisseur A',supplierRef:'REF-TGC',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:1250,approved:true,qualified:true,inciConstituents:[]},
+  {id:'m6',code:'MP-006',name:'Cire émulsifiante',inci:'Cetearyl Alcohol, Cetearyl Glucoside',inciSynonyms:'',price:2100,family:'Émulsifiant',function:'Émulsifiant',nature:'Végétale',origin:'Import',supplier:'Fournisseur C',supplierRef:'REF-CIRE',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:2100,approved:true,qualified:true,inciConstituents:[{name:'Cetearyl Alcohol',pct:60},{name:'Cetearyl Glucoside',pct:40}]},
+  {id:'m7',code:'MP-007',name:'Niacinamide',inci:'Niacinamide',inciSynonyms:'Vitamine B3',price:3800,family:'Actif',function:'Actif éclat',nature:'Synthétique',origin:'Import',supplier:'Fournisseur D',supplierRef:'REF-NIA',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:3800,approved:true,qualified:true,inciConstituents:[]},
+  {id:'m8',code:'MP-008',name:'Conservateur',inci:'Phenoxyethanol, Ethylhexylglycerin',inciSynonyms:'',price:2900,family:'Conservateur',function:'Conservateur',nature:'Synthétique',origin:'Import',supplier:'Fournisseur E',supplierRef:'REF-CONS',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'Concentration max 1% (Phenoxyethanol)',regStatus:'Restreint',storage:'Température ambiante',approvedCost:2900,approved:true,qualified:true,inciConstituents:[{name:'Phenoxyethanol',pct:90},{name:'Ethylhexylglycerin',pct:10}]},
+  {id:'m9',code:'MP-009',name:'Parfum douceur',inci:'Parfum',inciSynonyms:'Fragrance',price:6500,family:'Parfum',function:'Parfum',nature:'Synthétique',origin:'Import',supplier:'Fournisseur F',supplierRef:'REF-PARF',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'Déclaration allergènes requise',regStatus:'Restreint',storage:'À l\'abri de la lumière',approvedCost:6500,approved:true,qualified:true,inciConstituents:[]},
+  {id:'m10',code:'MP-010',name:'Acide hyaluronique',inci:'Sodium Hyaluronate',inciSynonyms:'',price:42000,family:'Actif',function:'Actif hydratant',nature:'Biotechnologique',origin:'Fermentation',supplier:'Fournisseur G',supplierRef:'REF-HA',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:42000,approved:true,qualified:true,inciConstituents:[]},
+  {id:'m11',code:'MP-011',name:'Gomme xanthane',inci:'Xanthan Gum',inciSynonyms:'',price:1700,family:'Texturant',function:'Gélifiant',nature:'Biotechnologique',origin:'Fermentation',supplier:'Fournisseur H',supplierRef:'REF-XAN',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:1700,approved:true,qualified:true,inciConstituents:[]},
+  {id:'m12',code:'MP-012',name:'Tensioactif doux',inci:'Coco-Glucoside',inciSynonyms:'',price:950,family:'Tensioactif',function:'Tensioactif non ionique',nature:'Végétale',origin:'Extraction végétale',supplier:'Fournisseur I',supplierRef:'REF-COCO',docs:{coa:true,tds:true,sds:true},quality:'Conforme',restrictions:'',regStatus:'Autorisé',storage:'Température ambiante',approvedCost:950,approved:true,qualified:true,inciConstituents:[]}
+ ];
+ return {schema:1,currency:'DZD',materials,recipes:[],batches:[],activities:[]};
+}
+
+// ============================================================
+// 3. CHARGEMENT + MIGRATION (sans historique)
+// ============================================================
+function loadDB(){
+  let raw=null;try{raw=localStorage.getItem(KEY);}catch{}
+  if(!raw){const f=seed();try{localStorage.setItem(KEY,JSON.stringify(f));}catch{}return f;}
+  try{
+    const p=JSON.parse(raw);
+    if(!p||!Array.isArray(p.materials)||p.materials.length===0){
+      const f=seed();try{localStorage.setItem(KEY,JSON.stringify(f));}catch{}return f;
+    }
+    if(!p.recipes)p.recipes=[];
+    if(!p.batches)p.batches=[];
+    if(!p.activities)p.activities=[];
+    if(!p.currency)p.currency='DZD';
+    return p;
+  }catch{const f=seed();try{localStorage.setItem(KEY,JSON.stringify(f));}catch{}return f;}
+}
+let db=loadDB();
+
+// Correction de la devise si une ancienne valeur incorrecte est enregistrée
+if (
+  typeof db.currency !== 'string' ||
+  db.currency.includes('${id}') ||
+  db.currency.includes('${')
+) {
+  db.currency = 'DZD';
+  localStorage.setItem(KEY, JSON.stringify(db));
+}
+
+db.materials.forEach(m=>{
+  if(!m.code)m.code='MP-'+m.id.slice(-3);
+  if(!m.inciSynonyms)m.inciSynonyms='';
+  if(!m.function)m.function='';
+  if(!m.nature)m.nature='Synthétique';
+  if(!m.origin)m.origin='Laboratoire';
+  if(!m.supplier)m.supplier='';
+  if(!m.supplierRef)m.supplierRef='';
+  if(!m.docs)m.docs={coa:false,tds:false,sds:false};
+  if(!m.quality)m.quality='En attente COA';
+  if(!m.restrictions)m.restrictions='';
+  if(!m.regStatus)m.regStatus='Vérification nécessaire';
+  if(!m.storage)m.storage='Température ambiante';
+  if(m.approvedCost===undefined)m.approvedCost=m.price;
+  if(m.approved===undefined)m.approved=false;
+  if(m.qualified===undefined)m.qualified=false;
+  if(!Array.isArray(m.inciConstituents))m.inciConstituents=[];
+});
+
+// ============================================================
+// 4. UTILITAIRES
+// ============================================================
+const fmt=(n,d=2)=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
+
+// ✅ CORRECTION ICI : la fonction money() n'a plus de ${id} parasite
+// Fonction d'affichage des prix
+const money = (n) => {
+  return `${fmt(n)} <span class="unit">DA</span>`;
+};
+const date=s=>new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>crypto?.randomUUID?.()||'id-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+const I=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch{}}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),4000);}
+
+function matStatus(m){
+  if(!m.qualified||!m.approved)return {cls:'warn',label:'Non qualifiée'};
+  if(m.quality==='Non conforme')return {cls:'danger',label:'Non conforme'};
+  if(m.quality==='À vérifier'||m.quality==='En attente COA')return {cls:'warn',label:'À vérifier'};
+  return {cls:'valid',label:'Qualifiée'};
+}
+
+// ============================================================
+// 5. INIT
+// ============================================================
+document.getElementById('today').textContent=date(today());
+document.getElementById('recipe-count').textContent=(db.recipes||[]).length;
+document.getElementById('count').textContent=(db.materials||[]).length;
+document.getElementById('currency').textContent=db.currency;
+
+let query='';
+function renderTable(){
+ const ms=(db.materials||[]).filter(m=>(m.name+' '+m.inci+' '+m.family+' '+(m.code||'')).toLowerCase().includes(query.toLowerCase()));
+ document.getElementById('results').innerHTML=ms.length?`<div style="overflow-x:auto"><table><thead><tr><th>Code</th><th>Matière</th><th>INCI</th><th>Famille</th><th>Prix / kg</th><th>Qualité</th><th></th></tr></thead><tbody>
+ ${ms.map(m=>{
+  const qualityClass = {
+    'Conforme': 'valid',
+    'En attente COA': 'warn',
+    'Non conforme': 'danger',
+    'À vérifier': 'draft'
+  }[m.quality] || 'draft';
+
+  const inciLabel=m.inciConstituents&&m.inciConstituents.length>1
+    ? `${esc(m.inci)} <span class="badge">${m.inciConstituents.length} const.</span>`
+    : esc(m.inci);
+
+  return `<tr>
+   <td><b>${esc(m.code||'—')}</b></td>
+   <td><b>${esc(m.name)}</b></td>
+   <td class="muted" style="font-size:11px">${inciLabel}</td>
+   <td><span class="badge">${esc(m.family)}</span></td>
+   <td>${money(m.price)}</td>
+   <td><span class="badge ${qualityClass}">${esc(m.quality || 'À vérifier')}</span></td>
+   <td><button class="icon-btn" onclick="openEdit('${m.id}')" title="Modifier">${I('m16 3 5 5-12 12-6 1 1-6L16 3')}</button></td>
+ </tr>`}).join('')}</tbody></table></div>`:`<div class="empty">${I('m12 3 9 5v9l-9 5-9-5V8l9-5z')}<h3>Aucune matière</h3><p>Ajoutez un ingrédient à votre bibliothèque.</p></div>`;
+}
+renderTable();
+document.getElementById('search').addEventListener('input',e=>{query=e.target.value;renderTable();});
+
+// ============================================================
+// 6. DIALOGUE
+// ============================================================
+function showDialog(title,body,submit='Enregistrer'){
+ const d=document.getElementById('dialog');
+ d.innerHTML=`<form id="dlg"><div class="dialog-head"><h2>${title}</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div><div class="dialog-body">${body}<div class="form-error" id="err"></div></div><div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button><button type="submit" class="btn primary">${submit}</button></div></form>`;
+ d.showModal();
+}
+function field(label,name,value='',type='text',attrs='',full=false){return `<label class="field ${full?'full':''}">${label}<input type="${type}" name="${name}" value="${esc(value)}" ${attrs}></label>`;}
+function selectWithAdd(listKey,label,selected){
+ return `<label class="field">${label}
+   <div class="field-with-add">
+     <select name="${listKey}">${LISTS[listKey].map(x=>`<option ${x===selected?'selected':''}>${esc(x)}</option>`).join('')}</select>
+     <button type="button" class="add-btn" data-list="${listKey}" data-label="${esc(label)}" title="Ajouter une valeur">+</button>
+   </div>
+ </label>`;
+}
+function textarea(label,name,value='',attrs='',full=true){return `<label class="field ${full?'full':''}">${label}<textarea name="${name}" ${attrs}>${esc(value)}</textarea></label>`;}
+
+function promptAddToList(listKey,label){
+ return new Promise(resolve=>{
+   const d=document.getElementById('dialog');const main=d.innerHTML;
+   d.innerHTML=`<form id="add-list-form"><div class="dialog-head"><h2>Ajouter à « ${esc(label)} »</h2><button type="button" class="icon-btn" onclick="document.getElementById('dialog').close()">${I('M6 6l12 12M18 6 6 18')}</button></div>
+   <div class="dialog-body"><label class="field">Nouvelle valeur *<input name="value" required maxlength="80"></label><div class="form-error" id="add-list-err"></div></div>
+   <div class="dialog-footer"><button type="button" class="btn" onclick="document.getElementById('dialog').close()">Annuler</button><button type="submit" class="btn primary">Ajouter</button></div></form>`;
+   if(!d.open)d.showModal();
+   d.querySelector('#add-list-form').onsubmit=ev=>{
+     ev.preventDefault();
+     const val=new FormData(ev.target).get('value').trim();
+     const err=d.querySelector('#add-list-err');
+     if(!val){err.textContent='Valeur requise.';err.style.display='block';return;}
+     if(LISTS[listKey].some(x=>x.toLowerCase()===val.toLowerCase())){err.textContent='Cette valeur existe déjà.';err.style.display='block';return;}
+     LISTS[listKey].push(val);saveLists();
+     d.close();d.innerHTML=main;d.showModal();
+     toast('« '+val+' » ajouté à '+label+'.');
+     resolve(val);
+   };
+ });
+}
+
+// ============================================================
+// 7. ÉDITION MATIÈRE
+// ============================================================
+document.getElementById('btn-new').addEventListener('click',()=>openEdit(null));
+
+function openEdit(id){
+ const m=id?db.materials.find(x=>x.id===id):{
+   name:'',code:'MP-'+String((db.materials||[]).length+1).padStart(3,'0'),
+   inci:'',inciSynonyms:'',family:'Actif',function:'',nature:'Synthétique',origin:'Laboratoire',
+   supplier:'',supplierRef:'',docs:{coa:false,tds:false,sds:false},quality:'En attente COA',
+   restrictions:'',regStatus:'Vérification nécessaire',storage:'Température ambiante',
+   approvedCost:0,price:0,approved:false,qualified:false,inciConstituents:[]
+ };
+
+ const constituents=m.inciConstituents||[];
+
+ showDialog(id?'Modifier la matière première':'Nouvelle matière première',`
+ <p class="dialog-help">Référencez l'ingrédient avec sa fiche complète. Les mélanges commerciaux peuvent contenir plusieurs constituants INCI.</p>
+
+ <div class="section-title">Identification</div>
+ <div class="form-grid">
+   ${field('Code interne *','code',m.code,'text','required maxlength="50"')}
+   ${field('Nom commercial *','name',m.name,'text','required maxlength="150"')}
+   ${field('Désignation INCI *','inci',m.inci,'text','required maxlength="300"',true)}
+   ${field('Synonymes INCI','inciSynonyms',m.inciSynonyms,'text','maxlength="300"',true)}
+ </div>
+
+ <div class="section-title">Caractéristiques</div>
+ <div class="form-grid">
+   ${selectWithAdd('matFamilies','Famille',m.family)}
+   ${field('Fonction cosmétique','function',m.function,'text','maxlength="200"')}
+   ${selectWithAdd('matNatures','Nature',m.nature)}
+   ${selectWithAdd('matOrigins','Origine',m.origin)}
+ </div>
+
+ <div class="section-title">Fournisseur & documents</div>
+ <div class="form-grid">
+   ${field('Fournisseur','supplier',m.supplier,'text','maxlength="100"')}
+   ${field('Référence fournisseur','supplierRef',m.supplierRef,'text','maxlength="100"')}
+   <label class="field full">Documents disponibles
+     <div class="checkbox-row" style="margin-top:4px">
+       <label><input type="checkbox" name="doc_coa" ${m.docs.coa?'checked':''}> COA (Certificat d'analyse)</label>
+       <label><input type="checkbox" name="doc_tds" ${m.docs.tds?'checked':''}> TDS (Fiche technique)</label>
+       <label><input type="checkbox" name="doc_sds" ${m.docs.sds?'checked':''}> SDS (Fiche de sécurité)</label>
+     </div>
+   </label>
+ </div>
+
+ <div class="section-title">Qualité & conformité</div>
+ <div class="form-grid">
+   ${selectWithAdd('matQualities','Statut qualité',m.quality)}
+   ${selectWithAdd('matRegStatus','Statut réglementaire',m.regStatus)}
+   ${textarea('Restrictions et précautions documentées','restrictions',m.restrictions,'maxlength="1000"')}
+   ${field('Conditions de conservation','storage',m.storage,'text','maxlength="300"',true)}
+ </div>
+
+ <div class="section-title">Coût d'achat</div>
+ <div class="form-grid">
+   ${field('Prix HT / kg ('+db.currency+') *','price',m.price,'number','required min="0" max="1000000000" step="0.01"')}
+   ${field('Coût autorisé ('+db.currency+')','approvedCost',m.approvedCost,'number','min="0" max="1000000000" step="0.01"')}
+ </div>
+
+ <div class="section-title">Constituants INCI (mélanges commerciaux)</div>
+ <div id="inci-list" class="inci-list">
+   ${constituents.length?constituents.map(c=>`
+     <div class="inci-row" data-inci>
+       <input name="inci_name" value="${esc(c.name)}" placeholder="Nom INCI du constituant" maxlength="200">
+       <input name="inci_pct" type="number" value="${c.pct||''}" placeholder="%" min="0" max="100" step="0.01">
+       <button type="button" class="icon-btn" data-rm-inci>${I('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15')}</button>
+     </div>`).join(''):''}
+ </div>
+ <button type="button" class="btn small" id="add-inci" style="margin-top:10px">+ Ajouter un constituant</button>
+ <p style="font-size:10px;color:var(--muted);margin-top:8px">Renseignez les constituants si la matière est un mélange commercial (ex. conservateur, émulsifiant). Laissez vide pour un ingrédient simple.</p>
+
+ <div class="section-title">Qualification</div>
+ <div class="form-grid">
+   <label class="field full">
+     <div class="checkbox-row">
+       <label><input type="checkbox" name="approved" ${m.approved?'checked':''}> Ingrédient approuvé pour utilisation en formule</label>
+       <label><input type="checkbox" name="qualified" ${m.qualified?'checked':''}> Ingrédient qualifié (COA/TDS/SDS reçus et conformes)</label>
+     </div>
+   </label>
+ </div>
+ `,id?'Enregistrer':'Créer');
+
+ // Boutons "+" des listes
+ document.querySelectorAll('#dlg .add-btn').forEach(btn=>{
+   btn.onclick=()=>{
+     const key=btn.dataset.list,label=btn.dataset.label;
+     promptAddToList(key,label).then(()=>{
+       const sel=btn.parentElement.querySelector('select');
+       const cur=sel.value;
+       sel.innerHTML=LISTS[key].map(x=>`<option ${x===cur?'selected':''}>${esc(x)}</option>`).join('');
+     });
+   };
+ });
+
+ // Gestion constituants INCI
+ const incisContainer=document.getElementById('inci-list');
+ const addInci=()=>{
+   incisContainer.insertAdjacentHTML('beforeend',`<div class="inci-row" data-inci>
+     <input name="inci_name" placeholder="Nom INCI du constituant" maxlength="200">
+     <input name="inci_pct" type="number" placeholder="%" min="0" max="100" step="0.01">
+     <button type="button" class="icon-btn" data-rm-inci>${I('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15')}</button>
+   </div>`);
+ };
+ document.getElementById('add-inci').onclick=addInci;
+ incisContainer.addEventListener('click',e=>{
+   if(e.target.closest('[data-rm-inci]'))e.target.closest('[data-inci]').remove();
+ });
+
+ // Soumission
+ document.getElementById('dlg').onsubmit=e=>{
+   e.preventDefault();
+   const d=new FormData(e.target);
+   const err=document.getElementById('err');
+   err.style.display='none';
+   try{
+     const obj={
+       code:d.get('code').trim(),
+       name:d.get('name').trim(),
+       inci:d.get('inci').trim(),
+       inciSynonyms:d.get('inciSynonyms').trim(),
+       family:d.get('matFamilies'),
+       function:d.get('function').trim(),
+       nature:d.get('matNatures'),
+       origin:d.get('matOrigins'),
+       supplier:d.get('supplier').trim(),
+       supplierRef:d.get('supplierRef').trim(),
+       docs:{coa:!!d.get('doc_coa'),tds:!!d.get('doc_tds'),sds:!!d.get('doc_sds')},
+       quality:d.get('matQualities'),
+       regStatus:d.get('matRegStatus'),
+       restrictions:d.get('restrictions').trim(),
+       storage:d.get('storage').trim(),
+       price:Number(d.get('price')),
+       approvedCost:Number(d.get('approvedCost'))||0,
+       approved:!!d.get('approved'),
+       qualified:!!d.get('qualified'),
+       inciConstituents:[...incisContainer.querySelectorAll('[data-inci]')].map(row=>{
+         const name=row.querySelector('[name="inci_name"]').value.trim();
+         const pct=row.querySelector('[name="inci_pct"]').value;
+         return name?{name,pct:pct!==''?Number(pct):null}:null;
+       }).filter(Boolean)
+     };
+     if(!obj.code||!obj.name||!obj.inci||!obj.family)throw Error('Code, nom, INCI et famille sont obligatoires.');
+     if(!Number.isFinite(obj.price)||obj.price<0)throw Error('Prix invalide.');
+     if(db.materials.some(x=>x.id!==id&&x.code.toLowerCase()===obj.code.toLowerCase()))throw Error('Ce code interne existe déjà.');
+     if(obj.inciConstituents.length&&obj.inciConstituents.length<2)throw Error('Un mélange doit contenir au moins 2 constituants INCI, ou aucun pour un ingrédient simple.');
+     if(obj.approved&&!obj.qualified)throw Error('Un ingrédient ne peut pas être approuvé sans être qualifié.');
+
+     if(id){
+       const mat=db.materials.find(x=>x.id===id);
+       Object.assign(mat,obj);
+     }else{
+       db.materials.push({id:uid(),...obj});
+     }
+     persist();
+     document.getElementById('dialog').close();
+     renderTable();
+     document.getElementById('count').textContent=db.materials.length;
+     toast(id?'Matière mise à jour.':'Matière ajoutée.');
+   }catch(ex){err.textContent=ex.message;err.style.display='block';}
+ };
+}
+window.openEdit=openEdit;
+</script>
+</body>
+</html>
